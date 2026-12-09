@@ -121,7 +121,7 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
 
     bool showLogin = context.read<LoginCubit>().state.user == const EmptyUser();
 
-    await checkVersion();
+    checkVersion();
 
     if (context.mounted) {
       if (showOnboarding) {
@@ -163,9 +163,10 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
 
       if (latestVersion != null &&
           currentVersion.version != latestVersion.version) {
-        if (mounted) {
+        var keyContext = Navigation().navigatorKey.currentContext;
+        if (keyContext != null && keyContext.mounted) {
           AppDialogs().showDialog(
-            context: context,
+            context: keyContext,
             child: UpdateDialog(
               isMandatory: latestVersion.isMandatory,
               updateUrl: latestVersion.url,

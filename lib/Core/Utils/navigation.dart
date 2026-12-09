@@ -7,6 +7,8 @@ class Navigation {
 
   factory Navigation() => _instance ??= Navigation._();
 
+  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
   Future<dynamic> push(BuildContext context, Widget to) {
     return Navigator.of(context).push(
       MaterialPageRoute(builder: (context) => to),
