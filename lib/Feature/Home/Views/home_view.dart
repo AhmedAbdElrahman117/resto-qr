@@ -80,7 +80,7 @@ class _HomeViewState extends State<HomeView> {
           BlocProvider(
             create: (context) =>
                 HomeCubit(restaurantId: restaurantId, menuId: menuId),
-            child: HomePage(bottomNavController: _tabController),
+            child: const HomePage(),
           ),
           BlocProvider(
             create: (context) => CategoryCubit(menuID: menuId),

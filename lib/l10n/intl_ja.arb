@@ -481,5 +481,20 @@
     "selectCloseTime": "閉店時間を選択",
     "openTimeRequired": "開店時間は必須です",
     "closeTimeRequired": "閉店時間は必須です",
-    "closeTimeSameAsOpen": "閉店時間は開店時間と異なる必要があります"
+    "closeTimeSameAsOpen": "閉店時間は開店時間と異なる必要があります",
+    "ratingsAndReviews": "評価とレビュー",
+    "ratingsAndReviewsDescription": "お客様からの最新の評価とフィードバック",
+    "outOfFive": "{max}点満点",
+    "basedOnReviews": "{count}件のレビューに基づく",
+    "noReviewsYet": "まだレビューがありません",
+    "failedToLoadReviews": "レビューの読み込みに失敗しました",
+    "customerReviews": "カスタマーレビュー",
+    "all": "すべて",
+    "noReviewsForFilter": "この評価のレビューはまだありません",
+    "justNow": "たった今",
+    "minutesAgo": "{count}分前",
+    "hoursAgo": "{count}時間前",
+    "yesterday": "昨日",
+    "daysAgo": "{count}日前",
+    "anonymousCustomer": "お客様"
 }

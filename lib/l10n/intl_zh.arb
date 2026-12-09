@@ -481,5 +481,20 @@
     "selectCloseTime": "选择结束时间",
     "openTimeRequired": "请选择营业开始时间",
     "closeTimeRequired": "请选择营业结束时间",
-    "closeTimeSameAsOpen": "结束时间不能与开始时间相同"
+    "closeTimeSameAsOpen": "结束时间不能与开始时间相同",
+    "ratingsAndReviews": "评分与评价",
+    "ratingsAndReviewsDescription": "来自顾客的最新评分与反馈",
+    "outOfFive": "满分 {max}",
+    "basedOnReviews": "基于 {count} 条评价",
+    "noReviewsYet": "暂无评价",
+    "failedToLoadReviews": "加载评价失败",
+    "customerReviews": "顾客评价",
+    "all": "全部",
+    "noReviewsForFilter": "暂无此评分的评价",
+    "justNow": "刚刚",
+    "minutesAgo": "{count} 分钟前",
+    "hoursAgo": "{count} 小时前",
+    "yesterday": "昨天",
+    "daysAgo": "{count} 天前",
+    "anonymousCustomer": "顾客"
 }

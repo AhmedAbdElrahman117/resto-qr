@@ -22,31 +22,41 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(count) => "التفاعلات: ${count}";
 
-  static String m1(count) => "${count} نقرات";
+  static String m1(count) => "بناءً على ${count} تقييم";
 
-  static String m2(price) => "السعر الحالي: ${price}";
+  static String m2(count) => "${count} نقرات";
 
-  static String m3(value) => "نسبة الخصم: ${value}%";
+  static String m3(price) => "السعر الحالي: ${price}";
 
-  static String m4(date) => "انتهت: ${date}";
+  static String m4(count) => "منذ ${count} أيام";
 
-  static String m5(date) => "تنتهي: ${date}";
+  static String m5(value) => "نسبة الخصم: ${value}%";
 
-  static String m6(message) => "فشل تحميل الأصناف: ${message}";
+  static String m6(date) => "انتهت: ${date}";
 
-  static String m7(count) => "${count} عناصر";
+  static String m7(date) => "تنتهي: ${date}";
 
-  static String m8(index) => "المكوّن ${index}";
+  static String m8(message) => "فشل تحميل الأصناف: ${message}";
 
-  static String m9(count) => "${count} مكونات";
+  static String m9(count) => "منذ ${count} ساعة";
 
-  static String m10(count) => "${count} مشاهدة";
+  static String m10(count) => "${count} عناصر";
 
-  static String m11(count) => "${count} أصناف";
+  static String m11(index) => "المكوّن ${index}";
 
-  static String m12(count) => "${count} نقرة إجمالية";
+  static String m12(count) => "${count} مكونات";
 
-  static String m13(version) => "RestoQR ${version}";
+  static String m13(count) => "${count} مشاهدة";
+
+  static String m14(count) => "${count} أصناف";
+
+  static String m15(count) => "منذ ${count} دقيقة";
+
+  static String m16(max) => "من ${max}";
+
+  static String m17(count) => "${count} نقرة إجمالية";
+
+  static String m18(version) => "RestoQR ${version}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -103,6 +113,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "adjustCardCorners": MessageLookupByLibrary.simpleMessage(
       "اضبط استدارة زوايا بطاقات الأصناف",
     ),
+    "all": MessageLookupByLibrary.simpleMessage("الكل"),
+    "anonymousCustomer": MessageLookupByLibrary.simpleMessage("عميل"),
     "applyDiscount": MessageLookupByLibrary.simpleMessage("تطبيق الخصم"),
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage(
       "8 أحرف على الأقل",
@@ -149,6 +161,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bannerUpdatedDescription": MessageLookupByLibrary.simpleMessage(
       "تم تحديث لافتتك بنجاح.",
     ),
+    "basedOnReviews": m1,
     "brandPrimaryColor": MessageLookupByLibrary.simpleMessage(
       "اللون الأساسي للعلامة التجارية",
     ),
@@ -232,7 +245,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseTypography": MessageLookupByLibrary.simpleMessage(
       "اختر نمط الطباعة الذي يناسب أسلوب مطعمك",
     ),
-    "clicks": m1,
+    "clicks": m2,
     "closeTime": MessageLookupByLibrary.simpleMessage("وقت الإغلاق"),
     "closeTimeRequired": MessageLookupByLibrary.simpleMessage(
       "وقت الإغلاق مطلوب",
@@ -253,8 +266,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "createLoginCredentials": MessageLookupByLibrary.simpleMessage(
       "أنشئ بيانات تسجيل الدخول لإدارة قائمة مطعمك.",
     ),
-    "currentPrice": m2,
+    "currentPrice": m3,
     "currentSelection": MessageLookupByLibrary.simpleMessage("الاختيار الحالي"),
+    "customerReviews": MessageLookupByLibrary.simpleMessage("مراجعات العملاء"),
     "customizeBrandPrimaryColor": MessageLookupByLibrary.simpleMessage(
       "خصص اللون الأساسي لعلامتك التجارية",
     ),
@@ -278,6 +292,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "افهم ما يفضله عملاؤك. تتبع مشاهدات القائمة والأصناف الشائعة لتعظيم إيراداتك",
     ),
     "dataError": MessageLookupByLibrary.simpleMessage("خطأ في البيانات"),
+    "daysAgo": m4,
     "defaultLanguage": MessageLookupByLibrary.simpleMessage("افتراضي"),
     "delete": MessageLookupByLibrary.simpleMessage("حذف"),
     "deleteBanner": MessageLookupByLibrary.simpleMessage("حذف اللافتة"),
@@ -311,7 +326,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "discountLessThanOriginal": MessageLookupByLibrary.simpleMessage(
       "يجب أن يكون السعر بعد الخصم أقل من السعر الأصلي",
     ),
-    "discountPercentage": m3,
+    "discountPercentage": m5,
     "discountedPrice": MessageLookupByLibrary.simpleMessage("السعر بعد الخصم"),
     "discountedPriceHint": MessageLookupByLibrary.simpleMessage(
       "أدخل السعر الجديد (مثال: 19.99)",
@@ -347,7 +362,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "enableShadow": MessageLookupByLibrary.simpleMessage("تفعيل الظل"),
     "endDate": MessageLookupByLibrary.simpleMessage("تاريخ الانتهاء"),
-    "ended": m4,
+    "ended": m6,
     "enterCategoryName": MessageLookupByLibrary.simpleMessage(
       "يرجى إدخال اسم الفئة",
     ),
@@ -399,7 +414,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تاريخ ووقت انتهاء الصلاحية (اختياري)",
     ),
     "expired": MessageLookupByLibrary.simpleMessage("منتهية الصلاحية"),
-    "expires": m5,
+    "expires": m7,
     "failedToLoadBanners": MessageLookupByLibrary.simpleMessage(
       "فشل تحميل اللافتات",
     ),
@@ -409,7 +424,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "failedToLoadCustomizations": MessageLookupByLibrary.simpleMessage(
       "فشل تحميل التخصيصات",
     ),
-    "failedToLoadItems": m6,
+    "failedToLoadItems": m8,
+    "failedToLoadReviews": MessageLookupByLibrary.simpleMessage(
+      "فشل تحميل المراجعات",
+    ),
     "failedToOpenInBrowser": MessageLookupByLibrary.simpleMessage(
       "فشل الفتح في المتصفح",
     ),
@@ -456,6 +474,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "hidden": MessageLookupByLibrary.simpleMessage("مخفي"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "hoursAgo": m9,
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "يجب أن يكون حجم الصورة أقل من 5 ميجابايت",
     ),
@@ -463,15 +482,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "incorrectCredentials": MessageLookupByLibrary.simpleMessage(
       "البريد الإلكتروني أو كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.",
     ),
-    "ingredientCount": m7,
+    "ingredientCount": m10,
     "ingredientHint": MessageLookupByLibrary.simpleMessage(
       "مثال: دجاج، أرز، خضروات",
     ),
-    "ingredientLabel": m8,
+    "ingredientLabel": m11,
     "ingredientPerLine": MessageLookupByLibrary.simpleMessage(
       "مكوّن واحد في كل سطر لقوائم واضحة.",
     ),
-    "ingredientsCount": m9,
+    "ingredientsCount": m12,
     "ingredientsDescription": MessageLookupByLibrary.simpleMessage(
       "أدرج المكونات الرئيسية لمساعدة العملاء ذوي التفضيلات الغذائية أو الحساسية",
     ),
@@ -513,7 +532,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم تحديث الصنف في قائمتك بنجاح.",
     ),
     "itemViews": MessageLookupByLibrary.simpleMessage("مشاهدات الأصناف"),
-    "itemViewsCount": m10,
+    "itemViewsCount": m13,
     "itemVisibilityDescription": MessageLookupByLibrary.simpleMessage(
       "تحكم في ظهور هذا الصنف للعملاء",
     ),
@@ -521,7 +540,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "الصنف مرئي للعملاء",
     ),
     "items": MessageLookupByLibrary.simpleMessage("الأصناف"),
-    "itemsCount": m11,
+    "itemsCount": m14,
+    "justNow": MessageLookupByLibrary.simpleMessage("الآن"),
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "later": MessageLookupByLibrary.simpleMessage("لاحقًا"),
     "leaderboard": MessageLookupByLibrary.simpleMessage("لوحة المتصدرين"),
@@ -567,6 +587,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "menuUrlCopied": MessageLookupByLibrary.simpleMessage(
       "تم نسخ رابط القائمة إلى الحافظة",
     ),
+    "minutesAgo": m15,
     "missingRelatedData": MessageLookupByLibrary.simpleMessage(
       "فشلت العملية لأنها تعتمد على بيانات مفقودة.",
     ),
@@ -627,6 +648,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "noRedirectLink": MessageLookupByLibrary.simpleMessage(
       "لا يوجد رابط إعادة توجيه",
     ),
+    "noReviewsForFilter": MessageLookupByLibrary.simpleMessage(
+      "لا توجد مراجعات بهذا التقييم بعد",
+    ),
+    "noReviewsYet": MessageLookupByLibrary.simpleMessage("لا توجد مراجعات بعد"),
     "notificationSettings": MessageLookupByLibrary.simpleMessage(
       "إعدادات الإشعارات",
     ),
@@ -683,6 +708,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage(
       "تم إرسال رمز التحقق إلى بريدك الإلكتروني",
     ),
+    "outOfFive": m16,
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordChanged": MessageLookupByLibrary.simpleMessage(
       "تم تغيير كلمة المرور",
@@ -783,6 +809,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "quickBrownFox": MessageLookupByLibrary.simpleMessage(
       "الثعلب البني السريع",
+    ),
+    "ratingsAndReviews": MessageLookupByLibrary.simpleMessage(
+      "التقييمات والمراجعات",
+    ),
+    "ratingsAndReviewsDescription": MessageLookupByLibrary.simpleMessage(
+      "أحدث التقييمات وآراء عملائك",
     ),
     "recordAlreadyExists": MessageLookupByLibrary.simpleMessage(
       "هذا السجل موجود بالفعل. يرجى استخدام سجل مختلف.",
@@ -931,7 +963,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "topItemsDescription": MessageLookupByLibrary.simpleMessage(
       "الأصناف الأكثر مشاهدة في قائمتك هذا الأسبوع",
     ),
-    "totalClicks": m12,
+    "totalClicks": m17,
     "totalMenuViews": MessageLookupByLibrary.simpleMessage(
       "إجمالي مشاهدات القائمة",
     ),
@@ -979,7 +1011,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "verifyEmail": MessageLookupByLibrary.simpleMessage(
       "تأكيد البريد الإلكتروني",
     ),
-    "version": m13,
+    "version": m18,
     "versionLoading": MessageLookupByLibrary.simpleMessage(
       "جارٍ تحميل RestoQR...",
     ),
@@ -1000,5 +1032,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekly": MessageLookupByLibrary.simpleMessage("هذا الأسبوع"),
     "welcomeBack": MessageLookupByLibrary.simpleMessage("مرحبًا بعودتك"),
     "welcomeBackHome": MessageLookupByLibrary.simpleMessage("مرحبًا بعودتك"),
+    "yesterday": MessageLookupByLibrary.simpleMessage("أمس"),
   };
 }

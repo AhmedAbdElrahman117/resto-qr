@@ -22,32 +22,42 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(count) => "Interacciones: ${count}";
 
-  static String m1(count) => "${count} clics";
+  static String m1(count) => "Basado en ${count} reseñas";
 
-  static String m2(price) => "Precio actual: ${price}";
+  static String m2(count) => "${count} clics";
 
-  static String m3(value) => "Porcentaje de descuento: ${value}%";
+  static String m3(price) => "Precio actual: ${price}";
 
-  static String m4(date) => "Finalizado: ${date}";
+  static String m4(count) => "Hace ${count} días";
 
-  static String m5(date) => "Caduca: ${date}";
+  static String m5(value) => "Porcentaje de descuento: ${value}%";
 
-  static String m6(message) =>
+  static String m6(date) => "Finalizado: ${date}";
+
+  static String m7(date) => "Caduca: ${date}";
+
+  static String m8(message) =>
       "No se han podido cargar los artículos: ${message}";
 
-  static String m7(count) => "${count} artículos";
+  static String m9(count) => "Hace ${count} h";
 
-  static String m8(index) => "Ingrediente ${index}";
+  static String m10(count) => "${count} artículos";
 
-  static String m9(count) => "${count} ingredientes";
+  static String m11(index) => "Ingrediente ${index}";
 
-  static String m10(count) => "${count} visitas";
+  static String m12(count) => "${count} ingredientes";
 
-  static String m11(count) => "${count} artículos";
+  static String m13(count) => "${count} visitas";
 
-  static String m12(count) => "${count} clics en total";
+  static String m14(count) => "${count} artículos";
 
-  static String m13(version) => "RestoQR ${version}";
+  static String m15(count) => "Hace ${count} min";
+
+  static String m16(max) => "de ${max}";
+
+  static String m17(count) => "${count} clics en total";
+
+  static String m18(version) => "RestoQR ${version}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -110,6 +120,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "adjustCardCorners": MessageLookupByLibrary.simpleMessage(
       "Ajusta el redondeado de las esquinas de las tarjetas",
     ),
+    "all": MessageLookupByLibrary.simpleMessage("Todas"),
+    "anonymousCustomer": MessageLookupByLibrary.simpleMessage("Cliente"),
     "applyDiscount": MessageLookupByLibrary.simpleMessage("Aplicar descuento"),
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage(
       "Al menos 8 caracteres",
@@ -156,6 +168,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bannerUpdatedDescription": MessageLookupByLibrary.simpleMessage(
       "Tu banner se ha actualizado correctamente.",
     ),
+    "basedOnReviews": m1,
     "brandPrimaryColor": MessageLookupByLibrary.simpleMessage(
       "Color principal de la marca",
     ),
@@ -259,7 +272,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseTypography": MessageLookupByLibrary.simpleMessage(
       "Elige la tipografía que mejor encaje con el estilo de tu restaurante",
     ),
-    "clicks": m1,
+    "clicks": m2,
     "closeTime": MessageLookupByLibrary.simpleMessage("Hora de cierre"),
     "closeTimeRequired": MessageLookupByLibrary.simpleMessage(
       "La hora de cierre es obligatoria",
@@ -284,9 +297,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "createLoginCredentials": MessageLookupByLibrary.simpleMessage(
       "Crea tus credenciales de acceso para gestionar el menú de tu restaurante.",
     ),
-    "currentPrice": m2,
+    "currentPrice": m3,
     "currentSelection": MessageLookupByLibrary.simpleMessage(
       "Selección actual",
+    ),
+    "customerReviews": MessageLookupByLibrary.simpleMessage(
+      "Reseñas de clientes",
     ),
     "customizeBrandPrimaryColor": MessageLookupByLibrary.simpleMessage(
       "Personaliza el color principal de tu marca",
@@ -311,6 +327,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Descubre qué les apetece a tus clientes. Controla las visitas al menú y los artículos populares para maximizar tus ingresos",
     ),
     "dataError": MessageLookupByLibrary.simpleMessage("Error de datos"),
+    "daysAgo": m4,
     "defaultLanguage": MessageLookupByLibrary.simpleMessage("Predeterminado"),
     "delete": MessageLookupByLibrary.simpleMessage("Eliminar"),
     "deleteBanner": MessageLookupByLibrary.simpleMessage("Eliminar banner"),
@@ -344,7 +361,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "discountLessThanOriginal": MessageLookupByLibrary.simpleMessage(
       "El precio rebajado debe ser inferior al precio original",
     ),
-    "discountPercentage": m3,
+    "discountPercentage": m5,
     "discountedPrice": MessageLookupByLibrary.simpleMessage("Precio rebajado"),
     "discountedPriceHint": MessageLookupByLibrary.simpleMessage(
       "Introduce el nuevo precio (p. ej., 19,99)",
@@ -382,7 +399,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "enableShadow": MessageLookupByLibrary.simpleMessage("Activar sombra"),
     "endDate": MessageLookupByLibrary.simpleMessage("Fecha de finalización"),
-    "ended": m4,
+    "ended": m6,
     "enterCategoryName": MessageLookupByLibrary.simpleMessage(
       "Introduce el nombre de la categoría",
     ),
@@ -434,7 +451,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Fecha y hora de caducidad (opcional)",
     ),
     "expired": MessageLookupByLibrary.simpleMessage("Caducado"),
-    "expires": m5,
+    "expires": m7,
     "failedToLoadBanners": MessageLookupByLibrary.simpleMessage(
       "No se han podido cargar los banners",
     ),
@@ -444,7 +461,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "failedToLoadCustomizations": MessageLookupByLibrary.simpleMessage(
       "No se han podido cargar las personalizaciones",
     ),
-    "failedToLoadItems": m6,
+    "failedToLoadItems": m8,
+    "failedToLoadReviews": MessageLookupByLibrary.simpleMessage(
+      "Error al cargar las reseñas",
+    ),
     "failedToOpenInBrowser": MessageLookupByLibrary.simpleMessage(
       "No se pudo abrir en el navegador",
     ),
@@ -493,6 +513,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "hidden": MessageLookupByLibrary.simpleMessage("Oculto"),
     "home": MessageLookupByLibrary.simpleMessage("Inicio"),
+    "hoursAgo": m9,
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "La imagen debe ocupar menos de 5 MB",
     ),
@@ -502,15 +523,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "incorrectCredentials": MessageLookupByLibrary.simpleMessage(
       "El correo electrónico o la contraseña no son correctos. Vuelve a intentarlo.",
     ),
-    "ingredientCount": m7,
+    "ingredientCount": m10,
     "ingredientHint": MessageLookupByLibrary.simpleMessage(
       "p. ej., pollo, arroz, verduras",
     ),
-    "ingredientLabel": m8,
+    "ingredientLabel": m11,
     "ingredientPerLine": MessageLookupByLibrary.simpleMessage(
       "Un ingrediente por línea para crear menús ordenados.",
     ),
-    "ingredientsCount": m9,
+    "ingredientsCount": m12,
     "ingredientsDescription": MessageLookupByLibrary.simpleMessage(
       "Indica los ingredientes principales para ayudar a los clientes con sus preferencias alimentarias o alergias",
     ),
@@ -554,7 +575,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "El artículo se ha actualizado correctamente en tu menú.",
     ),
     "itemViews": MessageLookupByLibrary.simpleMessage("Visitas a artículos"),
-    "itemViewsCount": m10,
+    "itemViewsCount": m13,
     "itemVisibilityDescription": MessageLookupByLibrary.simpleMessage(
       "Controla si este artículo es visible para los clientes",
     ),
@@ -562,7 +583,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Artículo visible para los clientes",
     ),
     "items": MessageLookupByLibrary.simpleMessage("Artículos"),
-    "itemsCount": m11,
+    "itemsCount": m14,
+    "justNow": MessageLookupByLibrary.simpleMessage("Justo ahora"),
     "language": MessageLookupByLibrary.simpleMessage("Idioma"),
     "later": MessageLookupByLibrary.simpleMessage("Más tarde"),
     "leaderboard": MessageLookupByLibrary.simpleMessage("Clasificación"),
@@ -612,6 +634,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "menuUrlCopied": MessageLookupByLibrary.simpleMessage(
       "URL del menú copiada al portapapeles",
     ),
+    "minutesAgo": m15,
     "missingRelatedData": MessageLookupByLibrary.simpleMessage(
       "La operación ha fallado porque faltan datos relacionados.",
     ),
@@ -672,6 +695,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "noRedirectLink": MessageLookupByLibrary.simpleMessage(
       "Sin enlace de redirección",
     ),
+    "noReviewsForFilter": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay reseñas con esta calificación",
+    ),
+    "noReviewsYet": MessageLookupByLibrary.simpleMessage("Aún no hay reseñas"),
     "notificationSettings": MessageLookupByLibrary.simpleMessage(
       "Configuración de notificaciones",
     ),
@@ -734,6 +761,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage(
       "Se ha enviado un OTP a tu correo electrónico",
     ),
+    "outOfFive": m16,
     "password": MessageLookupByLibrary.simpleMessage("Contraseña"),
     "passwordChanged": MessageLookupByLibrary.simpleMessage(
       "Contraseña cambiada",
@@ -838,6 +866,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "quickBrownFox": MessageLookupByLibrary.simpleMessage(
       "El veloz zorro marrón",
+    ),
+    "ratingsAndReviews": MessageLookupByLibrary.simpleMessage(
+      "Calificaciones y Reseñas",
+    ),
+    "ratingsAndReviewsDescription": MessageLookupByLibrary.simpleMessage(
+      "Últimas valoraciones y comentarios de tus clientes",
     ),
     "recordAlreadyExists": MessageLookupByLibrary.simpleMessage(
       "Este registro ya existe. Utiliza otro diferente.",
@@ -1014,7 +1048,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "topItemsDescription": MessageLookupByLibrary.simpleMessage(
       "Los artículos más visitados de tu menú esta semana",
     ),
-    "totalClicks": m12,
+    "totalClicks": m17,
     "totalMenuViews": MessageLookupByLibrary.simpleMessage(
       "Visualizaciones totales del menú",
     ),
@@ -1072,7 +1106,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "verifyEmail": MessageLookupByLibrary.simpleMessage(
       "Verificar correo electrónico",
     ),
-    "version": m13,
+    "version": m18,
     "versionLoading": MessageLookupByLibrary.simpleMessage(
       "Cargando RestoQR...",
     ),
@@ -1099,5 +1133,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "welcomeBackHome": MessageLookupByLibrary.simpleMessage(
       "Te damos de nuevo la bienvenida",
     ),
+    "yesterday": MessageLookupByLibrary.simpleMessage("Ayer"),
   };
 }

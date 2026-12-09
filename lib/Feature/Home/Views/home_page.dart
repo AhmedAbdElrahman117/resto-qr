@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
@@ -8,16 +7,19 @@ import 'package:resto_qr/Core/Utils/navigation.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/sliver_sized_box.dart';
 import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_cubit.dart';
-import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
+import 'package:resto_qr/Feature/Home/Models/review_model.dart';
+import 'package:resto_qr/Feature/Home/View%20Model/Customer%20Reviews%20Cubit/customer_reviews_cubit.dart';
 import 'package:resto_qr/Feature/Home/View%20Model/Home%20Cubit/home_cubit.dart';
 import 'package:resto_qr/Feature/Home/View%20Model/Home%20Cubit/home_state.dart';
 import 'package:resto_qr/Feature/Home/View%20Model/Top%20Items%20Cubit/top_items_cubit.dart';
+import 'package:resto_qr/Feature/Home/Views/customer_reviews_view.dart';
 import 'package:resto_qr/Feature/Home/Views/top_items_view.dart';
 import 'package:resto_qr/Feature/Home/Widgets/dashboard.dart';
 import 'package:resto_qr/Feature/Home/Widgets/home_app_bar.dart';
+import 'package:resto_qr/Feature/Home/Widgets/rating_summary_card.dart';
+import 'package:resto_qr/Feature/Home/Widgets/review_card.dart';
 import 'package:resto_qr/Feature/Home/Widgets/top_banners_card.dart';
-import 'package:resto_qr/Feature/Home/Widgets/top_category_tile.dart';
 import 'package:resto_qr/Feature/Home/Widgets/top_item_tile.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
 import 'package:resto_qr/Feature/Website/Banners/View%20Model/banner_cubit.dart';
@@ -25,9 +27,7 @@ import 'package:resto_qr/Feature/Website/Banners/banner_management_page.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, required this.bottomNavController});
-
-  final PersistentTabController bottomNavController;
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -264,9 +264,20 @@ class _HomePageState extends State<HomePage>
                   SliverToBoxAdapter(
                     child: sectionHeader(
                       context,
-                      l10n.topCategories,
+                      l10n.ratingsAndReviews,
                       () {
-                        widget.bottomNavController.jumpToTab(1);
+                        final user = context.read<LoginCubit>().state.user;
+                        Navigation().push(
+                          context,
+                          BlocProvider(
+                            create: (_) => CustomerReviewsCubit(
+                              restaurantId: user.restaurantID!,
+                            ),
+                            child: CustomerReviewsView(
+                              restaurantName: user.restaurantName,
+                            ),
+                          ),
+                        );
                       },
                     ),
                   ),
@@ -275,7 +286,7 @@ class _HomePageState extends State<HomePage>
 
                   SliverToBoxAdapter(
                     child: Text(
-                      l10n.topCategoriesDescription,
+                      l10n.ratingsAndReviewsDescription,
                       style: AppText().caption(context),
                     ),
                   ),
@@ -285,15 +296,15 @@ class _HomePageState extends State<HomePage>
                   BlocWidget<HomeCubit, HomeState>(
                     isSliver: true,
                     buildWhen: (prev, curr) =>
-                        curr is CategoriesLoadingState ||
-                        curr is CategoriesLoadedState ||
-                        curr is CategoriesErrorState ||
-                        curr is CategoriesEmptyState,
+                        curr is ReviewsLoadingState ||
+                        curr is ReviewsLoadedState ||
+                        curr is ReviewsErrorState ||
+                        curr is ReviewsEmptyState,
                     emptyBuilder: (context, state) => SliverFillRemaining(
                       hasScrollBody: false,
                       child: Center(
                         child: Text(
-                          l10n.noCategoriesFound,
+                          l10n.noReviewsYet,
                           style: AppText().caption(context),
                         ),
                       ),
@@ -302,30 +313,54 @@ class _HomePageState extends State<HomePage>
                       hasScrollBody: false,
                       child: Center(
                         child: Text(
-                          l10n.failedToLoadCategories,
+                          l10n.failedToLoadReviews,
                           style: AppText().caption(context),
                         ),
                       ),
                     ),
-                    loadingBuilder: (context, state) => loadingList(
-                      child: TopCategoryTile(
-                        category: EmptyCategoryModel(),
-                        rank: AppLocalization.formatNumber(1, context: context),
+                    loadingBuilder: (context, state) => Skeletonizer.sliver(
+                      enabled: true,
+                      child: SliverMainAxisGroup(
+                        slivers: [
+                          const SliverToBoxAdapter(
+                            child: RatingSummaryCard(
+                              summary: RatingSummaryModel.empty(),
+                            ),
+                          ),
+                          const SliverSizedBox(height: 12),
+                          SliverList.separated(
+                            itemCount: 3,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 12),
+                            itemBuilder: (_, _) =>
+                                const ReviewCard(review: EmptyReviewModel()),
+                          ),
+                        ],
                       ),
                     ),
                     childBuilder: (context, state) {
-                      var data = state.data as List<CategoryModel>;
-
-                      return SliverList.separated(
-                        itemCount: data.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 12),
-                        itemBuilder: (context, index) => TopCategoryTile(
-                          category: data[index],
-                          rank: AppLocalization.formatNumber(
-                            index + 1,
-                            context: context,
+                      final data = state.data as HomeReviewsData;
+                      return SliverMainAxisGroup(
+                        slivers: [
+                          SliverToBoxAdapter(
+                            child: RatingSummaryCard(
+                              summary: data.summary,
+                            ),
                           ),
-                        ),
+                          const SliverSizedBox(height: 12),
+                          SliverList.separated(
+                            itemCount: data.reviews.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 12),
+                            itemBuilder: (context, index) {
+                              final review = data.reviews[index];
+                              return ReviewCard(
+                                key: ValueKey(review.id),
+                                review: review,
+                              );
+                            },
+                          ),
+                        ],
                       );
                     },
                   ),

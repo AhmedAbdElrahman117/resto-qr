@@ -22,31 +22,41 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(count) => "反応：${count}";
 
-  static String m1(count) => "${count} 回のクリック";
+  static String m1(count) => "${count}件のレビューに基づく";
 
-  static String m2(price) => "現在の価格：${price}";
+  static String m2(count) => "${count} 回のクリック";
 
-  static String m3(value) => "割引率：${value}%";
+  static String m3(price) => "現在の価格：${price}";
 
-  static String m4(date) => "終了：${date}";
+  static String m4(count) => "${count}日前";
 
-  static String m5(date) => "有効期限：${date}";
+  static String m5(value) => "割引率：${value}%";
 
-  static String m6(message) => "商品の読み込みに失敗しました：${message}";
+  static String m6(date) => "終了：${date}";
 
-  static String m7(count) => "${count} 個";
+  static String m7(date) => "有効期限：${date}";
 
-  static String m8(index) => "材料 ${index}";
+  static String m8(message) => "商品の読み込みに失敗しました：${message}";
 
-  static String m9(count) => "${count} 個の材料";
+  static String m9(count) => "${count}時間前";
 
-  static String m10(count) => "${count} 回の閲覧";
+  static String m10(count) => "${count} 個";
 
-  static String m11(count) => "${count} 個の商品";
+  static String m11(index) => "材料 ${index}";
 
-  static String m12(count) => "合計 ${count} 回のクリック";
+  static String m12(count) => "${count} 個の材料";
 
-  static String m13(version) => "RestoQR ${version}";
+  static String m13(count) => "${count} 回の閲覧";
+
+  static String m14(count) => "${count} 個の商品";
+
+  static String m15(count) => "${count}分前";
+
+  static String m16(max) => "${max}点満点";
+
+  static String m17(count) => "合計 ${count} 回のクリック";
+
+  static String m18(version) => "RestoQR ${version}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -97,6 +107,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "お客様がレストランを見つけられるよう、店舗情報を追加してください。",
     ),
     "adjustCardCorners": MessageLookupByLibrary.simpleMessage("商品カードの角の丸みを調整"),
+    "all": MessageLookupByLibrary.simpleMessage("すべて"),
+    "anonymousCustomer": MessageLookupByLibrary.simpleMessage("お客様"),
     "applyDiscount": MessageLookupByLibrary.simpleMessage("割引を適用"),
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage("8文字以上"),
     "atLeastOneNumber": MessageLookupByLibrary.simpleMessage("数字を1つ以上"),
@@ -133,6 +145,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bannerUpdatedDescription": MessageLookupByLibrary.simpleMessage(
       "バナーが正常に更新されました。",
     ),
+    "basedOnReviews": m1,
     "brandPrimaryColor": MessageLookupByLibrary.simpleMessage("ブランドのメインカラー"),
     "buildYourMenu": MessageLookupByLibrary.simpleMessage("メニューを作成"),
     "buildYourMenuDescription": MessageLookupByLibrary.simpleMessage(
@@ -202,7 +215,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseTypography": MessageLookupByLibrary.simpleMessage(
       "レストランのスタイルに合うタイポグラフィを選択してください",
     ),
-    "clicks": m1,
+    "clicks": m2,
     "closeTime": MessageLookupByLibrary.simpleMessage("閉店時間"),
     "closeTimeRequired": MessageLookupByLibrary.simpleMessage("閉店時間は必須です"),
     "closeTimeSameAsOpen": MessageLookupByLibrary.simpleMessage(
@@ -217,8 +230,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "createLoginCredentials": MessageLookupByLibrary.simpleMessage(
       "レストランのメニューを管理するためのログイン情報を作成してください。",
     ),
-    "currentPrice": m2,
+    "currentPrice": m3,
     "currentSelection": MessageLookupByLibrary.simpleMessage("現在の選択"),
+    "customerReviews": MessageLookupByLibrary.simpleMessage("カスタマーレビュー"),
     "customizeBrandPrimaryColor": MessageLookupByLibrary.simpleMessage(
       "ブランドのメインカラーをカスタマイズ",
     ),
@@ -240,6 +254,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "お客様が何を求めているかを把握しましょう。メニューの閲覧数や人気商品を追跡して、収益を最大化します",
     ),
     "dataError": MessageLookupByLibrary.simpleMessage("データエラー"),
+    "daysAgo": m4,
     "defaultLanguage": MessageLookupByLibrary.simpleMessage("デフォルト"),
     "delete": MessageLookupByLibrary.simpleMessage("削除"),
     "deleteBanner": MessageLookupByLibrary.simpleMessage("バナーを削除"),
@@ -269,7 +284,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "discountLessThanOriginal": MessageLookupByLibrary.simpleMessage(
       "割引後の価格は元の価格より低くする必要があります",
     ),
-    "discountPercentage": m3,
+    "discountPercentage": m5,
     "discountedPrice": MessageLookupByLibrary.simpleMessage("割引後の価格"),
     "discountedPriceHint": MessageLookupByLibrary.simpleMessage(
       "新しい価格を入力（例：19.99）",
@@ -299,7 +314,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "emailRequired": MessageLookupByLibrary.simpleMessage("メールアドレスは必須です"),
     "enableShadow": MessageLookupByLibrary.simpleMessage("影を有効にする"),
     "endDate": MessageLookupByLibrary.simpleMessage("終了日"),
-    "ended": m4,
+    "ended": m6,
     "enterCategoryName": MessageLookupByLibrary.simpleMessage(
       "カテゴリー名を入力してください",
     ),
@@ -337,7 +352,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "有効期限日時（任意）",
     ),
     "expired": MessageLookupByLibrary.simpleMessage("期限切れ"),
-    "expires": m5,
+    "expires": m7,
     "failedToLoadBanners": MessageLookupByLibrary.simpleMessage(
       "バナーの読み込みに失敗しました",
     ),
@@ -347,7 +362,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "failedToLoadCustomizations": MessageLookupByLibrary.simpleMessage(
       "カスタマイズの読み込みに失敗しました",
     ),
-    "failedToLoadItems": m6,
+    "failedToLoadItems": m8,
+    "failedToLoadReviews": MessageLookupByLibrary.simpleMessage(
+      "レビューの読み込みに失敗しました",
+    ),
     "failedToOpenInBrowser": MessageLookupByLibrary.simpleMessage(
       "ブラウザで開けませんでした",
     ),
@@ -386,6 +404,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "grilledSalmon": MessageLookupByLibrary.simpleMessage("グリルサーモン — \$18.99"),
     "hidden": MessageLookupByLibrary.simpleMessage("非表示"),
     "home": MessageLookupByLibrary.simpleMessage("ホーム"),
+    "hoursAgo": m9,
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "画像は5MB未満である必要があります",
     ),
@@ -393,13 +412,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "incorrectCredentials": MessageLookupByLibrary.simpleMessage(
       "メールアドレスまたはパスワードが正しくありません。もう一度お試しください。",
     ),
-    "ingredientCount": m7,
+    "ingredientCount": m10,
     "ingredientHint": MessageLookupByLibrary.simpleMessage("例：鶏肉、米、野菜"),
-    "ingredientLabel": m8,
+    "ingredientLabel": m11,
     "ingredientPerLine": MessageLookupByLibrary.simpleMessage(
       "見やすいメニューにするため、材料は1行に1つ入力してください。",
     ),
-    "ingredientsCount": m9,
+    "ingredientsCount": m12,
     "ingredientsDescription": MessageLookupByLibrary.simpleMessage(
       "食事制限やアレルギーのあるお客様のために主な材料を記載してください",
     ),
@@ -435,13 +454,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "商品がメニューで正常に更新されました。",
     ),
     "itemViews": MessageLookupByLibrary.simpleMessage("商品閲覧数"),
-    "itemViewsCount": m10,
+    "itemViewsCount": m13,
     "itemVisibilityDescription": MessageLookupByLibrary.simpleMessage(
       "この商品をお客様に表示するかどうかを設定します",
     ),
     "itemVisibleToCustomers": MessageLookupByLibrary.simpleMessage("商品をお客様に表示"),
     "items": MessageLookupByLibrary.simpleMessage("商品"),
-    "itemsCount": m11,
+    "itemsCount": m14,
+    "justNow": MessageLookupByLibrary.simpleMessage("たった今"),
     "language": MessageLookupByLibrary.simpleMessage("言語"),
     "later": MessageLookupByLibrary.simpleMessage("後で"),
     "leaderboard": MessageLookupByLibrary.simpleMessage("ランキング"),
@@ -481,6 +501,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "menuUrlCopied": MessageLookupByLibrary.simpleMessage(
       "メニューURLをクリップボードにコピーしました",
     ),
+    "minutesAgo": m15,
     "missingRelatedData": MessageLookupByLibrary.simpleMessage(
       "必要な関連データがないため、操作に失敗しました。",
     ),
@@ -523,6 +544,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "noOffersYet": MessageLookupByLibrary.simpleMessage("オファーはまだありません"),
     "noRedirect": MessageLookupByLibrary.simpleMessage("リダイレクトなし"),
     "noRedirectLink": MessageLookupByLibrary.simpleMessage("リダイレクトリンクなし"),
+    "noReviewsForFilter": MessageLookupByLibrary.simpleMessage(
+      "この評価のレビューはまだありません",
+    ),
+    "noReviewsYet": MessageLookupByLibrary.simpleMessage("まだレビューがありません"),
     "notificationSettings": MessageLookupByLibrary.simpleMessage("通知設定"),
     "notificationSettingsDescription": MessageLookupByLibrary.simpleMessage(
       "ここでの変更は、この端末の通知にのみ適用されます。",
@@ -575,6 +600,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage(
       "OTPをメールアドレスに送信しました",
     ),
+    "outOfFive": m16,
     "password": MessageLookupByLibrary.simpleMessage("パスワード"),
     "passwordChanged": MessageLookupByLibrary.simpleMessage("パスワードを変更しました"),
     "passwordChangedDescription": MessageLookupByLibrary.simpleMessage(
@@ -654,6 +680,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "QRコードURLの共有中にエラーが発生しました。もう一度お試しください。",
     ),
     "quickBrownFox": MessageLookupByLibrary.simpleMessage("素早い茶色のキツネ"),
+    "ratingsAndReviews": MessageLookupByLibrary.simpleMessage("評価とレビュー"),
+    "ratingsAndReviewsDescription": MessageLookupByLibrary.simpleMessage(
+      "お客様からの最新の評価とフィードバック",
+    ),
     "recordAlreadyExists": MessageLookupByLibrary.simpleMessage(
       "このレコードはすでに存在します。別のものを使用してください。",
     ),
@@ -785,7 +815,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "topItemsDescription": MessageLookupByLibrary.simpleMessage(
       "今週、メニュー全体で最も閲覧された商品",
     ),
-    "totalClicks": m12,
+    "totalClicks": m17,
     "totalMenuViews": MessageLookupByLibrary.simpleMessage("メニュー総閲覧数"),
     "totalMenuVisits": MessageLookupByLibrary.simpleMessage("メニュー総訪問数"),
     "unexpectedError": MessageLookupByLibrary.simpleMessage("予期しないエラー"),
@@ -825,7 +855,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "verify": MessageLookupByLibrary.simpleMessage("確認"),
     "verifyEmail": MessageLookupByLibrary.simpleMessage("メールアドレスを確認"),
-    "version": m13,
+    "version": m18,
     "versionLoading": MessageLookupByLibrary.simpleMessage("RestoQRを読み込み中..."),
     "visibleToCustomers": MessageLookupByLibrary.simpleMessage("お客様に表示"),
     "visibleToCustomersDescription": MessageLookupByLibrary.simpleMessage(
@@ -844,5 +874,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekly": MessageLookupByLibrary.simpleMessage("今週"),
     "welcomeBack": MessageLookupByLibrary.simpleMessage("おかえりなさい"),
     "welcomeBackHome": MessageLookupByLibrary.simpleMessage("おかえりなさい"),
+    "yesterday": MessageLookupByLibrary.simpleMessage("昨日"),
   };
 }

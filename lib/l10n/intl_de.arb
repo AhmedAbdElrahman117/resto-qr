@@ -481,5 +481,20 @@
     "selectCloseTime": "Schließzeit wählen",
     "openTimeRequired": "Öffnungszeit ist erforderlich",
     "closeTimeRequired": "Schließzeit ist erforderlich",
-    "closeTimeSameAsOpen": "Schließzeit muss sich von der Öffnungszeit unterscheiden"
+    "closeTimeSameAsOpen": "Schließzeit muss sich von der Öffnungszeit unterscheiden",
+    "ratingsAndReviews": "Bewertungen & Rezensionen",
+    "ratingsAndReviewsDescription": "Neueste Bewertungen und Feedback Ihrer Gäste",
+    "outOfFive": "von {max}",
+    "basedOnReviews": "Basierend auf {count} Bewertungen",
+    "noReviewsYet": "Noch keine Bewertungen",
+    "failedToLoadReviews": "Bewertungen konnten nicht geladen werden",
+    "customerReviews": "Kundenbewertungen",
+    "all": "Alle",
+    "noReviewsForFilter": "Noch keine Bewertungen mit dieser Sterneanzahl",
+    "justNow": "Gerade eben",
+    "minutesAgo": "Vor {count} Min.",
+    "hoursAgo": "Vor {count} Std.",
+    "yesterday": "Gestern",
+    "daysAgo": "Vor {count} Tagen",
+    "anonymousCustomer": "Gast"
 }

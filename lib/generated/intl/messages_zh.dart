@@ -22,31 +22,41 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(count) => "互动次数：${count}";
 
-  static String m1(count) => "${count} 次点击";
+  static String m1(count) => "基于 ${count} 条评价";
 
-  static String m2(price) => "当前价格：${price}";
+  static String m2(count) => "${count} 次点击";
 
-  static String m3(value) => "折扣百分比：${value}%";
+  static String m3(price) => "当前价格：${price}";
 
-  static String m4(date) => "结束时间：${date}";
+  static String m4(count) => "${count} 天前";
 
-  static String m5(date) => "到期时间：${date}";
+  static String m5(value) => "折扣百分比：${value}%";
 
-  static String m6(message) => "加载商品失败：${message}";
+  static String m6(date) => "结束时间：${date}";
 
-  static String m7(count) => "${count} 项";
+  static String m7(date) => "到期时间：${date}";
 
-  static String m8(index) => "食材 ${index}";
+  static String m8(message) => "加载商品失败：${message}";
 
-  static String m9(count) => "${count} 种食材";
+  static String m9(count) => "${count} 小时前";
 
-  static String m10(count) => "${count} 次浏览";
+  static String m10(count) => "${count} 项";
 
-  static String m11(count) => "${count} 件商品";
+  static String m11(index) => "食材 ${index}";
 
-  static String m12(count) => "共 ${count} 次点击";
+  static String m12(count) => "${count} 种食材";
 
-  static String m13(version) => "RestoQR ${version}";
+  static String m13(count) => "${count} 次浏览";
+
+  static String m14(count) => "${count} 件商品";
+
+  static String m15(count) => "${count} 分钟前";
+
+  static String m16(max) => "满分 ${max}";
+
+  static String m17(count) => "共 ${count} 次点击";
+
+  static String m18(version) => "RestoQR ${version}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -93,6 +103,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "添加餐厅详情，让顾客能够找到您。",
     ),
     "adjustCardCorners": MessageLookupByLibrary.simpleMessage("调整商品卡片的圆角"),
+    "all": MessageLookupByLibrary.simpleMessage("全部"),
+    "anonymousCustomer": MessageLookupByLibrary.simpleMessage("顾客"),
     "applyDiscount": MessageLookupByLibrary.simpleMessage("应用折扣"),
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage("至少8个字符"),
     "atLeastOneNumber": MessageLookupByLibrary.simpleMessage("至少包含一个数字"),
@@ -129,6 +141,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bannerUpdatedDescription": MessageLookupByLibrary.simpleMessage(
       "您的横幅已成功更新。",
     ),
+    "basedOnReviews": m1,
     "brandPrimaryColor": MessageLookupByLibrary.simpleMessage("品牌主色"),
     "buildYourMenu": MessageLookupByLibrary.simpleMessage("创建菜单"),
     "buildYourMenuDescription": MessageLookupByLibrary.simpleMessage(
@@ -196,7 +209,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseTypography": MessageLookupByLibrary.simpleMessage(
       "选择与您餐厅风格相匹配的字体排版",
     ),
-    "clicks": m1,
+    "clicks": m2,
     "closeTime": MessageLookupByLibrary.simpleMessage("营业结束"),
     "closeTimeRequired": MessageLookupByLibrary.simpleMessage("请选择营业结束时间"),
     "closeTimeSameAsOpen": MessageLookupByLibrary.simpleMessage(
@@ -211,8 +224,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "createLoginCredentials": MessageLookupByLibrary.simpleMessage(
       "创建登录凭据，以管理您的餐厅菜单。",
     ),
-    "currentPrice": m2,
+    "currentPrice": m3,
     "currentSelection": MessageLookupByLibrary.simpleMessage("当前选择"),
+    "customerReviews": MessageLookupByLibrary.simpleMessage("顾客评价"),
     "customizeBrandPrimaryColor": MessageLookupByLibrary.simpleMessage(
       "自定义品牌主色",
     ),
@@ -230,6 +244,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "了解顾客想吃什么。跟踪菜单浏览量和热门商品，最大化您的收入",
     ),
     "dataError": MessageLookupByLibrary.simpleMessage("数据错误"),
+    "daysAgo": m4,
     "defaultLanguage": MessageLookupByLibrary.simpleMessage("默认"),
     "delete": MessageLookupByLibrary.simpleMessage("删除"),
     "deleteBanner": MessageLookupByLibrary.simpleMessage("删除横幅"),
@@ -257,7 +272,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "discountLessThanOriginal": MessageLookupByLibrary.simpleMessage(
       "折后价格必须低于原价",
     ),
-    "discountPercentage": m3,
+    "discountPercentage": m5,
     "discountedPrice": MessageLookupByLibrary.simpleMessage("折后价格"),
     "discountedPriceHint": MessageLookupByLibrary.simpleMessage(
       "输入新价格（例如：19.99）",
@@ -287,7 +302,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "emailRequired": MessageLookupByLibrary.simpleMessage("电子邮箱为必填项"),
     "enableShadow": MessageLookupByLibrary.simpleMessage("启用阴影"),
     "endDate": MessageLookupByLibrary.simpleMessage("结束日期"),
-    "ended": m4,
+    "ended": m6,
     "enterCategoryName": MessageLookupByLibrary.simpleMessage("请输入分类名称"),
     "enterCountryNameOrCode": MessageLookupByLibrary.simpleMessage(
       "请输入国家名称或代码",
@@ -311,13 +326,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "到期日期和时间（可选）",
     ),
     "expired": MessageLookupByLibrary.simpleMessage("已过期"),
-    "expires": m5,
+    "expires": m7,
     "failedToLoadBanners": MessageLookupByLibrary.simpleMessage("加载横幅失败"),
     "failedToLoadCategories": MessageLookupByLibrary.simpleMessage("加载分类失败"),
     "failedToLoadCustomizations": MessageLookupByLibrary.simpleMessage(
       "加载自定义设置失败",
     ),
-    "failedToLoadItems": m6,
+    "failedToLoadItems": m8,
+    "failedToLoadReviews": MessageLookupByLibrary.simpleMessage("加载评价失败"),
     "failedToOpenInBrowser": MessageLookupByLibrary.simpleMessage("在浏览器中打开失败"),
     "fileNotFound": MessageLookupByLibrary.simpleMessage("找不到请求的文件。"),
     "fileTooLarge": MessageLookupByLibrary.simpleMessage("文件太大。请上传较小的文件。"),
@@ -348,6 +364,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "grilledSalmon": MessageLookupByLibrary.simpleMessage("烤三文鱼 — \$18.99"),
     "hidden": MessageLookupByLibrary.simpleMessage("已隐藏"),
     "home": MessageLookupByLibrary.simpleMessage("首页"),
+    "hoursAgo": m9,
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "图片必须小于5 MB",
     ),
@@ -355,13 +372,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "incorrectCredentials": MessageLookupByLibrary.simpleMessage(
       "电子邮箱或密码不正确。请重试。",
     ),
-    "ingredientCount": m7,
+    "ingredientCount": m10,
     "ingredientHint": MessageLookupByLibrary.simpleMessage("例如：鸡肉、米饭、蔬菜"),
-    "ingredientLabel": m8,
+    "ingredientLabel": m11,
     "ingredientPerLine": MessageLookupByLibrary.simpleMessage(
       "每行填写一种食材，让菜单更清晰。",
     ),
-    "ingredientsCount": m9,
+    "ingredientsCount": m12,
     "ingredientsDescription": MessageLookupByLibrary.simpleMessage(
       "列出主要食材，帮助有饮食偏好或过敏的顾客",
     ),
@@ -391,13 +408,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "商品已成功更新到您的菜单。",
     ),
     "itemViews": MessageLookupByLibrary.simpleMessage("商品浏览量"),
-    "itemViewsCount": m10,
+    "itemViewsCount": m13,
     "itemVisibilityDescription": MessageLookupByLibrary.simpleMessage(
       "控制顾客是否可以看到此商品",
     ),
     "itemVisibleToCustomers": MessageLookupByLibrary.simpleMessage("商品对顾客可见"),
     "items": MessageLookupByLibrary.simpleMessage("商品"),
-    "itemsCount": m11,
+    "itemsCount": m14,
+    "justNow": MessageLookupByLibrary.simpleMessage("刚刚"),
     "language": MessageLookupByLibrary.simpleMessage("语言"),
     "later": MessageLookupByLibrary.simpleMessage("稍后"),
     "leaderboard": MessageLookupByLibrary.simpleMessage("排行榜"),
@@ -433,6 +451,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "及时了解顾客与菜单的互动",
     ),
     "menuUrlCopied": MessageLookupByLibrary.simpleMessage("菜单网址已复制到剪贴板"),
+    "minutesAgo": m15,
     "missingRelatedData": MessageLookupByLibrary.simpleMessage(
       "由于缺少相关数据，操作失败。",
     ),
@@ -467,6 +486,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "noOffersYet": MessageLookupByLibrary.simpleMessage("暂无优惠"),
     "noRedirect": MessageLookupByLibrary.simpleMessage("不跳转"),
     "noRedirectLink": MessageLookupByLibrary.simpleMessage("无跳转链接"),
+    "noReviewsForFilter": MessageLookupByLibrary.simpleMessage("暂无此评分的评价"),
+    "noReviewsYet": MessageLookupByLibrary.simpleMessage("暂无评价"),
     "notificationSettings": MessageLookupByLibrary.simpleMessage("通知设置"),
     "notificationSettingsDescription": MessageLookupByLibrary.simpleMessage(
       "此处的更改仅影响此设备上的通知。",
@@ -505,6 +526,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpRequired": MessageLookupByLibrary.simpleMessage("OTP为必填项"),
     "otpSent": MessageLookupByLibrary.simpleMessage("OTP已发送"),
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage("OTP已发送至您的电子邮箱"),
+    "outOfFive": m16,
     "password": MessageLookupByLibrary.simpleMessage("密码"),
     "passwordChanged": MessageLookupByLibrary.simpleMessage("密码已修改"),
     "passwordChangedDescription": MessageLookupByLibrary.simpleMessage(
@@ -576,6 +598,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "分享二维码网址时发生错误。请重试。",
     ),
     "quickBrownFox": MessageLookupByLibrary.simpleMessage("敏捷的棕色狐狸"),
+    "ratingsAndReviews": MessageLookupByLibrary.simpleMessage("评分与评价"),
+    "ratingsAndReviewsDescription": MessageLookupByLibrary.simpleMessage(
+      "来自顾客的最新评分与反馈",
+    ),
     "recordAlreadyExists": MessageLookupByLibrary.simpleMessage(
       "此记录已存在。请使用其他记录。",
     ),
@@ -683,7 +709,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "topItemsDescription": MessageLookupByLibrary.simpleMessage(
       "本周菜单中浏览量最高的商品",
     ),
-    "totalClicks": m12,
+    "totalClicks": m17,
     "totalMenuViews": MessageLookupByLibrary.simpleMessage("菜单总浏览量"),
     "totalMenuVisits": MessageLookupByLibrary.simpleMessage("菜单总访问量"),
     "unexpectedError": MessageLookupByLibrary.simpleMessage("意外错误"),
@@ -717,7 +743,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "verify": MessageLookupByLibrary.simpleMessage("验证"),
     "verifyEmail": MessageLookupByLibrary.simpleMessage("验证电子邮箱"),
-    "version": m13,
+    "version": m18,
     "versionLoading": MessageLookupByLibrary.simpleMessage("RestoQR加载中..."),
     "visibleToCustomers": MessageLookupByLibrary.simpleMessage("对顾客可见"),
     "visibleToCustomersDescription": MessageLookupByLibrary.simpleMessage(
@@ -734,5 +760,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "weekly": MessageLookupByLibrary.simpleMessage("本周"),
     "welcomeBack": MessageLookupByLibrary.simpleMessage("欢迎回来"),
     "welcomeBackHome": MessageLookupByLibrary.simpleMessage("欢迎回来"),
+    "yesterday": MessageLookupByLibrary.simpleMessage("昨天"),
   };
 }

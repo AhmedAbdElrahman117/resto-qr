@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Cubit/safe_cubit.dart';
+import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Home/Repo/home_repo.dart';
+import 'package:resto_qr/Feature/Home/Repo/reviews_repo.dart';
 import 'package:resto_qr/Feature/Home/View%20Model/Home%20Cubit/home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> with SafeCubit {
@@ -10,7 +12,7 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
       getStats(menuId: menuId),
       getTop5Items(restaurantId: restaurantId),
       getActiveBanners(menuId: menuId),
-      getTop5Categories(menuId: menuId),
+      getLatestReviews(restaurantId: restaurantId),
     ]);
   }
 
@@ -18,6 +20,7 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
   final String menuId;
 
   final HomeRepo _homeRepo = HomeRepo();
+  final ReviewsRepo _reviewsRepo = ReviewsRepo();
 
   Future<void> getStats({required String menuId}) async {
     safeEmit(StatsLoadingState());
@@ -58,16 +61,38 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
     );
   }
 
-  Future<void> getTop5Categories({required String menuId}) async {
-    safeEmit(CategoriesLoadingState());
+  Future<void> getLatestReviews({required String restaurantId}) async {
+    safeEmit(ReviewsLoadingState());
 
-    final result = await _homeRepo.getTop5Categories(menuId: menuId);
+    final summaryFuture = _reviewsRepo.getRatingSummary(
+      restaurantId: restaurantId,
+    );
+    final reviewsFuture = _reviewsRepo.getReviewsPage(
+      restaurantId: restaurantId,
+      offset: 0,
+      limit: 5,
+    );
 
-    result.fold(
-      (error) => safeEmit(CategoriesErrorState(message: error.message)),
-      (data) => data.isEmpty
-          ? safeEmit(CategoriesEmptyState())
-          : safeEmit(CategoriesLoadedState(categories: data)),
+    final summaryResult = await summaryFuture;
+    final reviewsResult = await reviewsFuture;
+
+    reviewsResult.fold(
+      (error) => safeEmit(ReviewsErrorState(message: error.message)),
+      (reviews) {
+        if (reviews.isEmpty) {
+          safeEmit(ReviewsEmptyState());
+          return;
+        }
+        final summary = summaryResult.fold(
+          (_) => const RatingSummaryModel.empty(),
+          (value) => value,
+        );
+        safeEmit(
+          ReviewsLoadedState(
+            reviewsData: HomeReviewsData(summary: summary, reviews: reviews),
+          ),
+        );
+      },
     );
   }
 }

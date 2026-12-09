@@ -3,7 +3,6 @@ import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
 import 'package:resto_qr/Core/Services/supabase_rpc.dart';
 import 'package:resto_qr/Feature/Home/Models/dashboard_stats_model.dart';
-import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
 
@@ -83,32 +82,6 @@ class HomeRepo {
           .toList();
 
       return right(bannerModels);
-    } catch (e, stackTrace) {
-      return left(ExceptionHandler.handle(error: e, stackTrace: stackTrace));
-    }
-  }
-
-  /// Fetches the top 5 categories based on the count of items in them.
-  Future<Either<AppException, List<CategoryModel>>> getTop5Categories({
-    required String menuId,
-  }) async {
-    try {
-      final response = await _supabase
-          .get(table: 'categories')
-          .eq('menu_id', menuId)
-          .order('items_count', ascending: false)
-          .limit(5)
-          .select()
-          .timeout(const .new(seconds: 15));
-
-      final categoryModels = (response as List)
-          .map(
-            (category) =>
-                CategoryModel.fromMap(category as Map<String, dynamic>),
-          )
-          .toList();
-
-      return right(categoryModels);
     } catch (e, stackTrace) {
       return left(ExceptionHandler.handle(error: e, stackTrace: stackTrace));
     }

@@ -45,7 +45,7 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
         physics: const BouncingScrollPhysics(),
         padding: const .symmetric(vertical: 24, horizontal: 16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Text(l10n.preview, style: AppText().semiBold16(context)),
 

@@ -481,5 +481,20 @@
     "selectCloseTime": "اختر وقت الإغلاق",
     "openTimeRequired": "وقت الفتح مطلوب",
     "closeTimeRequired": "وقت الإغلاق مطلوب",
-    "closeTimeSameAsOpen": "يجب أن يختلف وقت الإغلاق عن وقت الفتح"
+    "closeTimeSameAsOpen": "يجب أن يختلف وقت الإغلاق عن وقت الفتح",
+    "ratingsAndReviews": "التقييمات والمراجعات",
+    "ratingsAndReviewsDescription": "أحدث التقييمات وآراء عملائك",
+    "outOfFive": "من {max}",
+    "basedOnReviews": "بناءً على {count} تقييم",
+    "noReviewsYet": "لا توجد مراجعات بعد",
+    "failedToLoadReviews": "فشل تحميل المراجعات",
+    "customerReviews": "مراجعات العملاء",
+    "all": "الكل",
+    "noReviewsForFilter": "لا توجد مراجعات بهذا التقييم بعد",
+    "justNow": "الآن",
+    "minutesAgo": "منذ {count} دقيقة",
+    "hoursAgo": "منذ {count} ساعة",
+    "yesterday": "أمس",
+    "daysAgo": "منذ {count} أيام",
+    "anonymousCustomer": "عميل"
 }

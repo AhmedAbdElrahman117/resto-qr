@@ -481,5 +481,20 @@
     "selectCloseTime": "Seleccionar cierre",
     "openTimeRequired": "La hora de apertura es obligatoria",
     "closeTimeRequired": "La hora de cierre es obligatoria",
-    "closeTimeSameAsOpen": "La hora de cierre debe ser distinta a la de apertura"
+    "closeTimeSameAsOpen": "La hora de cierre debe ser distinta a la de apertura",
+    "ratingsAndReviews": "Calificaciones y Reseñas",
+    "ratingsAndReviewsDescription": "Últimas valoraciones y comentarios de tus clientes",
+    "outOfFive": "de {max}",
+    "basedOnReviews": "Basado en {count} reseñas",
+    "noReviewsYet": "Aún no hay reseñas",
+    "failedToLoadReviews": "Error al cargar las reseñas",
+    "customerReviews": "Reseñas de clientes",
+    "all": "Todas",
+    "noReviewsForFilter": "Aún no hay reseñas con esta calificación",
+    "justNow": "Justo ahora",
+    "minutesAgo": "Hace {count} min",
+    "hoursAgo": "Hace {count} h",
+    "yesterday": "Ayer",
+    "daysAgo": "Hace {count} días",
+    "anonymousCustomer": "Cliente"
 }

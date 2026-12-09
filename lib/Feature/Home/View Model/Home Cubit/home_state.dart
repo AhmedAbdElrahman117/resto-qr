@@ -1,6 +1,6 @@
 import 'package:resto_qr/Core/Base%20State/base_state.dart';
 import 'package:resto_qr/Feature/Home/Models/dashboard_stats_model.dart';
-import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
+import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
 
@@ -72,24 +72,34 @@ class BannersErrorState extends HomeState implements DataError {
 
 class BannersEmptyState extends HomeState implements DataEmpty {}
 
-class CategoriesLoadingState extends HomeState implements DataLoading {}
+class HomeReviewsData {
+  const HomeReviewsData({
+    required this.summary,
+    required this.reviews,
+  });
 
-class CategoriesLoadedState extends HomeState implements DataLoaded {
-  final List<CategoryModel> categories;
-
-  CategoriesLoadedState({required this.categories});
-
-  @override
-  get data => categories;
+  final RatingSummaryModel summary;
+  final List<ReviewModel> reviews;
 }
 
-class CategoriesErrorState extends HomeState implements DataError {
+class ReviewsLoadingState extends HomeState implements DataLoading {}
+
+class ReviewsLoadedState extends HomeState implements DataLoaded {
+  final HomeReviewsData reviewsData;
+
+  ReviewsLoadedState({required this.reviewsData});
+
+  @override
+  get data => reviewsData;
+}
+
+class ReviewsErrorState extends HomeState implements DataError {
   final String message;
 
-  CategoriesErrorState({required this.message});
+  ReviewsErrorState({required this.message});
 
   @override
   get errorMessage => message;
 }
 
-class CategoriesEmptyState extends HomeState implements DataEmpty {}
+class ReviewsEmptyState extends HomeState implements DataEmpty {}

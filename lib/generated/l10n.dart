@@ -4064,6 +4064,141 @@ class S {
       args: [],
     );
   }
+
+  /// `Ratings & Reviews`
+  String get ratingsAndReviews {
+    return Intl.message(
+      'Ratings & Reviews',
+      name: 'ratingsAndReviews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Latest ratings and feedback from your customers`
+  String get ratingsAndReviewsDescription {
+    return Intl.message(
+      'Latest ratings and feedback from your customers',
+      name: 'ratingsAndReviewsDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `out of {max}`
+  String outOfFive(Object max) {
+    return Intl.message(
+      'out of $max',
+      name: 'outOfFive',
+      desc: '',
+      args: [max],
+    );
+  }
+
+  /// `Based on {count} reviews`
+  String basedOnReviews(Object count) {
+    return Intl.message(
+      'Based on $count reviews',
+      name: 'basedOnReviews',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `No reviews yet`
+  String get noReviewsYet {
+    return Intl.message(
+      'No reviews yet',
+      name: 'noReviewsYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to load reviews`
+  String get failedToLoadReviews {
+    return Intl.message(
+      'Failed to load reviews',
+      name: 'failedToLoadReviews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Customer Reviews`
+  String get customerReviews {
+    return Intl.message(
+      'Customer Reviews',
+      name: 'customerReviews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All`
+  String get all {
+    return Intl.message('All', name: 'all', desc: '', args: []);
+  }
+
+  /// `No reviews with this rating yet`
+  String get noReviewsForFilter {
+    return Intl.message(
+      'No reviews with this rating yet',
+      name: 'noReviewsForFilter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Just now`
+  String get justNow {
+    return Intl.message('Just now', name: 'justNow', desc: '', args: []);
+  }
+
+  /// `{count} min ago`
+  String minutesAgo(Object count) {
+    return Intl.message(
+      '$count min ago',
+      name: 'minutesAgo',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} hours ago`
+  String hoursAgo(Object count) {
+    return Intl.message(
+      '$count hours ago',
+      name: 'hoursAgo',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Yesterday`
+  String get yesterday {
+    return Intl.message('Yesterday', name: 'yesterday', desc: '', args: []);
+  }
+
+  /// `{count} days ago`
+  String daysAgo(Object count) {
+    return Intl.message(
+      '$count days ago',
+      name: 'daysAgo',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Customer`
+  String get anonymousCustomer {
+    return Intl.message(
+      'Customer',
+      name: 'anonymousCustomer',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
