@@ -31,7 +31,9 @@ class HomeRepo {
 
       var data = (response as Map<String, dynamic>);
 
-      final statsModels = DashboardStatsModel.fromMap(data);
+      final statsModels = data.isEmpty
+          ? EmptyDashboardStatsModel()
+          : DashboardStatsModel.fromMap(data);
 
       return right(statsModels);
     } catch (e, stackTrace) {

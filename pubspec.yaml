@@ -55,7 +55,6 @@ dependencies:
   skeletonizer: ^3.0.0
   cached_network_image: ^4.0.7
   package_info_plus: ^10.2.2
-  intl_utils: ^2.8.17
   flutter_colorpicker: ^1.1.0
   intl: ^0.20.3
   qr_flutter: ^4.1.0
@@ -66,17 +65,17 @@ dependencies:
   printing: ^5.15.1
   pdf: ^3.13.1
   fluttertoast: ^10.0.3
-  permission_handler: ^13.0.2
-  geolocator: ^14.1.2
-  sentry_flutter: ^10.6.0
+  permission_handler: ^13.1.1
+  geolocator: ^14.2.0
+  sentry_flutter: ^10.7.0
   url_launcher: ^6.3.3
-  mapbox_maps_flutter: ^3.35.2
+  mapbox_maps_flutter: ^3.36.1
   flutter_native_splash: ^2.4.8
   material_ui: ^1.11.1
 
   cupertino_ui: any
 dev_dependencies:
-  sentry_dart_plugin: ^3.4.0
+  sentry_dart_plugin: ^3.6.0
   flutter_test:
     sdk: flutter
 

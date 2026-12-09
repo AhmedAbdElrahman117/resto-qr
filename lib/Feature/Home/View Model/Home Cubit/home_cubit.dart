@@ -26,7 +26,9 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
 
     result.fold(
       (error) => safeEmit(StatsErrorState(message: error.message)),
-      (data) => safeEmit(StatsLoadedState(stats: data)),
+      (data) {
+        safeEmit(StatsLoadedState(stats: data));
+      },
     );
   }
 

@@ -18,26 +18,22 @@ class CustomLineChart extends StatelessWidget {
 
     final bottomTitleStyle = AppText().semiBold14(context);
 
-    // 2. Calculate dynamic width to enable scrolling
-    // It takes the larger value: either the screen width (so it doesn't shrink if data is small),
-    // or the data length multiplied by a fixed spacing (e.g., 60.0 pixels per point).
     final double chartWidth = math.max(
       MediaQuery.of(context).size.width,
-      data.length *
-          105.0, // Adjust this multiplier to change the spacing between points
+      data.length * 105.0,
     );
 
     return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+      scrollDirection: .horizontal,
       child: SizedBox(
         width: chartWidth,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          padding: const .symmetric(horizontal: 8.0),
           child: LineChart(
             LineChartData(
               minX: 0,
               maxX: data.length.toDouble() - 1,
-              clipData: const FlClipData.none(),
+              clipData: const .none(),
               lineTouchData: LineTouchData(
                 touchTooltipData: LineTouchTooltipData(
                   fitInsideVertically: true,
@@ -68,8 +64,8 @@ class CustomLineChart extends StatelessWidget {
                   belowBarData: BarAreaData(
                     show: true,
                     gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
+                      begin: .topCenter,
+                      end: .bottomCenter,
                       colors: [
                         AppConstants().neonBlue.withValues(alpha: 0.5),
                         AppConstants().neonBlue.withValues(alpha: 0.4),
@@ -97,23 +93,25 @@ class CustomLineChart extends StatelessWidget {
                   sideTitles: SideTitles(showTitles: false),
                 ),
                 bottomTitles: AxisTitles(
-                  sideTitles: SideTitles(
-                    showTitles: true,
-                    interval: 1,
-                    reservedSize: 40,
-                    getTitlesWidget: (value, meta) => SideTitleWidget(
-                      meta: meta,
-                      space: 12,
-                      fitInside: SideTitleFitInsideData.fromTitleMeta(
-                        meta,
-                        distanceFromEdge: 4,
-                      ),
-                      child: Text(
-                        data.keys.elementAt(value.toInt()),
-                        style: bottomTitleStyle,
-                      ),
-                    ),
-                  ),
+                  sideTitles: data.isNotEmpty
+                      ? SideTitles(
+                          showTitles: true,
+                          interval: 1,
+                          reservedSize: 40,
+                          getTitlesWidget: (value, meta) => SideTitleWidget(
+                            meta: meta,
+                            space: 12,
+                            fitInside: .fromTitleMeta(
+                              meta,
+                              distanceFromEdge: 4,
+                            ),
+                            child: Text(
+                              data.keys.elementAt(value.toInt()),
+                              style: bottomTitleStyle,
+                            ),
+                          ),
+                        )
+                      : SideTitles(),
                 ),
               ),
             ),
