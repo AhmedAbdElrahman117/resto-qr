@@ -28,11 +28,13 @@ class MapRepo {
   final String baseURL =
       'https://maps.googleapis.com/maps/api/place/textsearch/json';
 
-  final key = 'AIzaSyBK21B3rZUqK77ck2rvKSTTN_CX86QHFOw';
+  String? googleKey;
 
   Future<Either<AppException, String>> getMapKey() async {
     try {
       final res = await supabaseFunction.call(name: 'get_map_key');
+
+      googleKey = res.data['googleMapKey'] as String?;
 
       return right(res.data['mapKey'] as String);
     } catch (e, stackTrace) {
@@ -108,13 +110,13 @@ class MapRepo {
       searchedAreas.add(CachedArea(lat: lat, lng: lng));
 
       final baseUrlWithParams =
-          '$baseURL?location=$lat,$lng&key=$key&type=restaurant&radius=1500';
+          '$baseURL?location=$lat,$lng&key=$googleKey&type=restaurant&radius=1500';
       String? nextPageToken;
 
       do {
         final url = nextPageToken == null
             ? baseUrlWithParams
-            : '$baseURL?pagetoken=$nextPageToken&key=$key';
+            : '$baseURL?pagetoken=$nextPageToken&key=$googleKey';
 
         var response = await _httpClient.get(Uri.parse(url));
 

@@ -7,6 +7,7 @@ import 'package:resto_qr/Core/Utils/navigation.dart';
 import 'package:resto_qr/Core/Widgets/universal_image.dart';
 import 'package:resto_qr/Feature/Website/Models/component_model.dart';
 import 'package:resto_qr/Feature/Website/View%20Model/website_cubit.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ComponentCard extends StatelessWidget {
   const ComponentCard({
@@ -35,17 +36,19 @@ class ComponentCard extends StatelessWidget {
           width: 2,
         ),
       ),
-      leading: Container(
-        width: 60,
-        height: 60,
-        padding: const .all(12),
-        decoration: BoxDecoration(
-          color: AppConstants().neonBlue.withValues(alpha: 0.15),
-          borderRadius: .circular(12),
-        ),
-        child: UniversalImage(
-          source: component.image,
-          color: component.color,
+      leading: Skeleton.leaf(
+        child: Container(
+          width: 60,
+          height: 60,
+          padding: const .all(12),
+          decoration: BoxDecoration(
+            color: AppConstants().neonBlue.withValues(alpha: 0.15),
+            borderRadius: .circular(12),
+          ),
+          child: UniversalImage(
+            source: component.image,
+            color: component.color,
+          ),
         ),
       ),
       title: Text(

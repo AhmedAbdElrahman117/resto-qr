@@ -19,11 +19,12 @@ class InfoBox extends StatelessWidget {
           width: 2,
         ),
       ),
+
       leading: Icon(
         Icons.info_outline_rounded,
         color: AppConstants().neonBlue,
       ),
-      subtitle: Text(
+      title: Text(
         info,
         style: AppText()
             .regular14(context)
