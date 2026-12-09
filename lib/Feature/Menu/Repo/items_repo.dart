@@ -74,6 +74,7 @@ class ItemsRepo {
       var response = await _db
           .get(table: 'menu_items')
           .eq('restaurant_id', restaurantId)
+          .order('views_count')
           .select()
           .timeout(const .new(seconds: 15));
 
