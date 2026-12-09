@@ -43,9 +43,14 @@ class CategoryDeleteLoading extends CategoryState {
 class CategoryDeleted extends CategoryState {}
 
 class CategoryToggled extends CategoryState {
+  final String categoryID;
   final bool isLive;
 
-  CategoryToggled({required this.isLive});
+  CategoryToggled({required this.categoryID, required this.isLive});
 }
 
-class CategoryToggleLoading extends CategoryState {}
+class CategoryToggleLoading extends CategoryState {
+  final String categoryID;
+
+  CategoryToggleLoading({required this.categoryID});
+}

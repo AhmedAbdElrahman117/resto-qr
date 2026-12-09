@@ -146,8 +146,9 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
                           itemCount: promotions.length,
                           separatorBuilder: (_, _) =>
                               const SizedBox(height: 16),
-                          itemBuilder: (context, index) =>
-                              ComponentCard(component: promotions[index]),
+                          itemBuilder: (context, index) => ComponentCard(
+                            component: promotions[index],
+                          ),
                         ),
                       );
                     },
@@ -229,8 +230,9 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
                       child: SliverList.separated(
                         itemCount: components.length,
                         separatorBuilder: (_, _) => const SizedBox(height: 16),
-                        itemBuilder: (context, index) =>
-                            ComponentCard(component: components[index]),
+                        itemBuilder: (context, index) => ComponentCard(
+                          component: components[index],
+                        ),
                       ),
                     );
                   }

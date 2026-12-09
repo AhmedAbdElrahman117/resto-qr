@@ -90,7 +90,8 @@ class CategoryCubit extends Cubit<CategoryState> with SafeCubit {
     required CategoryModel category,
     required bool isVisible,
   }) async {
-    safeEmit(CategoryToggleLoading());
+    final categoryId = category.id!;
+    safeEmit(CategoryToggleLoading(categoryID: categoryId));
 
     var result = await _repo.toggleCategoryVisibility(
       category: category,
@@ -99,7 +100,8 @@ class CategoryCubit extends Cubit<CategoryState> with SafeCubit {
 
     result.fold(
       (failure) => safeEmit(CategoryError(failure.message)),
-      (success) => safeEmit(CategoryToggled(isLive: isVisible)),
+      (success) =>
+          safeEmit(CategoryToggled(categoryID: categoryId, isLive: isVisible)),
     );
   }
 

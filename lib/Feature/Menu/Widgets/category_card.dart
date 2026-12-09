@@ -142,13 +142,22 @@ class CategoryCard extends StatelessWidget {
           visible: showStatus ?? true,
           child: BlocBuilder<CategoryCubit, CategoryState>(
             buildWhen: (previous, current) =>
-                current is CategoryToggled || current is CategoryToggleLoading,
+                (current is CategoryToggleLoading &&
+                    current.categoryID == category.id) ||
+                (current is CategoryToggled &&
+                    current.categoryID == category.id) ||
+                (current is CategoryError &&
+                    previous is CategoryToggleLoading &&
+                    previous.categoryID == category.id),
             builder: (context, state) {
-              var isLoading = state is CategoryToggleLoading;
+              final isLoading =
+                  state is CategoryToggleLoading &&
+                  state.categoryID == category.id;
 
-              var value = isLoading
+              final value = isLoading
                   ? null
-                  : (state is CategoryToggled
+                  : (state is CategoryToggled &&
+                            state.categoryID == category.id
                         ? state.isLive
                         : category.isVisible);
 
@@ -220,13 +229,21 @@ class CategoryCard extends StatelessWidget {
   Widget _hideButton(BuildContext context) {
     return BlocBuilder<CategoryCubit, CategoryState>(
       buildWhen: (previous, current) =>
-          current is CategoryToggled || current is CategoryToggleLoading,
+          (current is CategoryToggleLoading &&
+              current.categoryID == category.id) ||
+          (current is CategoryToggled && current.categoryID == category.id) ||
+          (current is CategoryError &&
+              previous is CategoryToggleLoading &&
+              previous.categoryID == category.id),
       builder: (context, state) {
-        var isLoading = state is CategoryToggleLoading;
+        final isLoading =
+            state is CategoryToggleLoading && state.categoryID == category.id;
 
-        var value = isLoading
+        final value = isLoading
             ? null
-            : (state is CategoryToggled ? state.isLive : category.isVisible);
+            : (state is CategoryToggled && state.categoryID == category.id
+                  ? state.isLive
+                  : category.isVisible);
 
         return IconButton(
           onPressed: value == null

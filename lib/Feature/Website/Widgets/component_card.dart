@@ -9,7 +9,10 @@ import 'package:resto_qr/Feature/Website/Models/component_model.dart';
 import 'package:resto_qr/Feature/Website/View%20Model/website_cubit.dart';
 
 class ComponentCard extends StatelessWidget {
-  const ComponentCard({super.key, required this.component});
+  const ComponentCard({
+    super.key,
+    required this.component,
+  });
 
   final ComponentModel component;
 
@@ -35,7 +38,7 @@ class ComponentCard extends StatelessWidget {
       leading: Container(
         width: 60,
         height: 60,
-        padding: const EdgeInsets.all(12),
+        padding: const .all(12),
         decoration: BoxDecoration(
           color: AppConstants().neonBlue.withValues(alpha: 0.15),
           borderRadius: .circular(12),
