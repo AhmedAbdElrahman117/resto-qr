@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
@@ -15,8 +17,6 @@ class OnboardingView extends StatefulWidget {
 
 class _OnboardingViewState extends State<OnboardingView> {
   final PageController _pageController = PageController();
-
-  late int pageCount;
 
   List<OnboadringPageModel> get pages {
     final l10n = AppLocalization.current;
@@ -49,7 +49,9 @@ class _OnboardingViewState extends State<OnboardingView> {
     ];
   }
 
-  final ValueNotifier<bool> currentPage = ValueNotifier(false);
+  final ValueNotifier<bool> isLastPage = ValueNotifier(false);
+
+  late int pageCount;
 
   @override
   void initState() {
@@ -66,17 +68,16 @@ class _OnboardingViewState extends State<OnboardingView> {
           children: [
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const .all(16),
                 child: PageView.builder(
                   controller: _pageController,
                   onPageChanged: (value) {
-                    currentPage.value = value == pageCount - 1;
+                    isLastPage.value = value == pageCount - 1;
+                    log(isLastPage.value.toString());
                   },
                   itemCount: pageCount,
-                  itemBuilder: (context, index) {
-                    var page = pages[index];
-                    return OnboardingPage(page: page);
-                  },
+                  itemBuilder: (context, index) =>
+                      OnboardingPage(page: pages[index]),
                 ),
               ),
             ),
@@ -90,7 +91,7 @@ class _OnboardingViewState extends State<OnboardingView> {
 
             PageSwitchButton(
               pageController: _pageController,
-              isLastPage: currentPage,
+              isLastPage: isLastPage,
             ),
             SizedBox(height: 12),
           ],
