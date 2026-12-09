@@ -3994,6 +3994,76 @@ class S {
       args: [],
     );
   }
+
+  /// `Opening Hours`
+  String get openingHours {
+    return Intl.message(
+      'Opening Hours',
+      name: 'openingHours',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Time`
+  String get openTime {
+    return Intl.message('Open Time', name: 'openTime', desc: '', args: []);
+  }
+
+  /// `Close Time`
+  String get closeTime {
+    return Intl.message('Close Time', name: 'closeTime', desc: '', args: []);
+  }
+
+  /// `Select open time`
+  String get selectOpenTime {
+    return Intl.message(
+      'Select open time',
+      name: 'selectOpenTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select close time`
+  String get selectCloseTime {
+    return Intl.message(
+      'Select close time',
+      name: 'selectCloseTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open time is required`
+  String get openTimeRequired {
+    return Intl.message(
+      'Open time is required',
+      name: 'openTimeRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Close time is required`
+  String get closeTimeRequired {
+    return Intl.message(
+      'Close time is required',
+      name: 'closeTimeRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Close time must differ from open time`
+  String get closeTimeSameAsOpen {
+    return Intl.message(
+      'Close time must differ from open time',
+      name: 'closeTimeSameAsOpen',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -223,6 +223,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Choose the typography that matches your restaurant style",
     ),
     "clicks": m1,
+    "closeTime": MessageLookupByLibrary.simpleMessage("Close Time"),
+    "closeTimeRequired": MessageLookupByLibrary.simpleMessage(
+      "Close time is required",
+    ),
+    "closeTimeSameAsOpen": MessageLookupByLibrary.simpleMessage(
+      "Close time must differ from open time",
+    ),
     "completed": MessageLookupByLibrary.simpleMessage("Completed"),
     "components": MessageLookupByLibrary.simpleMessage("Components"),
     "confirmPassword": MessageLookupByLibrary.simpleMessage("Confirm Password"),
@@ -641,6 +648,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "openQrCodeInBrowserError": MessageLookupByLibrary.simpleMessage(
       "An error occurred while trying to open the QR code in the browser.",
     ),
+    "openTime": MessageLookupByLibrary.simpleMessage("Open Time"),
+    "openTimeRequired": MessageLookupByLibrary.simpleMessage(
+      "Open time is required",
+    ),
+    "openingHours": MessageLookupByLibrary.simpleMessage("Opening Hours"),
     "operationTimeout": MessageLookupByLibrary.simpleMessage(
       "The operation timed out. Please try again.",
     ),
@@ -824,6 +836,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "securityPlatformUpdates": MessageLookupByLibrary.simpleMessage(
       "Security and platform updates",
     ),
+    "selectCloseTime": MessageLookupByLibrary.simpleMessage(
+      "Select close time",
+    ),
     "selectDateTime": MessageLookupByLibrary.simpleMessage(
       "Select date and time",
     ),
@@ -834,6 +849,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectOfferItems": MessageLookupByLibrary.simpleMessage(
       "Select the Items of this offer",
     ),
+    "selectOpenTime": MessageLookupByLibrary.simpleMessage("Select open time"),
     "selectRestaurantLocation": MessageLookupByLibrary.simpleMessage(
       "Tap to select your Restaurant Location",
     ),

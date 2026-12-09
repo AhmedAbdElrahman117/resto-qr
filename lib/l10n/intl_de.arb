@@ -473,5 +473,13 @@
     "setDateTimeForOffer": "Legen Sie ein Start- und Enddatum für dieses Angebot fest",
     "open": "Öffnen",
     "failedToOpenInBrowser": "Öffnen im Browser fehlgeschlagen",
-    "openQrCodeInBrowserError": "Beim Versuch, den QR-Code im Browser zu öffnen, ist ein Fehler aufgetreten."
+    "openQrCodeInBrowserError": "Beim Versuch, den QR-Code im Browser zu öffnen, ist ein Fehler aufgetreten.",
+    "openingHours": "Öffnungszeiten",
+    "openTime": "Öffnungszeit",
+    "closeTime": "Schließzeit",
+    "selectOpenTime": "Öffnungszeit wählen",
+    "selectCloseTime": "Schließzeit wählen",
+    "openTimeRequired": "Öffnungszeit ist erforderlich",
+    "closeTimeRequired": "Schließzeit ist erforderlich",
+    "closeTimeSameAsOpen": "Schließzeit muss sich von der Öffnungszeit unterscheiden"
 }

@@ -15,6 +15,8 @@ class UserModel {
   final String? themeID;
   final double lat;
   final double lng;
+  final String? opensAt;
+  final String? closesAt;
 
   const UserModel({
     this.id,
@@ -33,6 +35,8 @@ class UserModel {
     this.themeID,
     required this.lat,
     required this.lng,
+    this.opensAt,
+    this.closesAt,
   });
 
   Map<String, dynamic> toJson() => {
@@ -52,6 +56,8 @@ class UserModel {
     'created_at': createdAt?.toUtc().toIso8601String(),
     'latitude': lat,
     'longitude': lng,
+    if (opensAt != null) 'opens_at': opensAt,
+    if (closesAt != null) 'closes_at': closesAt,
   };
 
   Map<String, dynamic> toRpc() => {
@@ -65,6 +71,8 @@ class UserModel {
     'p_restaurant_description': restaurantdescription,
     'p_latitude': lat,
     'p_longitude': lng,
+    if (opensAt != null) 'p_opens_at': opensAt,
+    if (closesAt != null) 'p_closes_at': closesAt,
   };
 
   factory UserModel.fromJson(Map<String, dynamic> user) => UserModel(
@@ -86,6 +94,8 @@ class UserModel {
         : null,
     lat: user['latitude'] ?? 0.0,
     lng: user['longitude'] ?? 0.0,
+    opensAt: user['opens_at'],
+    closesAt: user['closes_at'],
   );
 
   UserModel copyWith({
@@ -102,6 +112,8 @@ class UserModel {
     String? menuTitle,
     double? lat,
     double? lng,
+    String? opensAt,
+    String? closesAt,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -120,6 +132,8 @@ class UserModel {
       restaurantID: restaurantID,
       lat: lat ?? this.lat,
       lng: lng ?? this.lng,
+      opensAt: opensAt ?? this.opensAt,
+      closesAt: closesAt ?? this.closesAt,
     );
   }
 }

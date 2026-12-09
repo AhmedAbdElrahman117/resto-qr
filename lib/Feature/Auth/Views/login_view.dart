@@ -122,7 +122,7 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
                                           ),
                                           const SizedBox(height: 22),
                                           Text(
-                                            'RestQR',
+                                            'RestoQR',
                                             style: AppText().bold26(context),
                                           ),
                                           const SizedBox(height: 8),

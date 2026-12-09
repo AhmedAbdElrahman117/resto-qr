@@ -473,6 +473,13 @@
     "setDateTimeForOffer": "为此优惠设置开始和结束日期",
     "open": "打开",
     "failedToOpenInBrowser": "在浏览器中打开失败",
-    "openQrCodeInBrowserError": "尝试在浏览器中打开二维码时发生错误。"
-
+    "openQrCodeInBrowserError": "尝试在浏览器中打开二维码时发生错误。",
+    "openingHours": "营业时间",
+    "openTime": "营业开始",
+    "closeTime": "营业结束",
+    "selectOpenTime": "选择开始时间",
+    "selectCloseTime": "选择结束时间",
+    "openTimeRequired": "请选择营业开始时间",
+    "closeTimeRequired": "请选择营业结束时间",
+    "closeTimeSameAsOpen": "结束时间不能与开始时间相同"
 }

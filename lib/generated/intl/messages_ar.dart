@@ -233,6 +233,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "اختر نمط الطباعة الذي يناسب أسلوب مطعمك",
     ),
     "clicks": m1,
+    "closeTime": MessageLookupByLibrary.simpleMessage("وقت الإغلاق"),
+    "closeTimeRequired": MessageLookupByLibrary.simpleMessage(
+      "وقت الإغلاق مطلوب",
+    ),
+    "closeTimeSameAsOpen": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يختلف وقت الإغلاق عن وقت الفتح",
+    ),
     "completed": MessageLookupByLibrary.simpleMessage("مكتمل"),
     "components": MessageLookupByLibrary.simpleMessage("المكونات"),
     "confirmPassword": MessageLookupByLibrary.simpleMessage(
@@ -661,6 +668,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openQrCodeInBrowserError": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ أثناء محاولة فتح رمز QR في المتصفح.",
     ),
+    "openTime": MessageLookupByLibrary.simpleMessage("وقت الفتح"),
+    "openTimeRequired": MessageLookupByLibrary.simpleMessage("وقت الفتح مطلوب"),
+    "openingHours": MessageLookupByLibrary.simpleMessage("ساعات العمل"),
     "operationTimeout": MessageLookupByLibrary.simpleMessage(
       "انتهت مهلة العملية. يرجى المحاولة مرة أخرى.",
     ),
@@ -846,6 +856,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "securityPlatformUpdates": MessageLookupByLibrary.simpleMessage(
       "تحديثات الأمان والمنصة",
     ),
+    "selectCloseTime": MessageLookupByLibrary.simpleMessage("اختر وقت الإغلاق"),
     "selectDateTime": MessageLookupByLibrary.simpleMessage(
       "اختر التاريخ والوقت",
     ),
@@ -856,6 +867,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectOfferItems": MessageLookupByLibrary.simpleMessage(
       "اختر أصناف هذا العرض",
     ),
+    "selectOpenTime": MessageLookupByLibrary.simpleMessage("اختر وقت الفتح"),
     "selectRestaurantLocation": MessageLookupByLibrary.simpleMessage(
       "اضغط لاختيار موقع مطعمك",
     ),

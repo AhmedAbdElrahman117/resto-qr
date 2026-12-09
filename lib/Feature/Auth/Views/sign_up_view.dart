@@ -37,6 +37,14 @@ class _SignUpViewState extends State<SignUpView> {
   final ValueNotifier<int> currentPage = ValueNotifier(0);
 
   @override
+  void dispose() {
+    pageController.dispose();
+    currentPage.dispose();
+    businessHelper.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
     return BlocListener<SignUpCubit, SignUpState>(
@@ -283,6 +291,8 @@ class _SignUpViewState extends State<SignUpView> {
       createdAt: DateTime.now(),
       lat: businessHelper.selectedPlace!.lat,
       lng: businessHelper.selectedPlace!.lng,
+      opensAt: businessHelper.opensAtTimetz,
+      closesAt: businessHelper.closesAtTimetz,
     );
   }
 }

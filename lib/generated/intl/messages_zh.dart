@@ -197,6 +197,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "选择与您餐厅风格相匹配的字体排版",
     ),
     "clicks": m1,
+    "closeTime": MessageLookupByLibrary.simpleMessage("营业结束"),
+    "closeTimeRequired": MessageLookupByLibrary.simpleMessage("请选择营业结束时间"),
+    "closeTimeSameAsOpen": MessageLookupByLibrary.simpleMessage(
+      "结束时间不能与开始时间相同",
+    ),
     "completed": MessageLookupByLibrary.simpleMessage("已完成"),
     "components": MessageLookupByLibrary.simpleMessage("组件"),
     "confirmPassword": MessageLookupByLibrary.simpleMessage("确认密码"),
@@ -489,6 +494,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openQrCodeInBrowserError": MessageLookupByLibrary.simpleMessage(
       "尝试在浏览器中打开二维码时发生错误。",
     ),
+    "openTime": MessageLookupByLibrary.simpleMessage("营业开始"),
+    "openTimeRequired": MessageLookupByLibrary.simpleMessage("请选择营业开始时间"),
+    "openingHours": MessageLookupByLibrary.simpleMessage("营业时间"),
     "operationTimeout": MessageLookupByLibrary.simpleMessage("操作超时。请重试。"),
     "optionalUpdateDescription": MessageLookupByLibrary.simpleMessage(
       "RestoQR的新版本已发布。您想要更新吗？",
@@ -622,10 +630,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "searchCountry": MessageLookupByLibrary.simpleMessage("搜索国家"),
     "secureAccountAccess": MessageLookupByLibrary.simpleMessage("安全访问账户"),
     "securityPlatformUpdates": MessageLookupByLibrary.simpleMessage("安全与平台更新"),
+    "selectCloseTime": MessageLookupByLibrary.simpleMessage("选择结束时间"),
     "selectDateTime": MessageLookupByLibrary.simpleMessage("选择日期和时间"),
     "selectFont": MessageLookupByLibrary.simpleMessage("选择字体"),
     "selectMenuItem": MessageLookupByLibrary.simpleMessage("选择菜单商品"),
     "selectOfferItems": MessageLookupByLibrary.simpleMessage("选择此优惠中的商品"),
+    "selectOpenTime": MessageLookupByLibrary.simpleMessage("选择开始时间"),
     "selectRestaurantLocation": MessageLookupByLibrary.simpleMessage(
       "点击选择您的餐厅位置",
     ),

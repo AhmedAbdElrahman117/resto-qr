@@ -260,6 +260,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Elige la tipografía que mejor encaje con el estilo de tu restaurante",
     ),
     "clicks": m1,
+    "closeTime": MessageLookupByLibrary.simpleMessage("Hora de cierre"),
+    "closeTimeRequired": MessageLookupByLibrary.simpleMessage(
+      "La hora de cierre es obligatoria",
+    ),
+    "closeTimeSameAsOpen": MessageLookupByLibrary.simpleMessage(
+      "La hora de cierre debe ser distinta a la de apertura",
+    ),
     "completed": MessageLookupByLibrary.simpleMessage("Completado"),
     "components": MessageLookupByLibrary.simpleMessage("Componentes"),
     "confirmPassword": MessageLookupByLibrary.simpleMessage(
@@ -710,6 +717,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "openQrCodeInBrowserError": MessageLookupByLibrary.simpleMessage(
       "Se produjo un error al intentar abrir el código QR en el navegador.",
     ),
+    "openTime": MessageLookupByLibrary.simpleMessage("Hora de apertura"),
+    "openTimeRequired": MessageLookupByLibrary.simpleMessage(
+      "La hora de apertura es obligatoria",
+    ),
+    "openingHours": MessageLookupByLibrary.simpleMessage("Horario de apertura"),
     "operationTimeout": MessageLookupByLibrary.simpleMessage(
       "La operación ha agotado el tiempo de espera. Vuelve a intentarlo.",
     ),
@@ -917,6 +929,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "securityPlatformUpdates": MessageLookupByLibrary.simpleMessage(
       "Actualizaciones de seguridad y de la plataforma",
     ),
+    "selectCloseTime": MessageLookupByLibrary.simpleMessage(
+      "Seleccionar cierre",
+    ),
     "selectDateTime": MessageLookupByLibrary.simpleMessage(
       "Seleccionar fecha y hora",
     ),
@@ -926,6 +941,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "selectOfferItems": MessageLookupByLibrary.simpleMessage(
       "Selecciona los artículos de esta oferta",
+    ),
+    "selectOpenTime": MessageLookupByLibrary.simpleMessage(
+      "Seleccionar apertura",
     ),
     "selectRestaurantLocation": MessageLookupByLibrary.simpleMessage(
       "Toca para seleccionar la ubicación de tu restaurante",

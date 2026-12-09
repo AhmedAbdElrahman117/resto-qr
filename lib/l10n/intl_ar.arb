@@ -473,5 +473,13 @@
     "setDateTimeForOffer": "حدد تاريخ بداية ونهاية لهذا العرض",
     "open": "فتح",
     "failedToOpenInBrowser": "فشل الفتح في المتصفح",
-    "openQrCodeInBrowserError": "حدث خطأ أثناء محاولة فتح رمز QR في المتصفح."
+    "openQrCodeInBrowserError": "حدث خطأ أثناء محاولة فتح رمز QR في المتصفح.",
+    "openingHours": "ساعات العمل",
+    "openTime": "وقت الفتح",
+    "closeTime": "وقت الإغلاق",
+    "selectOpenTime": "اختر وقت الفتح",
+    "selectCloseTime": "اختر وقت الإغلاق",
+    "openTimeRequired": "وقت الفتح مطلوب",
+    "closeTimeRequired": "وقت الإغلاق مطلوب",
+    "closeTimeSameAsOpen": "يجب أن يختلف وقت الإغلاق عن وقت الفتح"
 }

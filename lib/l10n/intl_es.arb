@@ -473,6 +473,13 @@
     "setDateTimeForOffer": "Establece una fecha de inicio y de fin para esta oferta",
     "open": "Abrir",
     "failedToOpenInBrowser": "No se pudo abrir en el navegador",
-    "openQrCodeInBrowserError": "Se produjo un error al intentar abrir el código QR en el navegador."
-
+    "openQrCodeInBrowserError": "Se produjo un error al intentar abrir el código QR en el navegador.",
+    "openingHours": "Horario de apertura",
+    "openTime": "Hora de apertura",
+    "closeTime": "Hora de cierre",
+    "selectOpenTime": "Seleccionar apertura",
+    "selectCloseTime": "Seleccionar cierre",
+    "openTimeRequired": "La hora de apertura es obligatoria",
+    "closeTimeRequired": "La hora de cierre es obligatoria",
+    "closeTimeSameAsOpen": "La hora de cierre debe ser distinta a la de apertura"
 }

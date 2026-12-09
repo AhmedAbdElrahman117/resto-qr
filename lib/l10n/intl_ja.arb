@@ -473,5 +473,13 @@
     "setDateTimeForOffer": "このオファーの開始日と終了日を設定してください",
     "open": "開く",
     "failedToOpenInBrowser": "ブラウザで開けませんでした",
-    "openQrCodeInBrowserError": "QRコードをブラウザで開こうとしてエラーが発生しました。"
+    "openQrCodeInBrowserError": "QRコードをブラウザで開こうとしてエラーが発生しました。",
+    "openingHours": "営業時間",
+    "openTime": "開店時間",
+    "closeTime": "閉店時間",
+    "selectOpenTime": "開店時間を選択",
+    "selectCloseTime": "閉店時間を選択",
+    "openTimeRequired": "開店時間は必須です",
+    "closeTimeRequired": "閉店時間は必須です",
+    "closeTimeSameAsOpen": "閉店時間は開店時間と異なる必要があります"
 }

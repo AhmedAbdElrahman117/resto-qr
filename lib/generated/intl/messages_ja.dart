@@ -203,6 +203,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "レストランのスタイルに合うタイポグラフィを選択してください",
     ),
     "clicks": m1,
+    "closeTime": MessageLookupByLibrary.simpleMessage("閉店時間"),
+    "closeTimeRequired": MessageLookupByLibrary.simpleMessage("閉店時間は必須です"),
+    "closeTimeSameAsOpen": MessageLookupByLibrary.simpleMessage(
+      "閉店時間は開店時間と異なる必要があります",
+    ),
     "completed": MessageLookupByLibrary.simpleMessage("完了"),
     "components": MessageLookupByLibrary.simpleMessage("コンポーネント"),
     "confirmPassword": MessageLookupByLibrary.simpleMessage("パスワードの確認"),
@@ -555,6 +560,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "openQrCodeInBrowserError": MessageLookupByLibrary.simpleMessage(
       "QRコードをブラウザで開こうとしてエラーが発生しました。",
     ),
+    "openTime": MessageLookupByLibrary.simpleMessage("開店時間"),
+    "openTimeRequired": MessageLookupByLibrary.simpleMessage("開店時間は必須です"),
+    "openingHours": MessageLookupByLibrary.simpleMessage("営業時間"),
     "operationTimeout": MessageLookupByLibrary.simpleMessage(
       "操作がタイムアウトしました。もう一度お試しください。",
     ),
@@ -712,10 +720,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "securityPlatformUpdates": MessageLookupByLibrary.simpleMessage(
       "セキュリティとプラットフォームのアップデート",
     ),
+    "selectCloseTime": MessageLookupByLibrary.simpleMessage("閉店時間を選択"),
     "selectDateTime": MessageLookupByLibrary.simpleMessage("日時を選択"),
     "selectFont": MessageLookupByLibrary.simpleMessage("フォントを選択"),
     "selectMenuItem": MessageLookupByLibrary.simpleMessage("メニュー項目を選択"),
     "selectOfferItems": MessageLookupByLibrary.simpleMessage("このオファーの商品を選択"),
+    "selectOpenTime": MessageLookupByLibrary.simpleMessage("開店時間を選択"),
     "selectRestaurantLocation": MessageLookupByLibrary.simpleMessage(
       "タップしてレストランの位置を選択してください",
     ),
