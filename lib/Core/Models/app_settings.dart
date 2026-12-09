@@ -8,6 +8,7 @@ class AppSettings {
   String? languageName;
   UserNotificationSettings notificationSettings;
   bool isUnderMaintenance;
+  DateTime? lastUpdateCheck;
 
   AppSettings({
     required this.mode,
@@ -15,6 +16,7 @@ class AppSettings {
     required this.languageCode,
     required this.notificationSettings,
     this.languageName,
+    this.lastUpdateCheck,
     this.isUnderMaintenance = false,
   });
 
@@ -25,6 +27,7 @@ class AppSettings {
     String? languageName,
     UserNotificationSettings? notificationSettings,
     bool? isUnderMaintenance,
+    DateTime? lastUpdateCheck,
   }) {
     return AppSettings(
       mode: mode ?? this.mode,
@@ -33,6 +36,7 @@ class AppSettings {
       languageCode: languageCode ?? this.languageCode,
       languageName: languageName ?? this.languageName,
       isUnderMaintenance: isUnderMaintenance ?? this.isUnderMaintenance,
+      lastUpdateCheck: lastUpdateCheck ?? this.lastUpdateCheck,
     );
   }
 }

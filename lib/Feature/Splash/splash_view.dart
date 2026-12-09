@@ -121,7 +121,14 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
 
     bool showLogin = context.read<LoginCubit>().state.user == const EmptyUser();
 
-    checkVersion();
+    var lastUpdateCheck = context.read<AppCubit>().state.lastUpdateCheck;
+
+    if (lastUpdateCheck == null ||
+        lastUpdateCheck.isBefore(
+          DateTime.now().subtract(const Duration(hours: 24)),
+        )) {
+      checkVersion(context.read<AppCubit>());
+    }
 
     if (context.mounted) {
       if (showOnboarding) {
@@ -151,18 +158,24 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
     return res.isNotEmpty ? VersionModel.fromJson(res) : null;
   }
 
-  Future<void> checkVersion() async {
+  Future<void> checkVersion(AppCubit cubit) async {
     try {
       final res = await Future.wait([
         getCurrentVersion(),
         getLatestVersion(),
       ]);
 
-      var currentVersion = res[0] as PackageInfo;
+      var currentVersion = res[0] as PackageInfo?;
       var latestVersion = res[1] as VersionModel?;
 
-      if (latestVersion != null &&
-          currentVersion.version != latestVersion.version) {
+      if (latestVersion == null || currentVersion == null) return;
+
+      if (currentVersion.version == latestVersion.version ||
+          !latestVersion.isMandatory) {
+        cubit.registerUpdateCheck(DateTime.now());
+      }
+
+      if (currentVersion.version != latestVersion.version) {
         var keyContext = Navigation().navigatorKey.currentContext;
         if (keyContext != null && keyContext.mounted) {
           AppDialogs().showDialog(
@@ -173,8 +186,6 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
             ),
           );
         }
-      } else {
-        return;
       }
     } catch (e) {
       return;

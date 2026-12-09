@@ -17,6 +17,7 @@ class AppCubit extends HydratedCubit<AppSettings> with SafeCubit {
           languageCode: checkLanguage(),
           showOnboarding: true,
           notificationSettings: UserNotificationSettings.empty(),
+          lastUpdateCheck: null,
         ),
       ) {
     checkIsUnderMaintenance();
@@ -68,6 +69,9 @@ class AppCubit extends HydratedCubit<AppSettings> with SafeCubit {
   void disableOnboarding() => safeEmit(
     state.copyWith(showOnboarding: false),
   );
+
+  void registerUpdateCheck(DateTime lastUpdateCheck) =>
+      safeEmit(state.copyWith(lastUpdateCheck: lastUpdateCheck));
 
   Future<void> checkIsUnderMaintenance() async {
     final completer = Completer<void>();

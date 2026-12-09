@@ -9,6 +9,7 @@ import 'package:resto_qr/Core/Utils/app_directory.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_permissions.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/navigation.dart';
 import 'package:resto_qr/Core/Views/app_crash_view.dart';
 import 'package:resto_qr/Core/Views/maintenance_view.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
@@ -17,6 +18,8 @@ import 'package:resto_qr/Feature/Splash/splash_view.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:toastification/toastification.dart';
+
+// TODO add reading events in the dashboard
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,14 +48,8 @@ void main() async {
     appRunner: () => runApp(
       MultiBlocProvider(
         providers: [
-          BlocProvider(
-            create: (context) => AppCubit(),
-            lazy: false,
-          ),
-          BlocProvider(
-            create: (context) => LoginCubit(),
-            lazy: false,
-          ),
+          BlocProvider(create: (context) => AppCubit(), lazy: false),
+          BlocProvider(create: (context) => LoginCubit(), lazy: false),
         ],
         child: DefaultAssetBundle(
           bundle: SentryAssetBundle(),
@@ -78,9 +75,8 @@ class RestoQR extends StatelessWidget {
   Widget build(BuildContext context) {
     return ToastificationWrapper(
       child: MaterialApp(
-        navigatorObservers: [
-          SentryNavigatorObserver(),
-        ],
+        navigatorKey: Navigation().navigatorKey,
+        navigatorObservers: [SentryNavigatorObserver()],
         debugShowCheckedModeBanner: false,
         theme: AppTheme().themeData(context, Brightness.light),
         darkTheme: AppTheme().themeData(context, Brightness.dark),
