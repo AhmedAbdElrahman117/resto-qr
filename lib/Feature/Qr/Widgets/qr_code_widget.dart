@@ -4,20 +4,38 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 
 class QrCodeWidget extends StatelessWidget {
-  const QrCodeWidget({super.key, required this.data, this.embeddedImage});
+  const QrCodeWidget({
+    super.key,
+    required this.data,
+    this.embeddedImage,
+    this.size = 216,
+  });
 
   final String data;
   final ImageProvider<Object>? embeddedImage;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: .circular(8),
+    return Container(
+      padding: const .all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: .circular(16),
+      ),
       child: QrImageView(
         data: data,
         version: QrVersions.auto,
-        size: 240,
+        size: size,
         backgroundColor: Colors.white,
+        eyeStyle: const QrEyeStyle(
+          eyeShape: QrEyeShape.square,
+          color: Color(0xFF0F172A),
+        ),
+        dataModuleStyle: const QrDataModuleStyle(
+          dataModuleShape: QrDataModuleShape.square,
+          color: Color(0xFF0F172A),
+        ),
         constrainErrorBounds: true,
         gapless: true,
         embeddedImageEmitsError: true,
@@ -28,14 +46,14 @@ class QrCodeWidget extends StatelessWidget {
             spacing: 12,
             children: [
               Icon(
-                Icons.error,
+                Icons.error_outline_rounded,
                 color: AppConstants().errorRed,
                 size: 40,
               ),
               Text(
                 'Uh oh! Something went wrong...',
-                textAlign: TextAlign.center,
-                style: AppText().bold20(
+                textAlign: .center,
+                style: AppText().bold16(
                   context,
                   AppConstants().errorRed,
                 ),
