@@ -123,22 +123,21 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
 
     var lastUpdateCheck = context.read<AppCubit>().state.lastUpdateCheck;
 
-    if (lastUpdateCheck == null ||
+    var shouldCheckUpdates =
+        lastUpdateCheck == null ||
         lastUpdateCheck.isBefore(
           DateTime.now().subtract(const Duration(hours: 24)),
-        )) {
-      checkVersion(context.read<AppCubit>());
-    }
+        );
 
-    if (context.mounted) {
-      if (showOnboarding) {
-        Navigation().pushReplacement(context, OnboardingView());
+    if (shouldCheckUpdates) checkVersion(context.read<AppCubit>());
+
+    if (showOnboarding) {
+      Navigation().pushReplacement(context, OnboardingView());
+    } else {
+      if (showLogin) {
+        Navigation().pushReplacement(context, LoginView());
       } else {
-        if (showLogin) {
-          Navigation().pushReplacement(context, LoginView());
-        } else {
-          Navigation().pushReplacement(context, HomeView());
-        }
+        Navigation().pushReplacement(context, HomeView());
       }
     }
   }
