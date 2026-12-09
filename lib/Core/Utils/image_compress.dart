@@ -8,23 +8,21 @@ class ImageCompress {
     final result = await FlutterImageCompress.compressWithFile(
       path,
       quality: 75,
-      format: CompressFormat.webp, // 💡 Fixed enum syntax
+      format: .webp,
     );
     return result?.toList();
   }
 
   Future<File?> compressToFile(String path) async {
-    // 1. Get the directory
     final tempDir = await AppDirectory().getTemporaryDirectoryPath();
 
-    // 2. Create a unique file path
     final targetPath = '$tempDir/${DateTime.now().millisecondsSinceEpoch}.webp';
 
     final result = await FlutterImageCompress.compressAndGetFile(
       path,
-      targetPath, // 💡 Pass the full file path here
+      targetPath,
       quality: 75,
-      format: CompressFormat.webp,
+      format: .webp,
     );
 
     return result != null ? File(result.path) : null;
@@ -38,7 +36,7 @@ class ImageCompress {
       path,
       targetPath,
       quality: 75,
-      format: CompressFormat.webp,
+      format: .webp,
     );
 
     return result?.path;
