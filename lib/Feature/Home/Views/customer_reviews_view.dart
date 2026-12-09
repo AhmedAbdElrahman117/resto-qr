@@ -8,6 +8,7 @@ import 'package:resto_qr/Core/Utils/assets.dart';
 import 'package:resto_qr/Core/Widgets/empty_state_widget.dart';
 import 'package:resto_qr/Core/Widgets/sliver_sized_box.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
+import 'package:resto_qr/Feature/Home/Repo/reviews_repo.dart';
 import 'package:resto_qr/Feature/Home/View%20Model/Customer%20Reviews%20Cubit/customer_reviews_cubit.dart';
 import 'package:resto_qr/Feature/Home/View%20Model/Customer%20Reviews%20Cubit/customer_reviews_state.dart';
 import 'package:resto_qr/Feature/Home/Widgets/rating_distribution_card.dart';
@@ -45,10 +46,18 @@ class _CustomerReviewsViewState extends State<CustomerReviewsView> {
 
   void _onScroll() {
     if (!_scrollController.hasClients) return;
+    final cubit = context.read<CustomerReviewsCubit>();
+    final state = cubit.state;
+    if (state.isLoading ||
+        state.isLoadingMore ||
+        !state.hasMore ||
+        state.reviews.length < ReviewsRepo.pageSize) {
+      return;
+    }
     final position = _scrollController.position;
     if (position.maxScrollExtent <= 0) return;
     if (position.pixels >= position.maxScrollExtent * 0.7) {
-      context.read<CustomerReviewsCubit>().loadMore();
+      cubit.loadMore();
     }
   }
 
@@ -111,13 +120,21 @@ class _CustomerReviewsViewState extends State<CustomerReviewsView> {
           const SliverSizedBox(height: 18),
 
           SliverToBoxAdapter(
-            child: BlocSelector<CustomerReviewsCubit, CustomerReviewsState, int?>(
-              selector: (state) => state.selectedStar,
-              builder: (context, selectedStar) {
-                return _StarFilterPills(
-                  selectedStar: selectedStar,
-                  onSelected: (star) =>
-                      context.read<CustomerReviewsCubit>().selectStarFilter(star),
+            child: BlocBuilder<CustomerReviewsCubit, CustomerReviewsState>(
+              buildWhen: (prev, curr) =>
+                  prev.selectedStar != curr.selectedStar ||
+                  prev.isSummaryLoading != curr.isSummaryLoading,
+              builder: (context, state) {
+                return Skeletonizer(
+                  enabled: state.isSummaryLoading,
+                  child: _StarFilterPills(
+                    selectedStar: state.selectedStar,
+                    onSelected: state.isSummaryLoading
+                        ? (_) {}
+                        : (star) => context
+                            .read<CustomerReviewsCubit>()
+                            .selectStarFilter(star),
+                  ),
                 );
               },
             ),

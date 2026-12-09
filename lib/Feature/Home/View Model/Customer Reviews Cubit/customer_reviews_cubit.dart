@@ -84,7 +84,10 @@ class CustomerReviewsCubit extends Cubit<CustomerReviewsState> with SafeCubit {
   }
 
   Future<void> loadMore() async {
-    if (state.isLoading || state.isLoadingMore || !state.hasMore) {
+    if (state.isLoading ||
+        state.isLoadingMore ||
+        !state.hasMore ||
+        state.reviews.length < ReviewsRepo.pageSize) {
       return;
     }
 
