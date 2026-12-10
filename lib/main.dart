@@ -82,13 +82,13 @@ class RestoQR extends StatelessWidget {
       child: MaterialApp(
         navigatorKey: Navigation().navigatorKey,
         navigatorObservers: [SentryNavigatorObserver()],
-        debugShowCheckedModeBanner: false,
         theme: AppTheme().themeData(context, Brightness.light),
         darkTheme: AppTheme().themeData(context, Brightness.dark),
         themeMode: context.watch<AppCubit>().state.mode,
         localizationsDelegates: AppLocalization.localizationsDelegates,
         supportedLocales: AppLocalization.supportedLocales,
         locale: Locale(context.watch<AppCubit>().state.languageCode),
+        debugShowCheckedModeBanner: false,
         builder: (context, child) {
           return BlocWidget<AppCubit, AppSettings>(
             buildWhen: (previous, current) =>
