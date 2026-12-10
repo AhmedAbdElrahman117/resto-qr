@@ -37,6 +37,10 @@ void main() async {
   await GalleryService().init();
 
   ErrorWidget.builder = (FlutterErrorDetails details) {
+    Sentry.captureException(
+      details.exception,
+      stackTrace: details.stack,
+    );
     return AppCrashView();
   };
 
@@ -93,7 +97,6 @@ class RestoQR extends StatelessWidget {
                 return const MaintenanceView();
               }
 
-              // 4. Otherwise, show the normal app routes
               return child ?? const SizedBox.shrink();
             },
           );

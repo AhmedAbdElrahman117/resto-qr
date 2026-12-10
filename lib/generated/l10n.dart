@@ -4199,6 +4199,316 @@ class S {
       args: [],
     );
   }
+
+  /// `Analytics Overview`
+  String get analyticsOverview {
+    return Intl.message(
+      'Analytics Overview',
+      name: 'analyticsOverview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live snapshot of menu visits, customer events, and catalog counts`
+  String get analyticsOverviewDescription {
+    return Intl.message(
+      'Live snapshot of menu visits, customer events, and catalog counts',
+      name: 'analyticsOverviewDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Analytics Details`
+  String get analyticsDetails {
+    return Intl.message(
+      'Analytics Details',
+      name: 'analyticsDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Menu Visits`
+  String get menuVisits {
+    return Intl.message('Menu Visits', name: 'menuVisits', desc: '', args: []);
+  }
+
+  /// `Banner Clicks`
+  String get bannerClicks {
+    return Intl.message(
+      'Banner Clicks',
+      name: 'bannerClicks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add to Cart`
+  String get addToCart {
+    return Intl.message('Add to Cart', name: 'addToCart', desc: '', args: []);
+  }
+
+  /// `Favorites`
+  String get favoritesCount {
+    return Intl.message(
+      'Favorites',
+      name: 'favoritesCount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unique Sessions`
+  String get uniqueSessions {
+    return Intl.message(
+      'Unique Sessions',
+      name: 'uniqueSessions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Events`
+  String get totalEvents {
+    return Intl.message(
+      'Total Events',
+      name: 'totalEvents',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All Time`
+  String get allTime {
+    return Intl.message('All Time', name: 'allTime', desc: '', args: []);
+  }
+
+  /// `7 Days`
+  String get last7Days {
+    return Intl.message('7 Days', name: 'last7Days', desc: '', args: []);
+  }
+
+  /// `30 Days`
+  String get last30Days {
+    return Intl.message('30 Days', name: 'last30Days', desc: '', args: []);
+  }
+
+  /// `Custom`
+  String get customPeriod {
+    return Intl.message('Custom', name: 'customPeriod', desc: '', args: []);
+  }
+
+  /// `Select Date Range`
+  String get selectDateRange {
+    return Intl.message(
+      'Select Date Range',
+      name: 'selectDateRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Events Breakdown`
+  String get eventsBreakdown {
+    return Intl.message(
+      'Events Breakdown',
+      name: 'eventsBreakdown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Customer interactions recorded during the selected period`
+  String get eventsBreakdownDescription {
+    return Intl.message(
+      'Customer interactions recorded during the selected period',
+      name: 'eventsBreakdownDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restaurant & Catalog`
+  String get catalogOverview {
+    return Intl.message(
+      'Restaurant & Catalog',
+      name: 'catalogOverview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live counts across categories, dishes, offers, and banners`
+  String get catalogOverviewDescription {
+    return Intl.message(
+      'Live counts across categories, dishes, offers, and banners',
+      name: 'catalogOverviewDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Top Performing Items`
+  String get topPerformingItems {
+    return Intl.message(
+      'Top Performing Items',
+      name: 'topPerformingItems',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Top Performing Offers`
+  String get topPerformingOffers {
+    return Intl.message(
+      'Top Performing Offers',
+      name: 'topPerformingOffers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Banner Performance`
+  String get bannerPerformance {
+    return Intl.message(
+      'Banner Performance',
+      name: 'bannerPerformance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restaurant Favorites`
+  String get restaurantFavoritesLabel {
+    return Intl.message(
+      'Restaurant Favorites',
+      name: 'restaurantFavoritesLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dish Favorites`
+  String get itemFavoritesLabel {
+    return Intl.message(
+      'Dish Favorites',
+      name: 'itemFavoritesLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offer Views`
+  String get offerViewsLabel {
+    return Intl.message(
+      'Offer Views',
+      name: 'offerViewsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offer Cart Adds`
+  String get offerCartLabel {
+    return Intl.message(
+      'Offer Cart Adds',
+      name: 'offerCartLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Item Cart Adds`
+  String get itemCartLabel {
+    return Intl.message(
+      'Item Cart Adds',
+      name: 'itemCartLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{active} active of {total}`
+  String activeOfTotal(Object active, Object total) {
+    return Intl.message(
+      '$active active of $total',
+      name: 'activeOfTotal',
+      desc: '',
+      args: [active, total],
+    );
+  }
+
+  /// `{visible} visible of {total}`
+  String visibleOfTotal(Object visible, Object total) {
+    return Intl.message(
+      '$visible visible of $total',
+      name: 'visibleOfTotal',
+      desc: '',
+      args: [visible, total],
+    );
+  }
+
+  /// `{count} clicks`
+  String interactionsLabel(Object count) {
+    return Intl.message(
+      '$count clicks',
+      name: 'interactionsLabel',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} views`
+  String viewsShortLabel(Object count) {
+    return Intl.message(
+      '$count views',
+      name: 'viewsShortLabel',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} cart`
+  String cartShortLabel(Object count) {
+    return Intl.message(
+      '$count cart',
+      name: 'cartShortLabel',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} fav`
+  String favoritesShortLabel(Object count) {
+    return Intl.message(
+      '$count fav',
+      name: 'favoritesShortLabel',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Failed to load analytics`
+  String get failedToLoadAnalytics {
+    return Intl.message(
+      'Failed to load analytics',
+      name: 'failedToLoadAnalytics',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No activity recorded for this period yet`
+  String get noAnalyticsActivity {
+    return Intl.message(
+      'No activity recorded for this period yet',
+      name: 'noAnalyticsActivity',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

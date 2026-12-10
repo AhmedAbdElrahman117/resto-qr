@@ -1,5 +1,5 @@
 import 'package:resto_qr/Core/Base%20State/base_state.dart';
-import 'package:resto_qr/Feature/Home/Models/dashboard_stats_model.dart';
+import 'package:resto_qr/Feature/Home/Models/analytics_model.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
@@ -11,12 +11,12 @@ class HomeInitialState extends HomeState {}
 class StatsLoadingState extends HomeState implements DataLoading {}
 
 class StatsLoadedState extends HomeState implements DataLoaded {
-  final DashboardStatsModel stats;
+  final AnalyticsModel analytics;
 
-  StatsLoadedState({required this.stats});
+  StatsLoadedState({required this.analytics});
 
   @override
-  get data => stats;
+  get data => analytics;
 }
 
 class StatsErrorState extends HomeState implements DataError {

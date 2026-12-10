@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Cubit/safe_cubit.dart';
+import 'package:resto_qr/Feature/Home/Models/analytics_model.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Home/Repo/home_repo.dart';
 import 'package:resto_qr/Feature/Home/Repo/reviews_repo.dart';
@@ -9,7 +10,7 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
   HomeCubit({required this.restaurantId, required this.menuId})
     : super(HomeInitialState()) {
     Future.wait([
-      getStats(menuId: menuId),
+      getAnalytics(restaurantId: restaurantId, menuId: menuId),
       getTop5Items(restaurantId: restaurantId),
       getActiveBanners(menuId: menuId),
       getLatestReviews(restaurantId: restaurantId),
@@ -22,15 +23,24 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
   final HomeRepo _homeRepo = HomeRepo();
   final ReviewsRepo _reviewsRepo = ReviewsRepo();
 
-  Future<void> getStats({required String menuId}) async {
+  AnalyticsModel? latestAnalytics;
+
+  Future<void> getAnalytics({
+    required String restaurantId,
+    required String menuId,
+  }) async {
     safeEmit(StatsLoadingState());
 
-    final result = await _homeRepo.getStats(menuId: menuId);
+    final result = await _homeRepo.getAnalytics(
+      restaurantId: restaurantId,
+      menuId: menuId,
+    );
 
     result.fold(
       (error) => safeEmit(StatsErrorState(message: error.message)),
       (data) {
-        safeEmit(StatsLoadedState(stats: data));
+        latestAnalytics = data;
+        safeEmit(StatsLoadedState(analytics: data));
       },
     );
   }

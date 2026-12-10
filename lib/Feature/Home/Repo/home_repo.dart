@@ -2,7 +2,7 @@ import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
 import 'package:resto_qr/Core/Services/supabase_rpc.dart';
 import 'package:resto_qr/Core/Utils/either.dart';
-import 'package:resto_qr/Feature/Home/Models/dashboard_stats_model.dart';
+import 'package:resto_qr/Feature/Home/Models/analytics_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
 
@@ -17,24 +17,32 @@ class HomeRepo {
 
   final _rpc = SupabaseRpc();
 
-  Future<Either<AppException, DashboardStatsModel>> getStats({
+  /// Fetches analytics events, catalog counts, and top performers for a period.
+  Future<Either<AppException, AnalyticsModel>> getAnalytics({
+    required String restaurantId,
     required String menuId,
+    DateTime? startTime,
+    DateTime? endTime,
   }) async {
     try {
       final response = await _rpc
           .call(
-            function: 'get_all_standard_stats',
-            params: {'p_menu_id': menuId},
+            function: 'get_restaurant_analytics',
+            params: {
+              'p_restaurant_id': restaurantId,
+              'p_menu_id': menuId,
+              'p_start_time': startTime?.toUtc().toIso8601String(),
+              'p_end_time': endTime?.toUtc().toIso8601String(),
+            },
           )
           .timeout(const .new(seconds: 15));
 
-      var data = (response as Map<String, dynamic>);
+      final data = response as Map<String, dynamic>?;
+      final model = (data == null || data.isEmpty)
+          ? const AnalyticsModel.empty()
+          : AnalyticsModel.fromMap(data);
 
-      final statsModels = data.isEmpty
-          ? EmptyDashboardStatsModel()
-          : DashboardStatsModel.fromMap(data);
-
-      return right(statsModels);
+      return right(model);
     } catch (e, stackTrace) {
       return left(ExceptionHandler.handle(error: e, stackTrace: stackTrace));
     }
