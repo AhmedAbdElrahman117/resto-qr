@@ -1,15 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:resto_qr/Core/Utils/app_text.dart';
+import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
+import 'package:resto_qr/Core/Utils/app_text.dart';
+import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/navigation.dart';
 import 'package:resto_qr/Core/Utils/toast.dart';
-import 'package:resto_qr/Core/Widgets/loading_scaffold.dart';
-import 'package:resto_qr/Core/Widgets/sliver_sized_box.dart';
+import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Core/Widgets/custom_text_field.dart';
 import 'package:resto_qr/Core/Widgets/full_width_button.dart';
+import 'package:resto_qr/Core/Widgets/loading_scaffold.dart';
+import 'package:resto_qr/Core/Widgets/sliver_sized_box.dart';
 import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_cubit.dart';
+import 'package:resto_qr/Feature/Auth/Views/change_password_view.dart';
+import 'package:resto_qr/Feature/Auth/Views/otp_verification_view.dart';
 import 'package:resto_qr/Feature/Auth/Widgets/phone_text_field.dart';
 import 'package:resto_qr/Feature/Auth/Widgets/pick_image_button.dart';
+import 'package:resto_qr/Feature/Home/Views/home_view.dart';
 import 'package:resto_qr/Feature/Settings/View%20Model/Profile%20Settings%20Cubit/profile_cubit.dart';
 import 'package:resto_qr/Feature/Settings/View%20Model/Profile%20Settings%20Cubit/profile_states.dart';
 
@@ -21,6 +28,8 @@ class ProfileSettings extends StatefulWidget {
 }
 
 class _ProfileSettingsState extends State<ProfileSettings> {
+  static const double _maxContentWidth = 720;
+
   late TextEditingController _userNameController;
   late TextEditingController _nameController;
   late TextEditingController _emailController;
@@ -41,10 +50,10 @@ class _ProfileSettingsState extends State<ProfileSettings> {
   @override
   void initState() {
     super.initState();
-    init();
+    _initFields();
   }
 
-  void init() {
+  void _initFields() {
     final user = context.read<LoginCubit>().state.user;
 
     _initialUserName = user.userName;
@@ -113,193 +122,252 @@ class _ProfileSettingsState extends State<ProfileSettings> {
     _isButtonEnabled.value = hasChanged && isValid;
   }
 
+  Future<void> _startChangePasswordFlow() async {
+    final email = context.read<LoginCubit>().state.user.email.trim();
+    if (email.isEmpty) return;
+
+    final verified = await Navigation().push(
+      context,
+      OtpVerificationView(email: email),
+    );
+
+    if (verified != true || !mounted) return;
+
+    await Navigation().push(
+      context,
+      ChangePasswordView(
+        email: email,
+        onPasswordChanged: (changeCtx) {
+          final l10n = AppLocalization.of(changeCtx);
+          Toast().showSuccess(
+            title: l10n.passwordChanged,
+            description: l10n.passwordChangedDescription,
+          );
+          Navigator.of(changeCtx, rootNavigator: true).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (_) => const HomeView()),
+            (route) => false,
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final user = context.read<LoginCubit>().state.user;
+
     return LoadingScaffold<ProfileCubit, ProfileStates>(
       body: BlocListener<ProfileCubit, ProfileStates>(
         listener: _listener,
         child: Form(
           key: _formKey,
-          child: CustomScrollView(
-            physics: const BouncingScrollPhysics(),
-            slivers: [
-              SliverAppBar(
-                title: Text(l10n.profileSettings),
-                centerTitle: true,
-                floating: true,
-                snap: true,
-              ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+              child: CustomScrollView(
+                physics: const BouncingScrollPhysics(),
+                slivers: [
+                  SliverAppBar(
+                    title: Text(l10n.profileSettings),
+                    centerTitle: true,
+                    floating: true,
+                    snap: true,
+                  ),
 
-              SliverPadding(
-                padding: const .symmetric(horizontal: 16),
-                sliver: SliverMainAxisGroup(
-                  slivers: [
-                    const SliverSizedBox(height: 24),
+                  SliverPadding(
+                    padding: const .symmetric(horizontal: 16),
+                    sliver: SliverMainAxisGroup(
+                      slivers: [
+                        const SliverSizedBox(height: 16),
 
-                    SliverToBoxAdapter(
-                      child: PickImageButton(
-                        key: ValueKey(
-                          context
-                              .read<LoginCubit>()
-                              .state
-                              .user
-                              .restaurantLogoURL,
+                        // Branded Logo Header Card
+                        SliverToBoxAdapter(
+                          child: CustomContainer(
+                            padding: const .all(20),
+                            borderRadius: 20,
+                            child: Column(
+                              children: [
+                                PickImageButton(
+                                  key: ValueKey(user.restaurantLogoURL),
+                                  initialValue:
+                                      user.restaurantLogoURL != null &&
+                                          user.restaurantLogoURL!.isNotEmpty
+                                      ? [user.restaurantLogoURL!]
+                                      : const [],
+                                  title: l10n.updateLogo,
+                                  onImageSelected: (imagePath) {
+                                    image = imagePath;
+                                    _validateChanges();
+                                  },
+                                ),
+                                const SizedBox(height: 12),
+                                Text(
+                                  user.restaurantName,
+                                  textAlign: .center,
+                                  maxLines: 1,
+                                  overflow: .ellipsis,
+                                  style: AppText().bold18(context),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  l10n.updateLogoDescription,
+                                  textAlign: .center,
+                                  style: AppText().smallTag(context),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
-                        initialValue: [
-                          context
-                              .read<LoginCubit>()
-                              .state
-                              .user
-                              .restaurantLogoURL!,
-                        ],
-                        title: l10n.updateLogo,
-                        onImageSelected: (imagePath) {
-                          image = imagePath;
-                          _validateChanges();
-                        },
-                      ),
-                    ),
 
-                    const SliverSizedBox(height: 16),
+                        const SliverSizedBox(height: 24),
 
-                    SliverToBoxAdapter(
-                      child: Center(
-                        child: Text(
-                          l10n.updateLogoDescription,
-                          style: AppText().caption(context),
+                        // Business Details Section
+                        SliverToBoxAdapter(
+                          child: Text(
+                            l10n.businessDetails,
+                            style: AppText().semiBold18(context),
+                          ),
                         ),
-                      ),
-                    ),
 
-                    const SliverSizedBox(height: 32),
+                        const SliverSizedBox(height: 4),
 
-                    SliverToBoxAdapter(
-                      child: Text(
-                        l10n.businessDetails,
-                        style: AppText().semiBold16(context),
-                      ),
-                    ),
+                        SliverToBoxAdapter(
+                          child: Text(
+                            l10n.businessDetailsDescription,
+                            style: AppText().caption(context),
+                          ),
+                        ),
 
-                    const SliverSizedBox(height: 4),
+                        const SliverSizedBox(height: 14),
 
-                    SliverToBoxAdapter(
-                      child: Text(
-                        l10n.businessDetailsDescription,
-                        style: AppText().caption(context),
-                      ),
-                    ),
-
-                    const SliverSizedBox(height: 16),
-
-                    SliverToBoxAdapter(
-                      child: CustomTextField(
-                        controller: _userNameController,
-                        labelText: l10n.username,
-                        hintText: l10n.usernameHint,
-                        onChanged: (value) {},
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your username';
-                          }
-                          return null;
-                        },
-                      ),
-                    ),
-
-                    const SliverSizedBox(height: 16),
-
-                    SliverToBoxAdapter(
-                      child: CustomTextField(
-                        controller: _nameController,
-                        labelText: l10n.restaurantName,
-                        hintText: l10n.restaurantNameHint,
-                        onChanged: (value) {},
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your restaurant name';
-                          }
-                          return null;
-                        },
-                      ),
-                    ),
-
-                    const SliverSizedBox(height: 16),
-
-                    SliverToBoxAdapter(
-                      child: CustomTextField(
-                        controller: _emailController,
-                        enabled: false,
-                        labelText: l10n.businessEmail,
-                        hintText: '',
-                      ),
-                    ),
-
-                    const SliverSizedBox(height: 16),
-
-                    SliverToBoxAdapter(
-                      child: PhoneTextField(
-                        controller: _phoneController,
-                        onChanged: (number) {
-                          try {
-                            _isPhoneValid = number.isValidNumber();
-                          } catch (e) {
-                            _isPhoneValid = false;
-                          }
-                          _validateChanges();
-                        },
-                      ),
-                    ),
-
-                    const SliverSizedBox(height: 32),
-
-                    SliverToBoxAdapter(
-                      child: Center(
-                        child: ValueListenableBuilder<bool>(
-                          valueListenable: _isButtonEnabled,
-                          builder: (context, isEnabled, child) {
-                            return FullWidthButton(
-                              labelText: l10n.saveChanges,
-                              icon: Icons.save_rounded,
-                              onPressed: isEnabled
-                                  ? () {
-                                      if (_formKey.currentState!.validate()) {
-                                        context
-                                            .read<ProfileCubit>()
-                                            .updateProfile(
-                                              userId: context
-                                                  .read<LoginCubit>()
-                                                  .state
-                                                  .user
-                                                  .id!,
-                                              userName: _userNameController.text
-                                                  .trim(),
-                                              restaurantName: _nameController
-                                                  .text
-                                                  .trim(),
-                                              phoneNumber: _phoneController.text
-                                                  .trim(),
-                                              imagePath: image,
-                                              oldImagePath: context
-                                                  .read<LoginCubit>()
-                                                  .state
-                                                  .user
-                                                  .restaurantLogoURL!,
-                                            );
-                                      }
+                        SliverToBoxAdapter(
+                          child: CustomContainer(
+                            padding: const .all(16),
+                            borderRadius: 16,
+                            child: Column(
+                              spacing: 16,
+                              children: [
+                                CustomTextField(
+                                  controller: _userNameController,
+                                  prefixIcon: Icons.person_outline_rounded,
+                                  labelText: l10n.username,
+                                  hintText: l10n.usernameHint,
+                                  validator: (value) {
+                                    if (value == null || value.trim().isEmpty) {
+                                      return l10n.usernameRequired;
                                     }
-                                  : null,
-                            );
-                          },
+                                    return null;
+                                  },
+                                ),
+                                CustomTextField(
+                                  controller: _nameController,
+                                  prefixIcon: Icons.storefront_rounded,
+                                  labelText: l10n.restaurantName,
+                                  hintText: l10n.restaurantNameHint,
+                                  validator: (value) {
+                                    if (value == null || value.trim().isEmpty) {
+                                      return l10n.restaurantNameRequired;
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                CustomTextField(
+                                  controller: _emailController,
+                                  prefixIcon: Icons.email_outlined,
+                                  suffix: Icon(
+                                    Icons.lock_outline_rounded,
+                                    size: 18,
+                                    color: AppTheme().secondaryText(context),
+                                  ),
+                                  enabled: false,
+                                  labelText: l10n.businessEmail,
+                                  hintText: '',
+                                ),
+                                PhoneTextField(
+                                  controller: _phoneController,
+                                  onChanged: (number) {
+                                    try {
+                                      _isPhoneValid = number.isValidNumber();
+                                    } catch (_) {
+                                      _isPhoneValid = false;
+                                    }
+                                    _validateChanges();
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
 
-                    const SliverSizedBox(height: 32),
-                  ],
-                ),
+                        const SliverSizedBox(height: 16),
+
+                        SliverToBoxAdapter(
+                          child: ValueListenableBuilder<bool>(
+                            valueListenable: _isButtonEnabled,
+                            builder: (context, isEnabled, _) {
+                              return FullWidthButton(
+                                labelText: l10n.saveChanges,
+                                icon: Icons.save_rounded,
+                                onPressed: isEnabled
+                                    ? () {
+                                        if (_formKey.currentState!.validate()) {
+                                          final currentUser = context
+                                              .read<LoginCubit>()
+                                              .state
+                                              .user;
+                                          context
+                                              .read<ProfileCubit>()
+                                              .updateProfile(
+                                                userId: currentUser.id!,
+                                                userName: _userNameController
+                                                    .text
+                                                    .trim(),
+                                                restaurantName: _nameController
+                                                    .text
+                                                    .trim(),
+                                                phoneNumber: _phoneController
+                                                    .text
+                                                    .trim(),
+                                                imagePath: image,
+                                                oldImagePath:
+                                                    currentUser
+                                                        .restaurantLogoURL ??
+                                                    '',
+                                              );
+                                        }
+                                      }
+                                    : null,
+                              );
+                            },
+                          ),
+                        ),
+
+                        const SliverSizedBox(height: 28),
+
+                        // Account Security & Change Password Section
+                        SliverToBoxAdapter(
+                          child: Text(
+                            l10n.accountSecurity,
+                            style: AppText().semiBold18(context),
+                          ),
+                        ),
+
+                        const SliverSizedBox(height: 12),
+
+                        SliverToBoxAdapter(
+                          child: _ChangePasswordCard(
+                            onTap: _startChangePasswordFlow,
+                          ),
+                        ),
+
+                        const SliverSizedBox(height: 36),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -324,5 +392,80 @@ class _ProfileSettingsState extends State<ProfileSettings> {
         description: state.message,
       );
     }
+  }
+}
+
+class _ChangePasswordCard extends StatelessWidget {
+  const _ChangePasswordCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalization.of(context);
+    final theme = AppTheme();
+    final constants = AppConstants();
+    final isDark = theme.isDark(context);
+
+    return Material(
+      color: theme.fillColor(context),
+      shape: RoundedRectangleBorder(
+        borderRadius: .circular(16),
+        side: BorderSide(
+          color: theme.borderColor(context),
+          width: 1.5,
+        ),
+      ),
+      child: InkWell(
+        borderRadius: .circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const .all(16),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: constants.neonBlue.withValues(
+                    alpha: isDark ? 0.18 : 0.12,
+                  ),
+                  borderRadius: .circular(12),
+                ),
+                child: Icon(
+                  Icons.lock_reset_rounded,
+                  color: constants.neonBlue,
+                  size: 22,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: .start,
+                  mainAxisSize: .min,
+                  children: [
+                    Text(
+                      l10n.changePassword,
+                      style: AppText().semiBold16(context),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.changePasswordSubtitle,
+                      style: AppText().smallTag(context),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 16,
+                color: constants.neonBlue,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

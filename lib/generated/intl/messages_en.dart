@@ -84,6 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountNotFound": MessageLookupByLibrary.simpleMessage(
       "No account found with this email.",
     ),
+    "accountSecurity": MessageLookupByLibrary.simpleMessage("Account Security"),
     "accountSettings": MessageLookupByLibrary.simpleMessage("Account Settings"),
     "accountSettingsDescription": MessageLookupByLibrary.simpleMessage(
       "Manage your profile, notifications and preferences",
@@ -257,6 +258,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "changePassword": MessageLookupByLibrary.simpleMessage("Change Password"),
     "changePasswordDescription": MessageLookupByLibrary.simpleMessage(
       "Enter your new password with the following measures for security",
+    ),
+    "changePasswordSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Verify your email with a code to set a new password",
     ),
     "checkInternetConnection": MessageLookupByLibrary.simpleMessage(
       "Please check your internet connection.",
@@ -1062,6 +1066,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "userName": MessageLookupByLibrary.simpleMessage("User Name"),
     "username": MessageLookupByLibrary.simpleMessage("Username"),
     "usernameHint": MessageLookupByLibrary.simpleMessage("Enter your username"),
+    "usernameRequired": MessageLookupByLibrary.simpleMessage(
+      "Please enter your username",
+    ),
     "verificationCodeIntro": MessageLookupByLibrary.simpleMessage(
       "We have sent a 4 Digits Code to:\n",
     ),

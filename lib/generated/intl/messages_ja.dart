@@ -82,6 +82,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountNotFound": MessageLookupByLibrary.simpleMessage(
       "このメールアドレスのアカウントが見つかりません。",
     ),
+    "accountSecurity": MessageLookupByLibrary.simpleMessage("アカウントセキュリティ"),
     "accountSettings": MessageLookupByLibrary.simpleMessage("アカウント設定"),
     "accountSettingsDescription": MessageLookupByLibrary.simpleMessage(
       "プロフィール、通知、設定を管理",
@@ -229,6 +230,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "changePassword": MessageLookupByLibrary.simpleMessage("パスワードを変更"),
     "changePasswordDescription": MessageLookupByLibrary.simpleMessage(
       "安全性を高めるため、以下の条件を満たす新しいパスワードを入力してください",
+    ),
+    "changePasswordSubtitle": MessageLookupByLibrary.simpleMessage(
+      "メール認証コードで新しいパスワードを設定します",
     ),
     "checkInternetConnection": MessageLookupByLibrary.simpleMessage(
       "インターネット接続を確認してください。",
@@ -908,6 +912,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "userName": MessageLookupByLibrary.simpleMessage("ユーザー名"),
     "username": MessageLookupByLibrary.simpleMessage("ユーザー名"),
     "usernameHint": MessageLookupByLibrary.simpleMessage("ユーザー名を入力してください"),
+    "usernameRequired": MessageLookupByLibrary.simpleMessage("ユーザー名を入力してください"),
     "verificationCodeIntro": MessageLookupByLibrary.simpleMessage(
       "4桁のコードを次のアドレスに送信しました：\n",
     ),

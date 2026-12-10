@@ -532,5 +532,8 @@
     "failedToLoadAnalytics": "分析データの読み込みに失敗しました",
     "noAnalyticsActivity": "この期間のアクティビティはまだありません",
     "saveFailed": "保存に失敗しました",
-    "qrSaveErrorDescription": "QRコードをギャラリーに保存中にエラーが発生しました。もう一度お試しください。"
+    "qrSaveErrorDescription": "QRコードをギャラリーに保存中にエラーが発生しました。もう一度お試しください。",
+    "accountSecurity": "アカウントセキュリティ",
+    "changePasswordSubtitle": "メール認証コードで新しいパスワードを設定します",
+    "usernameRequired": "ユーザー名を入力してください"
 }

@@ -532,5 +532,8 @@
     "failedToLoadAnalytics": "Error al cargar las analíticas",
     "noAnalyticsActivity": "Aún no hay actividad registrada en este período",
     "saveFailed": "Error al guardar",
-    "qrSaveErrorDescription": "Se produjo un error al intentar guardar el código QR en tu galería. Inténtalo de nuevo."
+    "qrSaveErrorDescription": "Se produjo un error al intentar guardar el código QR en tu galería. Inténtalo de nuevo.",
+    "accountSecurity": "Seguridad de la cuenta",
+    "changePasswordSubtitle": "Verifica tu correo con un código para crear una nueva contraseña",
+    "usernameRequired": "Por favor ingresa tu nombre de usuario"
 }

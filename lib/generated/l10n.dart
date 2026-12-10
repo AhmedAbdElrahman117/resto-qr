@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:material_ui/material_ui.dart';
 
 import 'intl/messages_all.dart';
 
@@ -4520,6 +4520,36 @@ class S {
     return Intl.message(
       'An error occurred while trying to save the QR code to your gallery. Please try again.',
       name: 'qrSaveErrorDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account Security`
+  String get accountSecurity {
+    return Intl.message(
+      'Account Security',
+      name: 'accountSecurity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verify your email with a code to set a new password`
+  String get changePasswordSubtitle {
+    return Intl.message(
+      'Verify your email with a code to set a new password',
+      name: 'changePasswordSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your username`
+  String get usernameRequired {
+    return Intl.message(
+      'Please enter your username',
+      name: 'usernameRequired',
       desc: '',
       args: [],
     );

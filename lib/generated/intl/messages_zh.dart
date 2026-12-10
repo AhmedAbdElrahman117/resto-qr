@@ -80,6 +80,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountInfo": MessageLookupByLibrary.simpleMessage("账户信息"),
     "accountNotFound": MessageLookupByLibrary.simpleMessage("未找到使用此电子邮箱的账户。"),
+    "accountSecurity": MessageLookupByLibrary.simpleMessage("账户安全"),
     "accountSettings": MessageLookupByLibrary.simpleMessage("账户设置"),
     "accountSettingsDescription": MessageLookupByLibrary.simpleMessage(
       "管理您的个人资料、通知和偏好设置",
@@ -225,6 +226,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "changePassword": MessageLookupByLibrary.simpleMessage("修改密码"),
     "changePasswordDescription": MessageLookupByLibrary.simpleMessage(
       "请输入符合以下安全要求的新密码",
+    ),
+    "changePasswordSubtitle": MessageLookupByLibrary.simpleMessage(
+      "通过邮箱验证码设置新密码",
     ),
     "checkInternetConnection": MessageLookupByLibrary.simpleMessage(
       "请检查您的网络连接。",
@@ -792,6 +796,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "userName": MessageLookupByLibrary.simpleMessage("用户名"),
     "username": MessageLookupByLibrary.simpleMessage("用户名"),
     "usernameHint": MessageLookupByLibrary.simpleMessage("请输入您的用户名"),
+    "usernameRequired": MessageLookupByLibrary.simpleMessage("请输入您的用户名"),
     "verificationCodeIntro": MessageLookupByLibrary.simpleMessage(
       "我们已向以下地址发送4位验证码：\n",
     ),

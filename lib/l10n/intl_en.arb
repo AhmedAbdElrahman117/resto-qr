@@ -532,5 +532,8 @@
     "failedToLoadAnalytics": "Failed to load analytics",
     "noAnalyticsActivity": "No activity recorded for this period yet",
     "saveFailed": "Save Failed",
-    "qrSaveErrorDescription": "An error occurred while trying to save the QR code to your gallery. Please try again."
+    "qrSaveErrorDescription": "An error occurred while trying to save the QR code to your gallery. Please try again.",
+    "accountSecurity": "Account Security",
+    "changePasswordSubtitle": "Verify your email with a code to set a new password",
+    "usernameRequired": "Please enter your username"
 }

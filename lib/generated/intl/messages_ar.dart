@@ -84,6 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountNotFound": MessageLookupByLibrary.simpleMessage(
       "لم يتم العثور على حساب بهذا البريد الإلكتروني.",
     ),
+    "accountSecurity": MessageLookupByLibrary.simpleMessage("أمان الحساب"),
     "accountSettings": MessageLookupByLibrary.simpleMessage("إعدادات الحساب"),
     "accountSettingsDescription": MessageLookupByLibrary.simpleMessage(
       "إدارة ملفك الشخصي وإشعاراتك وتفضيلاتك",
@@ -263,6 +264,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "changePassword": MessageLookupByLibrary.simpleMessage("تغيير كلمة المرور"),
     "changePasswordDescription": MessageLookupByLibrary.simpleMessage(
       "أدخل كلمة المرور الجديدة وفقًا للمتطلبات التالية لأمان حسابك",
+    ),
+    "changePasswordSubtitle": MessageLookupByLibrary.simpleMessage(
+      "تحقق من بريدك الإلكتروني برمز لتعيين كلمة مرور جديدة",
     ),
     "checkInternetConnection": MessageLookupByLibrary.simpleMessage(
       "يرجى التحقق من اتصالك بالإنترنت.",
@@ -1080,6 +1084,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "userName": MessageLookupByLibrary.simpleMessage("اسم المستخدم"),
     "username": MessageLookupByLibrary.simpleMessage("اسم المستخدم"),
     "usernameHint": MessageLookupByLibrary.simpleMessage("أدخل اسم المستخدم"),
+    "usernameRequired": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال اسم المستخدم",
+    ),
     "verificationCodeIntro": MessageLookupByLibrary.simpleMessage(
       "لقد أرسلنا رمزًا مكونًا من 4 أرقام إلى:\n",
     ),

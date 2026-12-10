@@ -532,5 +532,8 @@
     "failedToLoadAnalytics": "Analysen konnten nicht geladen werden",
     "noAnalyticsActivity": "Keine Aktivitäten in diesem Zeitraum erfasst",
     "saveFailed": "Speichern fehlgeschlagen",
-    "qrSaveErrorDescription": "Beim Speichern des QR-Codes in Ihrer Galerie ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+    "qrSaveErrorDescription": "Beim Speichern des QR-Codes in Ihrer Galerie ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+    "accountSecurity": "Kontosicherheit",
+    "changePasswordSubtitle": "E-Mail per Code bestätigen, um ein neues Passwort festzulegen",
+    "usernameRequired": "Bitte geben Sie Ihren Benutzernamen ein"
 }
