@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:isolate';
 
-import 'package:dartz/dartz.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/supabase_function.dart';
+import 'package:resto_qr/Core/Utils/either.dart';
 import 'package:resto_qr/Core/Utils/location.dart';
 import 'package:resto_qr/Feature/Maps/Model/cached_area.dart';
 import 'package:resto_qr/Feature/Maps/Model/place_model.dart';

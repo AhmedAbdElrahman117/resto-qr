@@ -1,14 +1,11 @@
-import 'dart:developer';
-
-import 'package:dartz/dartz.dart';
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/image_service.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
 import 'package:resto_qr/Core/Services/supabase_rpc.dart';
+import 'package:resto_qr/Core/Utils/either.dart';
 import 'package:resto_qr/Core/Utils/image_compress.dart';
 import 'package:resto_qr/Core/Utils/stream_wrapper.dart';
 import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CategoryRepo {
   CategoryRepo._();
@@ -54,11 +51,6 @@ class CategoryRepo {
 
         return right(_categories);
       } catch (e, stackTrace) {
-        if (e is PostgrestException) {
-          log('Supabase Error Message: ${e.message}');
-          log('Supabase Error Details: ${e.details}');
-          log('Supabase Error Hint: ${e.hint}');
-        }
         return left(
           ExceptionHandler.handle(
             error: e,

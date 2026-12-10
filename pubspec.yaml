@@ -44,7 +44,6 @@ dependencies:
   flutter_svg: ^2.5.0
   supabase_flutter: ^2.18.3
   pinput: ^7.0.0
-  dartz: ^0.10.1
   loading_animation_widget: ^1.3.0
   font_awesome_flutter: ^11.0.0
   flutter_intl_phone_field: ^1.0.0

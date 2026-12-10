@@ -1,6 +1,6 @@
-import 'package:dartz/dartz.dart';
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/supabase_function.dart';
+import 'package:resto_qr/Core/Utils/either.dart';
 
 class OtpRepo {
   OtpRepo._();

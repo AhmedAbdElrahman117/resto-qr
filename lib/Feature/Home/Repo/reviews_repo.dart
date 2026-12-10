@@ -1,6 +1,6 @@
-import 'package:dartz/dartz.dart';
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
+import 'package:resto_qr/Core/Utils/either.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 
 class ReviewsRepo {
