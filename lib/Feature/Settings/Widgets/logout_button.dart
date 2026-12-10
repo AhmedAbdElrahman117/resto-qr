@@ -2,13 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Dialogs/general_dialog.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
-import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_dialogs.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
-import 'package:resto_qr/Core/Utils/assets.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/toast.dart';
 import 'package:resto_qr/Core/Widgets/full_width_button.dart';
-import 'package:resto_qr/Core/Widgets/loading_view.dart';
 import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_cubit.dart';
 import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_state.dart';
 import 'package:resto_qr/Feature/Auth/Views/login_view.dart';
@@ -25,7 +24,7 @@ class LogoutButton extends StatelessWidget {
     return Center(
       child: FullWidthButton(
         label: Text(
-          AppLocalization.of(context).signOut,
+          l10n.signOut,
           style: AppText()
               .bold16(context)
               .copyWith(
@@ -37,41 +36,40 @@ class LogoutButton extends StatelessWidget {
           color: red.withValues(alpha: isDark ? 0.6 : 0.4),
           width: 1.5,
         ),
-        icon: Icons.logout,
+        icon: Icons.logout_rounded,
         iconColor: isDark ? red.withValues(alpha: 0.9) : red,
         iconAlignment: .start,
-        onPressed: () async {
+        onPressed: () {
           AppDialogs().showDialog(
             context: context,
-            child: BlocListener<LoginCubit, LoginState>(
-              listener: (context, state) {
+            child: BlocConsumer<LoginCubit, LoginState>(
+              listener: (dialogCtx, state) {
                 if (state is SignOutSuccess) {
-                  Navigation().pushReplacement(context, const LoginView());
+                  Navigator.of(dialogCtx, rootNavigator: true)
+                      .pushAndRemoveUntil(
+                        MaterialPageRoute(builder: (_) => const LoginView()),
+                        (route) => false,
+                      );
+                } else if (state is SignOutFailed) {
+                  Navigation().pop(dialogCtx);
+                  Toast().showError(
+                    title: AppLocalization.of(dialogCtx).error,
+                    description: state.message,
+                  );
                 }
               },
-              child: Stack(
-                children: [
-                  GeneralDialog(
-                    confirmButtonLabel: AppLocalization.of(context).signOut,
-                    title: l10n.signOutConfirmation,
-                    message: l10n.signoutDescription,
-                    image: Assets.imagesLogout,
-                    confirmButtonIcon: Icons.logout,
-                    onConfirm: (dialogContext) {
-                      context.read<LoginCubit>().logout();
-                    },
-                  ),
-
-                  BlocSelector<LoginCubit, LoginState, bool>(
-                    selector: (state) {
-                      return state is SignOutLoading;
-                    },
-                    builder: (context, state) {
-                      return LoadingView(show: state);
-                    },
-                  ),
-                ],
-              ),
+              builder: (dialogCtx, state) {
+                return GeneralDialog(
+                  confirmButtonLabel: l10n.signOut,
+                  title: l10n.signOutConfirmation,
+                  message: l10n.signoutDescription,
+                  confirmButtonIcon: Icons.logout_rounded,
+                  isLoading: state is SignOutLoading,
+                  onConfirm: (_) {
+                    dialogCtx.read<LoginCubit>().logout();
+                  },
+                );
+              },
             ),
           );
         },

@@ -17,10 +17,22 @@ class AppDialogs {
       context: context,
       barrierDismissible: barrierDismissible,
       barrierLabel: '',
-      barrierColor: Colors.black.withValues(alpha: 0.8),
-      transitionDuration: .new(milliseconds: 400),
-      transitionBuilder: (context, animation, secondaryAnimation, child) =>
-          FadeTransition(opacity: animation, child: child),
+      barrierColor: Colors.black.withValues(alpha: 0.62),
+      transitionDuration: const .new(milliseconds: 240),
+      transitionBuilder: (context, animation, secondaryAnimation, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.93, end: 1.0).animate(curved),
+            child: child,
+          ),
+        );
+      },
       pageBuilder: (context, animation, secondaryAnimation) => child,
     );
   }

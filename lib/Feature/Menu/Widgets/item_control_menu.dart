@@ -150,6 +150,7 @@ class ItemControlMenu extends StatelessWidget {
                         child: GeneralDialog(
                           title: l10n.removeDiscountTitle,
                           message: l10n.removeDiscountConfirmation,
+                          confirmButtonIcon: Icons.discount_outlined,
                           onConfirm: (dialogContext) {
                             Navigation().pop(dialogContext);
                             cubit.updateItemDiscount(

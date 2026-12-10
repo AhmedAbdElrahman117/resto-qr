@@ -246,7 +246,7 @@ class HomePage extends StatelessWidget {
                           child: SizedBox(
                             height: 156,
                             child: ListView.separated(
-                              scrollDirection: Axis.horizontal,
+                              scrollDirection: .horizontal,
                               physics: const BouncingScrollPhysics(),
                               itemCount: 4,
                               separatorBuilder: (context, index) =>
@@ -270,7 +270,7 @@ class HomePage extends StatelessWidget {
                             child: SizedBox(
                               height: 156,
                               child: ListView.separated(
-                                scrollDirection: Axis.horizontal,
+                                scrollDirection: .horizontal,
                                 physics: const BouncingScrollPhysics(),
                                 itemCount: data.length,
                                 separatorBuilder: (context, index) =>

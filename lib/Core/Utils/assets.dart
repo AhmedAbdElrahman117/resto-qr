@@ -22,8 +22,6 @@ class Assets {
 
   static const String imagesColorPalette = "assets/images/color-palette.svg";
 
-  static const String imagesDelete = "assets/images/delete.svg";
-
   static const String imagesError = "assets/images/error.svg";
 
   static const String imagesErrorScreen = "assets/images/error-screen.svg";
@@ -35,8 +33,6 @@ class Assets {
   static const String imagesLoginLogo = "assets/images/login_logo.svg";
 
   static const String imagesLogo = "assets/images/logo.svg";
-
-  static const String imagesLogout = "assets/images/logout.svg";
 
   static const String imagesMaintenance = "assets/images/maintenance.svg";
 
