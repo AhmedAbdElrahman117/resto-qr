@@ -1,628 +1,286 @@
-# Resto QR - Restaurant Menu & Analytics Platform
+<div align="center">
 
-A comprehensive Flutter application for restaurant owners and managers to create, manage, and analyze digital menus through QR code technology. Built with Supabase backend, the app provides real-time analytics, item management, promotional offers, and multi-language support.
+<img src="play_store_512.png" alt="RestoQR Partner Logo" width="96" height="96" />
 
-## 🌟 Features
+# RestoQR — Restaurant Partner App
 
-### Authentication & User Management
+**Manage digital QR menus, promotional banners, live analytics, customer reviews, and custom menu themes — backed by Supabase and a smart Drift SQLite offline-first cache.**
 
-- **Email/OTP Verification** - Secure multi-factor authentication with OTP verification codes
-- **Sign-up Flow** - Two-step registration with account info and business info
-- **Profile Management** - Update restaurant profile, logo, name, and business details
-- **Password Management** - Secure password change and forgot password recovery
-- **Persistent Login** - Hydrated state management maintains session between app launches
+[![Flutter](https://img.shields.io/badge/Flutter-3.11%2B-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-%5E3.11.0-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS%20%2B%20Realtime-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com)
+[![Drift SQLite](https://img.shields.io/badge/Drift-2.36%20SQLite%20Cache-4C5FD5?logo=sqlite&logoColor=white)](https://drift.simonbinder.eu)
+[![BLoC](https://img.shields.io/badge/State-BLoC%20%2F%20Hydrated%20Cubit-00A8E8)](https://bloclibrary.dev)
+[![Languages](https://img.shields.io/badge/i18n-7%20Languages%20%2B%20RTL-F59E0B)](#-localization--7-languages)
+[![Themes](https://img.shields.io/badge/Theme-Light%20%26%20Dark%20Mode-111827)](#-screenshots-light--dark-mode)
 
-### Menu & Item Management
+<p align="center">
+  <a href="#-screenshots-light--dark-mode">Screenshots</a> •
+  <a href="#-features-overview">Features</a> •
+  <a href="#-smart-drift-caching-architecture">Drift Cache</a> •
+  <a href="#-supabase-backend--security">Backend & Security</a> •
+  <a href="#-project-architecture">Architecture</a> •
+  <a href="#-tech-stack">Tech Stack</a> •
+  <a href="#-getting-started">Getting Started</a>
+</p>
 
-- **Digital Menu System** - Create and manage restaurant menus with full customization
-- **Category Management** - Organize menu items into categories with:
-  - Visibility toggles (show/hide categories)
-  - Item count tracking
-  - Category images
-  - Hierarchical organization
-- **Menu Item Operations** - Add, edit, and delete items with:
-  - Multiple image uploads per item
-  - Flexible pricing with discount support
-  - Detailed descriptions
-  - Real-time view count tracking
-  - Expiration date scheduling
-  - Visibility controls
-- **Menu Themes** - Customize menu appearance per restaurant:
-  - Primary and background colors
-  - Card styling (radius, elevation)
-  - Font family selection (Roboto, Lato, Open Sans)
-  - Theme persistence across sessions
+</div>
 
-### Offers & Promotions
+---
 
-- **Promotional Banners** - Create eye-catching promotional content:
-  - Custom banner images with upload
-  - Redirect URL configuration for marketing
-  - Interaction tracking and analytics
-  - Scheduled expiration dates
-  - Live/draft status management
-  - Banner performance metrics
-- **Item Discounts** - Apply percentage-based discounts with:
-  - Discount percentage configuration
-  - Expiration date support
-  - Automatic discount removal at expiry
-  - Discount visibility in menu
-- **Offer Control** - Dedicated management for promotions:
-  - Add/edit/remove offers
-  - Batch discount management
-  - Offer scheduling
+## 📸 Screenshots (Light & Dark Mode)
 
-### Analytics Dashboard
+Every screen adapts seamlessly to **Light Mode**, **Dark Mode**, **Mobile & Tablet** layouts, and **7 languages** (including RTL for Arabic).
 
-- **Real-time Statistics** - Monitor menu performance with:
-  - Total menu views and trends
-  - Individual item view counts
-  - Banner interaction analytics
-  - Most viewed items ranking (top 5)
-  - Visitor engagement metrics
-- **Custom Date Range Analytics** - Analyze performance for specific periods
-- **Metrics Tracking** - Monitor:
-  - Menu visit events
-  - Item view events
-  - Banner interaction events
-  - Customer engagement patterns
-- **Statistics Export** - View and share analytics data
+### Core Dashboard, Analytics, Reviews & Menu
 
-### Localization & Multi-Language Support
+| Screen | Light Mode | Dark Mode |
+| :--- | :---: | :---: |
+| **Home Dashboard**<br/><sub>Live Analytics Overview, Top Items, Active Banners & Latest Reviews</sub> | <img src="docs/screenshots/home_light.png" alt="Home Light Mode" width="260" /> | <img src="docs/screenshots/home_dark.png" alt="Home Dark Mode" width="260" /> |
+| **Analytics Details**<br/><sub>Period presets (All Time, Today, 7D, 30D, Custom) & full event breakdown</sub> | <img src="docs/screenshots/analytics_light.png" alt="Analytics Details Light Mode" width="260" /> | <img src="docs/screenshots/analytics_dark.png" alt="Analytics Details Dark Mode" width="260" /> |
+| **Customer Reviews**<br/><sub>5★–1★ distribution bars, shimmering filter pills & infinite scroll</sub> | <img src="docs/screenshots/reviews_light.png" alt="Customer Reviews Light Mode" width="260" /> | <img src="docs/screenshots/reviews_dark.png" alt="Customer Reviews Dark Mode" width="260" /> |
+| **My Menu & Categories**<br/><sub>Offers hub, item counts, per-category visibility toggles & CRUD</sub> | <img src="docs/screenshots/menu_light.png" alt="My Menu Light Mode" width="260" /> | <img src="docs/screenshots/menu_dark.png" alt="My Menu Dark Mode" width="260" /> |
 
-- **Full i18n Implementation** - Complete internationalization using intl and intl_utils packages
-- **Multi-Language Support** - Localized strings for all UI elements
-- **Dynamic Language Switching** - Change language in-app without restart
-- **Language Model** - Support for multiple language configurations
+<details>
+<summary><b>📱 View More Screens — QR Code Studio, Website Customization, Promotional Banners & Profile (Light & Dark)</b></summary>
 
-### Maps & Location Services
+<br />
 
-- **Mapbox Integration** - Interactive map visualization with:
-  - Restaurant location display
-  - Custom map styling (light/dark themes)
-  - Map controls and interaction
-- **Geolocation Services** - Location-based features:
-  - GPS coordinate tracking
-  - Location permissions management
-  - Address-based restaurant identification
-- **Location Service** - Dedicated service for:
-  - Fetching current location
-  - Storing restaurant coordinates
-  - Location-based filtering
+| Screen | Light Mode | Dark Mode |
+| :--- | :---: | :---: |
+| **QR Code Studio**<br/><sub>Save to Gallery, Open Link, Share & Print/PDF export</sub> | <img src="docs/screenshots/qr_light.png" alt="QR Code Light Mode" width="260" /> | <img src="docs/screenshots/qr_dark.png" alt="QR Code Dark Mode" width="260" /> |
+| **Website Customization**<br/><sub>Live color pickers (`flex_color_picker`), font styles & card radius</sub> | <img src="docs/screenshots/website_light.png" alt="Website Customization Light Mode" width="260" /> | <img src="docs/screenshots/website_dark.png" alt="Website Customization Dark Mode" width="260" /> |
+| **Promotional Banners**<br/><sub>Active / Completed tabs, click metrics, expiry dates & live toggle</sub> | <img src="docs/screenshots/banners_light.png" alt="Promotional Banners Light Mode" width="260" /> | <img src="docs/screenshots/banners_dark.png" alt="Promotional Banners Dark Mode" width="260" /> |
+| **Profile & Settings**<br/><sub>Business details, OTP-verified password change, language & theme toggle</sub> | <img src="docs/screenshots/profile_light.png" alt="Profile Light Mode" width="260" /> | <img src="docs/screenshots/profile_dark.png" alt="Profile Dark Mode" width="260" /> |
 
-### QR Code Features
+</details>
 
-- **Dynamic QR Code Generation** - Create QR codes for:
-  - Menu sharing
-  - Item promotions
-  - Direct access links
-- **QR Code Management** - Dedicated Cubit for:
-  - QR generation logic
-  - QR state management
-  - QR code caching
-- **Menu Sharing** - Share menus via QR codes with customers
+---
 
-### Media Management
+## 🌟 Features Overview
 
-- **Image Picker** - Seamless image upload from:
-  - Device camera (real-time capture)
-  - Photo gallery
-  - Multiple image selection
-- **Batch Image Upload** - Support multiple images:
-  - Multiple files per menu item
-  - Concurrent upload management
-- **Image Compression** - Automatic optimization:
-  - Reduce file size before upload
-  - Maintain image quality
-  - Faster upload speeds
-- **Cached Image Loading** - Performance features:
-  - Network image caching
-  - Offline image access
-  - Loading placeholders
-- **Gallery Integration** - Save and manage images:
-  - Save to device gallery
-  - Gallery service layer
-  - Image organization
+| Pillar | Capabilities |
+| :--- | :--- |
+| **📊 Analytics System** | Responsive Home **Analytics Overview** brief + dedicated **Analytics Details** view powered by `get_restaurant_analytics` RPC with period presets (**All Time**, **Today**, **7 Days**, **30 Days**, **Custom** date range), tracking **Menu Visits**, **Item Views**, **Item Cart Adds**, **Offer Views**, **Offer Cart Adds**, **Banner Clicks**, **Favorites**, **Unique Sessions**, and live catalog counts. |
+| **⭐ Ratings & Reviews** | Home summary card + latest 5 customer reviews loaded in parallel (`Future.wait`), plus a full **Customer Reviews** view with 5★–1★ percentage distribution bars, shimmering star-rating filter pills, and infinite scroll pagination (20 comments per page triggered at 70% scroll, ordered by `created_at DESC`). |
+| **🍽️ Menu, Items & Offers** | Full CRUD for **Categories**, **Menu Items** (multi-image compressed uploads, ingredients, per-item visibility, time-bound percentage discounts with automatic expiry stripping, `ItemControlMenu` wired via `ItemCubit`), and **Bundle Offers** (`OfferControlMenu` wired via `OfferCubit`, embedded item bundles, scheduling). |
+| **🎨 Website Customization & Banners** | Live preview editors powered by `flex_color_picker` for **Brand Primary Color**, **Background Color**, **Font Style** (`Lato`, `Roboto`, `Open Sans`), and **Card Border Radius**, plus **Promotional Banners** management (`Active` / `Completed` tabs, redirect links, click counts, expiration scheduling). |
+| **📱 QR Code Studio** | Dynamic QR generation for the restaurant's live menu URL with one-tap **Save to Gallery** (`gal`), **Open in Browser** (`url_launcher`), **Share** (`share_plus`), **Copy URL**, and **Print / PDF** (`printing` + `pdf`). |
+| **🔐 Auth, Business Hours & Security** | Two-step sign-up with **Mapbox** location picker and **12-hour Open/Close time pickers** (`p_opens_at`, `p_closes_at`), strict password rules (uppercase, lowercase, number, special character, minimum length), OTP verification (`pinput`) for registration, forgot password, and **in-app Change Password** from Profile Settings. |
+| **🧭 Persistent 5-Tab Navigation** | Clean bottom navigation via `persistent_bottom_nav_bar` across **Home**, **My Menu**, **QR Code** (center action), **Website**, and **Profile** — plus app version update dialogs, maintenance mode, and Sentry crash recovery. |
 
-### PDF & Printing Features
+---
 
-- **PDF Generation** - Create documents for:
-  - Menu exports
-  - Receipt generation
-  - Report compilation
-- **Print Support** - Direct printing:
-  - AirPrint integration
-  - Print preview
-  - Layout customization
-- **Document Export** - Share generated files
+## ⚡ Smart Drift Caching Architecture
 
-### User Experience
+RestoQR uses **Drift (`2.36.0`) + `drift_flutter` (`0.3.1`)** over local SQLite (**WAL mode**, `synchronous = NORMAL`) as a fast relational cache for **Categories**, **Items**, **Offers**, **Banners**, and **Profile Info**.
 
-- **Onboarding Flow** - Guided setup for new users:
-  - Welcome screens
-  - Account creation
-  - Business information
-  - Completion confirmation
-- **Splash Screen** - Professional app startup
-- **Persistent Navigation** - Bottom navigation bar:
-  - Home dashboard
-  - Menu management
-  - Location/Maps
-  - Settings
-  - Profile
-- **Toast Notifications** - User feedback:
-  - Success messages
-  - Error alerts
-  - Information notices
-- **Skeleton Loading** - Professional loading states:
-  - Animated skeleton placeholders
-  - Smooth transitions
-  - Better perceived performance
-- **Smooth Animations** - Fluid UI transitions:
-  - Page navigation
-  - Widget state changes
-  - Interactive feedback
-- **Error Handling** - Graceful error management:
-  - Crash prevention
-  - User-friendly error messages
-  - Error recovery options
-- **Maintenance View** - Backend maintenance notifications
+- **First-Load / Invalidation-Only Reads**: Every repository checks `CacheMetadata.isValid` first (including legitimately empty lists). Supabase is only hit on the first load, an explicit `forceRefresh`, or when data has actually changed.
+- **Dual-Write Mutations**: Every local action (add, edit, delete, visibility toggle, discount update, profile update) writes to **Supabase** and immediately mirrors the confirmed result into **Drift**, keeping caches valid with zero redundant refetches.
+- **Request Coalescing**: Concurrent in-flight fetches for the same cache key are deduplicated (`CacheManager.coalesce`).
+- **Auto-Wipe on Sign-Out / Null Session**: Bound to `Supabase.instance.client.auth.onAuthStateChange` in `main.dart` — signing out, switching accounts, or receiving a `null` session deletes all 6 Drift tables, runs `VACUUM` to purge deleted pages from disk, and resets all singleton in-memory repository caches.
 
-### Developer & Admin Features
+```mermaid
+flowchart LR
+    UI["BLoC / Cubit UI"] --> Repo["Repository Layer"]
+    Repo --> Check{"Drift CacheMetadata\nisValid?"}
+    Check -- "Yes (0 network calls)" --> Drift[("Drift SQLite (WAL)\n6 Indexed Tables")]
+    Check -- "No (First Load / Invalidated)" --> Coalesce["CacheManager.coalesce()"]
+    Coalesce --> Supa[("Supabase Postgres\nRPCs & Tables")]
+    Supa --> WriteDrift["Atomic Batch Upsert +\nMark Valid in Drift"]
+    WriteDrift --> Drift
+    Action["User Mutation\n(Add / Edit / Delete / Toggle)"] --> DualSupa["1. Write to Supabase"]
+    DualSupa --> DualDrift["2. Write-Through to Drift +\nCross-Entity Sync"]
+    DualDrift --> Drift
+    RT["Supabase Realtime\npostgres_changes"] -- "Remote change\n(outside 2.5s echo window)" --> Invalidate["Invalidate Affected Scope"]
+    Invalidate --> Drift
+    Auth["Sign Out / Null Session /\nUser Switch"] --> Wipe["clearAll() + VACUUM +\nReset Repo Memory"]
+    Wipe --> Drift
+```
 
-- **Sentry Integration** - Production monitoring:
-  - Real-time crash reporting
-  - Error tracking
-  - Performance monitoring
-  - Stack trace collection
-  - Session replay (on PRO)
-- **Permission Management** - Runtime permissions:
-  - Location permission requests
-  - Camera permission handling
-  - Storage permission management
-  - Permission status tracking
-- **App Version Management** - Version tracking:
-  - Current version display
-  - Build number tracking
-  - Package information
-- **Hydrated BLoC** - Persistent state:
-  - Automatic serialization
-  - Session restoration
-  - Cache management
+<details>
+<summary><b>🧠 Inspect Drift Tables & Smart Cross-Entity Invalidation Matrix</b></summary>
 
-### Social & Sharing Features
+<br />
 
-- **URL Launcher** - URL handling:
-  - Open external websites
-  - Deep link support
-  - Custom URL schemes
-- **Share Functionality** - Share menus via:
-  - WhatsApp
-  - Email
-  - Social media
-  - Direct messaging
-- **Phone Number Validation** - International phone input:
-  - Country code support
-  - Format validation
-  - Number verification
+### Local Drift Tables (`lib/Core/Database/tables.dart`)
+| Table | Primary Key | Indexes | Purpose |
+| :--- | :--- | :--- | :--- |
+| `CacheMetadata` | `cacheKey` | `entityType`, `(entityType, scopeId)` | Tracks per-scope validity, version, and timestamps (handles empty lists cleanly). |
+| `CachedProfiles` | `id` | — | Persists the logged-in owner & restaurant profile (`UserModel`). |
+| `CachedCategories` | `id` | `menuId` | Stores menu categories, visibility, and live `itemsCount`. |
+| `CachedItems` | `id` | `categoryId`, `restaurantId` | Stores menu items (`imageUrls`, `ingredients`, discounts with expiry stripping on read). |
+| `CachedOffers` | `id` (`int`) | `menuId` | Stores promotional offers including lossless embedded `List<ItemModel>` JSON. |
+| `CachedBanners` | `id` | `menuId` | Stores promotional banners and filters active non-expired banners locally for Home. |
 
-### UI/UX Features
+### Cross-Entity Sync & Invalidation Rules (`lib/Core/Database/cache_manager.dart`)
+| Trigger | Drift & Repository Action |
+| :--- | :--- |
+| **Add / Delete Item** | Upserts/deletes row in `CachedItems` + atomically adjusts parent category `itemsCount` (`+1` / `-1`) in `CachedCategories` & `CategoryRepo` stream + refreshes `HomeCubit` Top 5 + invalidates `offers` on delete. |
+| **Update Item / Discount** | Upserts row in `CachedItems` + directly updates matching embedded `ItemModel` snapshots inside `CachedOffers` (zero refetch on Offers!). |
+| **Delete Category** | Cascades to delete that category's rows in `CachedItems`, clears `items:cat:<id>`, invalidates `items:all` & `offers`, while keeping untouched categories valid. |
+| **Fetch `allItems` (Home Top 5 / Leaderboard / Pickers)** | Populates `CachedItems` once and automatically satisfies `ItemsView` per-category reads, `HomeRepo.getTop5Items`, `TopItemsView`, `OfferCubit.getAllItems`, and `BannerRepo.getMenuItems`. |
+| **Add / Edit / Delete / Toggle Banner** | Updates `CachedBanners` directly and notifies `HomeCubit` to refresh the Active Banners carousel straight from Drift. |
+| **Remote Change (Realtime)** | Subscribes to `categories`, `menu_items`, `offers`, `banners`, `users`, and `restaurants` (ignoring own writes within a `2.5s` echo window) and invalidates only the affected scope. |
+| **Sign Out / Null Session / Account Switch** | Stops Realtime channel, clears all 6 Drift tables in a transaction, runs `VACUUM`, and resets all singleton repository caches (`CategoryRepo`, `ItemsRepo`, `OffersRepo`, `BannerRepo`, `WebsiteCustomizeRepo`). |
 
-- **Theme Management** - App-wide theming:
-  - Dark mode support
-  - Light mode
-  - Dynamic color switching
-  - Theme persistence
-- **Color Customization** - Color picker for:
-  - Menu theme colors
-  - Restaurant branding
-  - UI customization
-- **Chart Visualization** - Analytics display:
-  - Line charts for trends
-  - Bar charts for comparisons
-  - Pie charts for distributions
-  - Legend and tooltips
-- **Font Management** - Custom fonts:
-  - Lato font family
-  - Open Sans font family
-  - Roboto font family
-  - Font scaling
+</details>
 
-## 📊 Database Schema
+---
 
-The app uses Supabase with the following main tables:
+## 🗄️ Supabase Backend & Security
 
-### Core Tables
+- **Row-Level Security (RLS)** enabled across all **17 `public` tables**, isolating each restaurant owner strictly to their own data.
+- **Hardened RPCs**: All `SECURITY DEFINER` RPCs enforce `auth.uid()` ownership checks and locked `search_path`; standard menu management RPCs run as `SECURITY INVOKER`.
+- **Indexed Foreign Keys**: All foreign key relationships are indexed for fast joins and analytics aggregations.
 
-- **users** - User profiles with phone and email
-- **restaurants** - Restaurant information and ownership
-- **menus** - Digital menu per restaurant with view counts
-- **menu_theme** - Customizable theme settings per menu
+<details>
+<summary><b>📋 View Core Supabase Tables & RPC Functions</b></summary>
 
-### Menu Structure
+<br />
 
-- **categories** - Menu categories with visibility controls
-- **menu_items** - Individual menu items with pricing and images
-- **banners** - Promotional banners with tracking
-
-### Analytics & Events
-
-- **events** - Tracks menu visits, item views, banner interactions
-- **otp_codes** - OTP verification for authentication
+### Main Tables
+- **Identity & Business**: `users`, `restaurants`, `menus`, `menu_theme`, `otp_codes`
+- **Catalog & Promotions**: `categories`, `menu_items`, `offers`, `offer_items`, `banners`
+- **Engagement & Ops**: `events`, `comments`, `versions`, `maintenance`
 
 ### Key RPC Functions
+| Category | RPC Functions |
+| :--- | :--- |
+| **Auth & Profile** | `user_login`, `complete_signup` (with `p_opens_at`, `p_closes_at`), `update_profile` |
+| **Menu & Offers** | `get_categories`, `add_category`, `update_category`, `get_items`, `add_item`, `update_item`, `get_offers`, `add_offer`, `update_offer` |
+| **Banners & Analytics** | `get_active_banners`, `add_banner`, `update_banner`, `get_restaurant_analytics` |
 
-The backend provides serverless functions for:
+For detailed schema notes, see [ai/db.md](ai/db.md).
 
-- `get_categories` - Fetch visible categories
-- `get_items` - Get items by category
-- `get_all_standard_stats` - Dashboard statistics
-- `get_custom_dashboard_stats` - Date-range analytics
-- `increment_menu_view_count` - Track menu views
-- `increment_view_count` - Track item views
-- `log_event` - Log user interactions
-- `add_item`, `update_item` - Item management
-- `add_category`, `update_category` - Category management
-- `add_banner`, `update_banner` - Banner management
-- `update_profile` - Profile updates
-- `user_login` - Authentication
+</details>
 
-See [ai/db.md](ai/db.md) for complete database documentation.
+---
 
 ## 🏗️ Project Architecture
 
-### Feature-Based Structure
+RestoQR follows a **Feature-First Layered Architecture** (`Views` → `View Model (BLoC/Cubit)` → `Repo` → `Core/Database (Drift)` + `Core/Services (Supabase)`).
 
-```
+<details>
+<summary><b>📂 Explore Full Folder Structure</b></summary>
+
+```text
 lib/
+├── main.dart                                # App bootstrap, HydratedBloc, Supabase, CacheManager auth hook, Sentry
+├── Core/
+│   ├── Base State/                          # Base state primitives
+│   ├── Cubit/                               # AppCubit (theme, locale, maintenance), SafeCubit mixin
+│   ├── Database/                            # Drift SQLite smart caching layer
+│   │   ├── app_database.dart                # @DriftDatabase, WAL setup, atomic transactions & DAOs
+│   │   ├── app_database.g.dart              # Generated Drift code
+│   │   ├── cache_keys.dart                  # Typed entity & scope keys
+│   │   ├── cache_manager.dart               # Coalescing, write-through cascades, Realtime & auth hooks
+│   │   ├── converters.dart                  # JSON TypeConverters (StringList, OfferItems)
+│   │   ├── mappers.dart                     # Drift row <-> domain model mappers
+│   │   └── tables.dart                      # 6 indexed Drift table definitions
+│   ├── Dialogs/                             # GeneralDialog, DialogCancelButton
+│   ├── Models/                              # AppException, AppSettings, UserModel, NotificationSettings
+│   ├── Services/                            # SupabaseAuth, SupabaseDb, SupabaseRpc, SupabaseFunction, Storage, Image, Gallery, Print
+│   ├── Utils/                               # AppTheme, AppText, AppDialogs, Either, ImageCompress, Navigation, Toast, Assets
+│   ├── Views/                               # AppCrashView, MaintenanceView
+│   └── Widgets/                             # CustomDialog, CustomContainer, CustomSwitchTile, UniversalImage, EmptyStateWidget
 ├── Feature/
-│   ├── Auth/                          # Authentication
-│   │   ├── Helper/                    # OTP timer, form validation
-│   │   ├── Model/                     # Auth models
-│   │   ├── Repo/                      # Auth repositories (login, signup, OTP, password)
-│   │   ├── View Model/                # BLoC/Cubits (login, signup, OTP, forgot password)
-│   │   ├── Views/                     # UI screens
-│   │   └── Widgets/                   # Reusable auth widgets
-│   │
-│   ├── Home/                          # Main dashboard & menu management
-│   │   ├── Dialogs/                   # Modals (add discount, ingredients, offers)
-│   │   ├── Models/                    # Data models (item, category, theme, stats)
-│   │   ├── Repo/                      # Repositories
-│   │   │   ├── category_repo.dart     # Category CRUD
-│   │   │   ├── items_repo.dart        # Item CRUD
-│   │   │   ├── home_repo.dart         # Dashboard & statistics
-│   │   │   ├── offers_repo.dart       # Promotional offers
-│   │   │   └── profile_settings_repo  # Profile management
-│   │   ├── View Model/                # State management
-│   │   │   ├── category_cubit         # Category state
-│   │   │   ├── item_cubit             # Item state
-│   │   │   ├── home_cubit             # Dashboard state
-│   │   │   ├── qr_code_cubit          # QR code generation
-│   │   │   ├── top_items_cubit        # Top items analytics
-│   │   │   ├── offer_cubit            # Offers state
-│   │   │   └── profile_cubit          # Profile state
-│   │   ├── Views/                     # Dashboard screens
-│   │   └── Widgets/                   # Reusable components
-│   │
-│   ├── Maps/                          # Location & mapping
-│   │   ├── Model/                     # Location models
-│   │   ├── Repo/                      # Location repository
-│   │   ├── Service/                   # Location services
-│   │   ├── View Model/                # Maps state management
-│   │   ├── Views/                     # Map screens
-│   │   └── Widgets/                   # Map components
-│   │
-│   ├── Onboarding/                    # User setup flow
-│   │   ├── Views/                     # Onboarding screens
-│   │   ├── Widgets/                   # Onboarding components
-│   │   └── View Model/                # Onboarding state
-│   │
-│   ├── Splash/                        # App startup
-│   │   └── Views/                     # Splash screen
-│   │
-│   └── Website/                       # Web-related features
-│       ├── Banners/                   # Banner management
-│       └── Views/                     # Web views
-│
-├── Core/                              # Shared code
-│   ├── Base State/                    # Common state classes
-│   ├── Cubit/                         # Global app state (app_cubit)
-│   ├── Dialogs/                       # Common dialogs
-│   ├── Models/                        # Shared models & exceptions
-│   ├── Services/                      # Core services
-│   │   ├── supabase_db.dart          # Database queries
-│   │   ├── supabase_rpc.dart         # RPC function calls
-│   │   ├── supabase_function.dart    # Cloud functions
-│   │   ├── image_service.dart        # Image upload/management
-│   │   └── gallery_service.dart      # Gallery access
-│   ├── Utils/                         # Utilities
-│   │   ├── app_localization.dart     # i18n setup
-│   │   ├── app_permissions.dart      # Permission handling
-│   │   ├── app_theme.dart            # Theme configuration
-│   │   ├── image_compress.dart       # Image optimization
-│   │   └── stream_wrapper.dart       # Stream utilities
-│   ├── Views/                         # Shared screens
-│   │   ├── app_crash_view.dart       # Error handling
-│   │   └── maintenance_view.dart     # Maintenance notifications
-│   └── Widgets/                       # Reusable widgets
-│
-├── generated/                         # Auto-generated files
-├── l10n/                              # Localization files
-└── main.dart                          # App entry point
+│   ├── Auth/                                # Login, 2-step Sign-up (Business hours + Mapbox), OTP, Change/Forgot Password
+│   ├── Home/                                # HomePage, AnalyticsOverview & AnalyticsDetails, TopItems, CustomerReviews
+│   ├── Menu/                                # MyMenuPage, Categories, ItemsView, ItemControlMenu, OffersView, OfferControlMenu
+│   ├── Onboarding/                          # 5-step onboarding carousel
+│   ├── Qr/                                  # QR Code Studio, Save/Share/Print sheet
+│   ├── Settings/                            # ProfilePage, ProfileSettings, Language selector, DarkModeToggle, LogoutButton
+│   ├── Splash/                              # Animated SplashView & UpdateDialog
+│   └── Website/                             # WebsiteCustomizationPage, flex_color_picker previews & Promotional Banners
+├── l10n/                                    # 7 ARB translation files (en, ar, de, es, fr, ja, zh)
+└── generated/                               # Generated intl localization delegates
+
+test/
+└── core/database/
+    └── drift_cache_test.dart                # In-memory NativeDatabase.memory() unit tests for Drift caching
 ```
 
-### State Management Pattern
+</details>
 
-- **BLoC Pattern** - Business Logic Component for clean architecture
-- **Cubits** - Simplified version of BLoC for simple state changes
-- **Hydrated BLoC** - Persistent state that survives app restarts
-- **Repository Pattern** - Data layer abstraction
+---
 
-### Service Layer
+## 🔧 Tech Stack
 
-- **SupabaseDb** - Direct database queries and updates
-- **SupabaseRpc** - Call serverless functions
-- **SupabaseFunction** - Cloud function execution
-- **ImageService** - Handle image uploads and optimization
-- **GalleryService** - Access device gallery
+<details open>
+<summary><b>📦 Core Packages & Versions (synced with <code>pubspec.yaml</code>)</b></summary>
 
-## 🔧 Technology Stack
+<br />
 
-### Core Framework
+| Layer | Packages |
+| :--- | :--- |
+| **Framework & UI** | `flutter` (SDK `^3.11.0`), `material_ui: ^1.11.1`, `cupertino_ui`, `persistent_bottom_nav_bar: ^6.2.1`, `flex_color_picker: ^4.0.0`, `skeletonizer: ^3.0.0`, `flutter_animate: ^4.5.2`, `flutter_svg: ^2.5.0`, `pinput: ^7.0.0`, `toastification: ^3.2.2`, `font_awesome_flutter: ^11.0.0` |
+| **State Management** | `flutter_bloc: ^9.1.1`, `hydrated_bloc: ^11.0.0`, custom `Either` functional error handling (`lib/Core/Utils/either.dart`) |
+| **Local Database & Caching** | `drift: ^2.36.0`, `drift_flutter: ^0.3.1`, `drift_dev: ^2.36.0`, `build_runner: ^2.17.1`, `cached_network_image: ^4.0.7` |
+| **Backend & Monitoring** | `supabase_flutter: ^2.18.3`, `sentry_flutter: ^10.7.0`, `sentry_dart_plugin: ^3.6.0` |
+| **Maps & Location** | `mapbox_maps_flutter: ^3.36.1`, `geolocator: ^14.2.0`, `flutter_intl_phone_field: ^1.0.0` |
+| **QR, Media & Export** | `qr_flutter: ^4.1.0`, `pdf: ^3.13.1`, `printing: ^5.15.1`, `image_picker: ^1.2.4`, `flutter_image_compress: ^2.5.1`, `gal: ^3.0.1`, `share_plus: ^13.3.1`, `url_launcher: ^6.3.3` |
+| **Localization & Platform** | `intl: ^0.20.3`, `flutter_localizations`, `path_provider: ^2.1.6`, `package_info_plus: ^10.2.2`, `permission_handler: ^13.1.1` |
 
-- **Flutter** 3.11.0+ - Cross-platform UI framework
-- **Dart** - Programming language
+</details>
 
-### State Management
+---
 
-- **Flutter BLoC** 9.1.1 - State management pattern
-- **Hydrated BLoC** 11.0.0 - Persistent state storage
+## 🌍 Localization — 7 Languages
 
-### Backend & Services
+All UI strings, validation messages, dialogs, and formatted numbers support instant in-app language switching without restart:
 
-- **Supabase Flutter** 2.12.0 - Backend as a Service
-  - PostgreSQL database
-  - Real-time capabilities
-  - Serverless RPC functions
-- **Sentry Flutter** 9.27.0 - Error tracking & monitoring
+| Code | Language | Direction | ARB File |
+| :---: | :--- | :---: | :--- |
+| `en` | English | LTR | `lib/l10n/intl_en.arb` |
+| `ar` | العربية (Arabic) | **RTL** | `lib/l10n/intl_ar.arb` |
+| `de` | Deutsch (German) | LTR | `lib/l10n/intl_de.arb` |
+| `es` | Español (Spanish) | LTR | `lib/l10n/intl_es.arb` |
+| `fr` | Français (French) | LTR | `lib/l10n/intl_fr.arb` |
+| `ja` | 日本語 (Japanese) | LTR | `lib/l10n/intl_ja.arb` |
+| `zh` | 中文 (Chinese) | LTR | `lib/l10n/intl_zh.arb` |
 
-### Maps & Location
-
-- **Mapbox Maps Flutter** 2.29.0 - Interactive mapping
-- **Geolocator** 14.0.2 - GPS location services
-- **Flutter Intl Phone Field** 0.0.7 - Phone number input
-
-### Media & Image
-
-- **Image Picker** 1.2.1 - Camera and gallery access
-- **Flutter Image Compress** 2.4.0 - Image optimization
-- **Cached Network Image** 3.4.1 - Image caching
-- **Gal** 2.3.2 - Gallery integration
-
-### Document Generation
-
-- **PDF** 3.11.3 - PDF creation
-- **Printing** 5.14.2 - Print and PDF export
-- **QR Flutter** 4.1.0 - QR code generation
-
-### Localization
-
-- **Intl** 0.20.2 - Internationalization
-- **Intl Utils** 2.8.14 - i18n utilities
-- **Flutter Localizations** - Material localization
-
-### UI Components
-
-- **Flutter SVG** 2.2.4 - SVG rendering
-- **Flutter Animate** 4.5.2 - Animation library
-- **Smooth Page Indicator** 2.0.1 - Page indicators
-- **Loading Animation Widget** 1.3.0 - Loading animations
-- **Skeletonizer** 2.1.2 - Skeleton loaders
-- **FL Chart** 1.1.1 - Charts and graphs
-- **Flutter ColorPicker** 1.1.0 - Color selection
-- **Font Awesome Flutter** 11.0.0 - Icon library
-- **Cupertino Icons** 1.0.8 - iOS icons
-- **Persistent Bottom Nav Bar** 6.2.1 - Custom navigation
-- **Pinput** 6.0.1 - PIN/OTP input
-- **Toastification** 3.0.3 - Toast notifications
-
-### Utilities
-
-- **Dartz** 0.10.1 - Functional programming (Either/Result pattern)
-- **Path Provider** 2.1.5 - File system access
-- **Package Info Plus** 10.2.1 - App version info
-- **URL Launcher** 6.3.2 - URL handling
-- **Share Plus** 13.3.0 - Share functionality
-- **Permission Handler** 13.0.0 - Permission management
-- **HTTP** 1.6.0 - HTTP requests
-- **Flutter Toast** 10.0.0 - Toast notifications (legacy)
-
-### Native Features
-
-- **Flutter Native Splash** 2.4.8 - Splash screen configuration
+---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
+- **Flutter SDK** (`Dart ^3.11.0`)
+- **Android Studio / SDK** (API 21+) or **Xcode** (iOS 11.0+)
 
-- Flutter SDK 3.11.0 or higher
-- Dart SDK
-- iOS 11.0+ (for iOS development)
-- Android API 21+ (for Android development)
-- Xcode (for iOS)
-- Android Studio (for Android)
+### Setup & Run
+```bash
+# 1. Install dependencies
+flutter pub get
 
-### Installation
+# 2. Generate Drift database code
+dart run build_runner build
 
-1. **Clone the repository**
+# 3. Generate localization delegates (if ARB files changed)
+flutter pub run intl_utils:generate
 
-   ```bash
-   git clone <repository-url>
-   cd resto_qr
-   ```
-
-2. **Install Flutter dependencies**
-
-   ```bash
-   flutter pub get
-   ```
-
-3. **Generate localization files**
-
-   ```bash
-   flutter pub run intl_utils:generate
-   ```
-
-4. **Run the app**
-
-   ```bash
-   # iOS
-   flutter run -d ios
-   
-   # Android
-   flutter run -d android
-   
-   # Web
-   flutter run -d web
-   ```
-
-## 🛠️ Development Commands
-
-### Common Commands
-
-- `flutter pub get` - Install dependencies
-- `flutter pub upgrade` - Update dependencies
-- `flutter pub run intl_utils:generate` - Generate localization files
-- `flutter analyze` - Run dart analyzer
-- `flutter analyze lib/Feature/Home` - Analyze specific feature
-- `flutter run` - Run app on connected device
-- `flutter run --release` - Release build
-- `flutter build apk` - Build Android APK
-- `flutter build appbundle` - Build Android App Bundle
-- `flutter build ios` - Build iOS app
-
-### Available Tasks
-
-- **Generate localization** - Regenerate i18n files after adding translations
-- **Analyze Home** - Lint the Home feature module
-
-## 🔐 Configuration
-
-### Supabase Setup
-
-The app connects to Supabase for all backend operations:
-
-```dart
-// Configured in main.dart
-await Supabase.initialize(
-  publishableKey: 'YOUR_PUBLISHABLE_KEY',
-  url: 'YOUR_SUPABASE_URL',
-);
+# 4. Run on a connected device or emulator
+flutter run
 ```
 
-### Sentry Configuration
+### Verification & Testing Commands
+```bash
+# Static analysis
+flutter analyze
 
-Error tracking is configured for production monitoring:
+# Run Drift in-memory cache unit tests
+flutter test test/core/database/drift_cache_test.dart
 
-```dart
-await SentryFlutter.init(
-  (options) {
-    options.dsn = 'YOUR_SENTRY_DSN';
-  },
-);
+# Run full test suite
+flutter test
+
+# Production builds
+flutter build appbundle
+flutter build ios
 ```
 
-### Mapbox Configuration
+---
 
-Map styling uses custom map styles stored in `assets/map_styles/`:
-
-- `light_map_style.json` - Light theme map
-- `dark_map_style.json` - Dark theme map
-
-### Google Maps & Location
-
-Location services require appropriate permissions:
-
-- `android/app/src/main/AndroidManifest.xml` - Android permissions
-- `ios/Runner/Info.plist` - iOS permissions
-
-## 🌍 Localization
-
-### Adding New Languages
-
-1. Add translation file to `lib/l10n/intl_xx.arb` (where `xx` is language code)
-2. Add strings to match existing keys
-3. Run: `flutter pub run intl_utils:generate`
-4. Update app language settings
-
-### Supported Features
-
-- Multi-language UI strings
-- Date/time localization
-- Number formatting
-- Currency display
-
-## 🧪 Testing & Quality
-
-### Code Analysis
-
-- Dart analyzer integration
-- Custom linting rules in `analysis_options.yaml`
-- Feature-level analysis support
-
-### Error Tracking
-
-- Sentry integration for production crashes
-- Debug error widget display
-- Crash view for error recovery
-
-## 📱 Platform Support
-
-- **iOS** - Full support (11.0+)
-- **Android** - Full support (API 21+)
-
-## 🐛 Error Handling & Monitoring
-
-### Error Management
-
-- Custom `AppException` model
-- `ExceptionHandler` for error processing
-- Crash recovery view
-- User-friendly error messages
-
-### Monitoring
-
-- Sentry crash reporting
-- Performance monitoring
-- Session tracking
-- Error categorization
-
-## 📈 Performance Optimization
-
-- **Image Compression** - Automatic before upload
-- **Image Caching** - Network image caching
-- **Skeleton Loading** - Better perceived performance
-- **Hydrated State** - Avoid redundant API calls
-- **Stream Management** - Efficient data updates
-
-## 📚 Project Documentation
-
-- [Database Schema & Documentation](ai/db.md) - Complete database design
-- [API RPC Functions](ai/db.md#rpc-functions) - Backend function reference
-- Database Triggers and automation
-
-## 🔗 Additional Resources
-
-- [Flutter Documentation](https://docs.flutter.dev/)
-- [Supabase Documentation](https://supabase.com/docs)
-- [BLoC Pattern Guide](https://bloclibrary.dev/)
-- [Mapbox Flutter Plugin](https://pub.dev/packages/mapbox_maps_flutter)
-- [Sentry Documentation](https://docs.sentry.io/)
-
-## 📄 License
-
-This project is private and proprietary.
-
-## 👥 Support
-
-For issues, questions, or contributions, please contact the development team.
+<div align="center">
+  <sub>Private & proprietary — Built with Flutter, Drift SQLite, and Supabase.</sub>
+</div>
