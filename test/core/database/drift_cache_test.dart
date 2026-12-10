@@ -8,6 +8,7 @@ import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/offer_model.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
   late AppDatabase db;
@@ -375,14 +376,100 @@ void main() {
       expect(calls, 1);
     });
 
-    test('clearAll wipes all tables and invalidates every key', () async {
-      await db.replaceBanners(menuId: 'menu-1', banners: const []);
+    test('clearAll wipes all 6 tables, invalidates keys, and coalesces concurrent calls', () async {
+      final now = DateTime.now();
+      await cache.onProfileSaved(
+        const UserModel(
+          id: 'user-1',
+          userName: 'Alice',
+          email: 'alice@resto.com',
+          phone: '+201001234567',
+          restaurantID: 'rest-1',
+          restaurantName: 'Sora',
+          restaurantAddress: 'Main St',
+          menuId: 'menu-1',
+          lat: 0,
+          lng: 0,
+        ),
+      );
+      await db.replaceCategories(
+        menuId: 'menu-1',
+        categories: [
+          CategoryModel(
+            id: 'cat-1',
+            menuID: 'menu-1',
+            name: 'Ramen',
+            imageURL: 'https://cdn.example.com/r.png',
+            createdAt: now,
+          ),
+        ],
+      );
+      await db.replaceAllItems(
+        restaurantId: 'rest-1',
+        items: [
+          ItemModel(
+            id: 'item-1',
+            categoryID: 'cat-1',
+            restaurantID: 'rest-1',
+            ownerID: 'user-1',
+            name: 'Shoyu',
+            description: 'Classic',
+            price: '120',
+            imageURL: ['https://cdn.example.com/s.png'],
+            isVisible: true,
+            createdAt: now,
+          ),
+        ],
+      );
       await db.replaceOffers(menuId: 'menu-1', offers: const []);
-      expect(await cache.isBannersValid('menu-1'), isTrue);
+      await db.replaceBanners(
+        menuId: 'menu-1',
+        banners: [
+          BannerModel(
+            id: 'b-1',
+            menuId: 'menu-1',
+            imageUrl: 'https://cdn.example.com/b.png',
+            isLive: true,
+            interactions: 1,
+            createdAt: now,
+          ),
+        ],
+      );
 
-      await cache.clearAll();
+      final clearedEvents = <CacheChangeEvent>[];
+      final sub = cache.events.listen((e) {
+        if (e.type == CacheChangeType.cleared) clearedEvents.add(e);
+      });
 
+      // Simulate LoginRepo.logout() + AuthChangeEvent.signedOut firing together
+      await Future.wait([cache.clearAll(), cache.clearAll()]);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(await cache.isProfileValid('user-1'), isFalse);
+      expect(await cache.isCategoriesValid('menu-1'), isFalse);
+      expect(await cache.isAllItemsValid('rest-1'), isFalse);
+      expect(await cache.isOffersValid('menu-1'), isFalse);
       expect(await cache.isBannersValid('menu-1'), isFalse);
+
+      expect(await db.getCachedProfile('user-1'), isNull);
+      expect(await db.getCachedCategories('menu-1'), isEmpty);
+      expect(await db.getCachedAllItems('rest-1'), isEmpty);
+      expect(await db.getCachedOffers('menu-1'), isEmpty);
+      expect(await db.getCachedBanners('menu-1'), isEmpty);
+      expect(clearedEvents.length, 1);
+
+      await sub.cancel();
+    });
+
+    test('handleAuthState wipes cache when session is null', () async {
+      await db.replaceOffers(menuId: 'menu-1', offers: const []);
+      expect(await cache.isOffersValid('menu-1'), isTrue);
+
+      await cache.handleAuthState(
+        event: AuthChangeEvent.initialSession,
+        session: null,
+      );
+
       expect(await cache.isOffersValid('menu-1'), isFalse);
     });
   });

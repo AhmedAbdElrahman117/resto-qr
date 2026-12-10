@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:resto_qr/Core/Cubit/app_cubit.dart';
+import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Core/Models/app_settings.dart';
 import 'package:resto_qr/Core/Services/gallery_service.dart';
 import 'package:resto_qr/Core/Utils/app_directory.dart';
@@ -31,6 +32,8 @@ void main() async {
     url: 'https://kmzvxuzparxejoiawtoy.supabase.co',
     debug: kDebugMode,
   );
+
+  CacheManager().bindAuthStateListener();
 
   await GalleryService().init();
 

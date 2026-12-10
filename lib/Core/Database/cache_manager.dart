@@ -53,6 +53,8 @@ class CacheManager {
   static const Duration _localEchoWindow = Duration(milliseconds: 2500);
 
   RealtimeChannel? _realtimeChannel;
+  StreamSubscription<AuthState>? _authSub;
+  Future<void>? _activeClearFuture;
   String? _activeUserId;
   String? _activeRestaurantId;
   String? _activeMenuId;
@@ -569,10 +571,51 @@ class CacheManager {
   }
 
   // ---------------------------------------------------------------------------
+  // Auth Lifecycle Hook (Auto-Wipe on Sign Out)
+  // ---------------------------------------------------------------------------
+
+  void bindAuthStateListener() {
+    if (_authSub != null) return;
+    try {
+      final auth = Supabase.instance.client.auth;
+      if (auth.currentSession == null || auth.currentUser == null) {
+        clearAll();
+      }
+      _authSub = auth.onAuthStateChange.listen((data) {
+        handleAuthState(event: data.event, session: data.session);
+      });
+    } catch (e) {
+      log('CacheManager auth listener skipped: $e');
+    }
+  }
+
+  /// Invalidates and wipes all cache whenever the user signs out or the auth
+  /// listener emits a null session / null user.
+  Future<void> handleAuthState({
+    required AuthChangeEvent event,
+    required Session? session,
+  }) async {
+    if (event == AuthChangeEvent.signedOut || session == null) {
+      await clearAll();
+    }
+  }
+
+  // ---------------------------------------------------------------------------
   // Clear All Cache (Logout / Account Switch)
   // ---------------------------------------------------------------------------
 
-  Future<void> clearAll() async {
+  Future<void> clearAll() {
+    final existing = _activeClearFuture;
+    if (existing != null) return existing;
+
+    final future = _performClearAll().whenComplete(() {
+      _activeClearFuture = null;
+    });
+    _activeClearFuture = future;
+    return future;
+  }
+
+  Future<void> _performClearAll() async {
     await stopRealtimeSync();
     _inFlight.clear();
     _localWriteTimestamps.clear();

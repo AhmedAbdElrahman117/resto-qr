@@ -587,5 +587,12 @@ class AppDatabase extends _$AppDatabase {
       await delete(cachedOffers).go();
       await delete(cachedBanners).go();
     });
+
+    // Physically purge deleted rows from the SQLite file on disk.
+    try {
+      await customStatement('VACUUM;');
+    } catch (_) {
+      // Ignore on backends where VACUUM is unsupported.
+    }
   }
 }

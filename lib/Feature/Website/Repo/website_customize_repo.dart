@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
 import 'package:resto_qr/Core/Utils/either.dart';
@@ -5,7 +8,13 @@ import 'package:resto_qr/Core/Utils/stream_wrapper.dart';
 import 'package:resto_qr/Feature/Website/Models/menu_theme_model.dart';
 
 class WebsiteCustomizeRepo {
-  WebsiteCustomizeRepo._();
+  WebsiteCustomizeRepo._() {
+    _cacheSub = CacheManager().events.listen((event) {
+      if (event.type == CacheChangeType.cleared) {
+        _menuTheme = MenuThemeModel();
+      }
+    });
+  }
 
   static WebsiteCustomizeRepo? _instance;
 
@@ -18,6 +27,9 @@ class WebsiteCustomizeRepo {
   MenuThemeModel _menuTheme = MenuThemeModel();
 
   final SupabaseDb _db = SupabaseDb();
+
+  // ignore: unused_field
+  StreamSubscription<CacheChangeEvent>? _cacheSub;
 
   Future<Either<AppException, Unit>> get(String menuID) async {
     try {
