@@ -63,6 +63,14 @@ Here is an architectural review of the `public` schema tables pulled directly fr
 - **PK**: `id` (uuid)
 - **Columns**: `email` (text), `code` (text), `expires_at` (timestamptz), `created_at` (timestamptz)
 
+### 10. `comments`
+
+- **PK**: `id` (bigint)
+- **Columns**: `restaurant_id` (uuid, nullable), `user_id` (uuid, nullable), `guest_id` (uuid, nullable), `user_name` (text), `user_phone` (text, nullable), `rating` (smallint, nullable), `comment` (text, nullable), `created_at` (timestamptz)
+- **Relationships**:
+  - `restaurant_id` references `restaurants(id)`
+  - `user_id` references `users(id)`
+
 ---
 
 ## RPC Functions

@@ -73,7 +73,7 @@ Every screen adapts seamlessly to **Light Mode**, **Dark Mode**, **Mobile & Tabl
 
 ## ⚡ Smart Drift Caching Architecture
 
-RestoQR uses **Drift (`2.36.0`) + `drift_flutter` (`0.3.1`)** over local SQLite (**WAL mode**, `synchronous = NORMAL`) as a fast relational cache for **Categories**, **Items**, **Offers**, **Banners**, and **Profile Info**.
+RestoQR uses **Drift (`2.36.0`) + `drift_flutter` (`0.3.1`)** over local SQLite (**WAL mode**, `synchronous = NORMAL`) as a fast relational cache for **Categories**, **Items**, **Offers**, **Banners**, **Comments / Reviews** (including `user_phone`), and **Profile Info**.
 
 - **First-Load / Invalidation-Only Reads**: Every repository checks `CacheMetadata.isValid` first (including legitimately empty lists). Supabase is only hit on the first load, an explicit `forceRefresh`, or when data has actually changed.
 - **Dual-Write Mutations**: Every local action (add, edit, delete, visibility toggle, discount update, profile update) writes to **Supabase** and immediately mirrors the confirmed result into **Drift**, keeping caches valid with zero redundant refetches.
@@ -112,6 +112,7 @@ flowchart LR
 | `CachedItems` | `id` | `categoryId`, `restaurantId` | Stores menu items (`imageUrls`, `ingredients`, discounts with expiry stripping on read). |
 | `CachedOffers` | `id` (`int`) | `menuId` | Stores promotional offers including lossless embedded `List<ItemModel>` JSON. |
 | `CachedBanners` | `id` | `menuId` | Stores promotional banners and filters active non-expired banners locally for Home. |
+| `CachedComments` | `id` | `restaurantId`, `(restaurantId, rating)` | Stores customer reviews (`reviewerName`, `userPhone`, `rating`, `comment`, `createdAt`) with cached pagination & rating summary. |
 
 ### Cross-Entity Sync & Invalidation Rules (`lib/Core/Database/cache_manager.dart`)
 | Trigger | Drift & Repository Action |

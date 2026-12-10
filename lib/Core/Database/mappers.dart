@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:resto_qr/Core/Database/app_database.dart';
 import 'package:resto_qr/Core/Models/user_model.dart';
+import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/offer_model.dart';
@@ -185,4 +186,29 @@ extension BannerModelCompanionMapper on BannerModel {
     createdAt: Value(createdAt.toUtc()),
     expiresAt: Value(expiresAt?.toUtc()),
   );
+}
+
+extension CachedCommentRowMapper on CachedCommentRow {
+  ReviewModel toModel({int index = 0}) => ReviewModel(
+    id: id,
+    reviewerName: reviewerName,
+    userPhone: userPhone,
+    rating: rating.clamp(1, 5),
+    comment: comment,
+    createdAt: createdAt,
+    useBrandAvatar: index.isEven,
+  );
+}
+
+extension ReviewModelCompanionMapper on ReviewModel {
+  CachedCommentsCompanion toCompanion({required String restaurantId}) =>
+      CachedCommentsCompanion(
+        id: Value(id),
+        restaurantId: Value(restaurantId),
+        reviewerName: Value(reviewerName),
+        userPhone: Value(userPhone),
+        rating: Value(rating.clamp(1, 5)),
+        comment: Value(comment),
+        createdAt: Value(createdAt?.toUtc()),
+      );
 }

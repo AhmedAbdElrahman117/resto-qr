@@ -5,6 +5,7 @@ import 'package:resto_qr/Core/Database/converters.dart';
 import 'package:resto_qr/Core/Database/mappers.dart';
 import 'package:resto_qr/Core/Database/tables.dart';
 import 'package:resto_qr/Core/Models/user_model.dart';
+import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/offer_model.dart';
@@ -20,6 +21,7 @@ part 'app_database.g.dart';
     CachedItems,
     CachedOffers,
     CachedBanners,
+    CachedComments,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -39,11 +41,16 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(cachedComments);
+      }
+    },
     beforeOpen: (details) async {
       try {
         await customStatement('PRAGMA journal_mode = WAL;');
@@ -575,6 +582,100 @@ class AppDatabase extends _$AppDatabase {
   }
 
   // ---------------------------------------------------------------------------
+  // Comments / Reviews Cache
+  // ---------------------------------------------------------------------------
+
+  Future<List<ReviewModel>> getCachedCommentsPage({
+    required String restaurantId,
+    required int offset,
+    required int limit,
+    int? starFilter,
+  }) async {
+    final query = select(cachedComments)
+      ..where((t) {
+        final byRestaurant = t.restaurantId.equals(restaurantId);
+        if (starFilter != null) {
+          return byRestaurant & t.rating.equals(starFilter);
+        }
+        return byRestaurant;
+      })
+      ..orderBy([
+        (t) => OrderingTerm(expression: t.createdAt, mode: OrderingMode.desc),
+      ])
+      ..limit(limit, offset: offset);
+
+    final rows = await query.get();
+    return [
+      for (var i = 0; i < rows.length; i++) rows[i].toModel(index: offset + i),
+    ];
+  }
+
+  Future<RatingSummaryModel> getCachedRatingSummary(String restaurantId) async {
+    final rows = await (select(
+      cachedComments,
+    )..where((t) => t.restaurantId.equals(restaurantId))).get();
+
+    if (rows.isEmpty) {
+      return const RatingSummaryModel.empty();
+    }
+
+    final counts = <int, int>{5: 0, 4: 0, 3: 0, 2: 0, 1: 0};
+    var sum = 0;
+    for (final row in rows) {
+      final star = row.rating.clamp(1, 5);
+      counts[star] = (counts[star] ?? 0) + 1;
+      sum += star;
+    }
+
+    return RatingSummaryModel(
+      averageRating: sum / rows.length,
+      totalReviews: rows.length,
+      starCounts: counts,
+    );
+  }
+
+  Future<void> upsertCommentsPage({
+    required String restaurantId,
+    required String pageKey,
+    required List<ReviewModel> reviews,
+    bool markAllComplete = false,
+  }) async {
+    await transaction(() async {
+      if (markAllComplete) {
+        await (delete(
+          cachedComments,
+        )..where((t) => t.restaurantId.equals(restaurantId))).go();
+      }
+
+      if (reviews.isNotEmpty) {
+        await batch((b) {
+          b.insertAllOnConflictUpdate(
+            cachedComments,
+            reviews
+                .where((r) => r.id.isNotEmpty)
+                .map((r) => r.toCompanion(restaurantId: restaurantId))
+                .toList(),
+          );
+        });
+      }
+
+      await markCacheValid(
+        key: pageKey,
+        entityType: CacheEntity.comments,
+        scopeId: restaurantId,
+      );
+
+      if (markAllComplete) {
+        await markCacheValid(
+          key: CacheKeys.commentsAll(restaurantId),
+          entityType: CacheEntity.comments,
+          scopeId: restaurantId,
+        );
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
   // Full Wipe (Logout / Account Switch)
   // ---------------------------------------------------------------------------
 
@@ -586,6 +687,7 @@ class AppDatabase extends _$AppDatabase {
       await delete(cachedItems).go();
       await delete(cachedOffers).go();
       await delete(cachedBanners).go();
+      await delete(cachedComments).go();
     });
 
     // Physically purge deleted rows from the SQLite file on disk.

@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Database/app_database.dart';
 import 'package:resto_qr/Core/Database/cache_keys.dart';
 import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Core/Models/user_model.dart';
+import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 import 'package:resto_qr/Feature/Menu/Models/offer_model.dart';
@@ -472,5 +473,90 @@ void main() {
 
       expect(await cache.isOffersValid('menu-1'), isFalse);
     });
+  });
+
+  group('Comments / Reviews caching (with user_phone)', () {
+    test(
+      'caches comments with userPhone, supports star filters, summary, and clearAll',
+      () async {
+        final now = DateTime.now();
+        final reviews = [
+          ReviewModel(
+            id: '101',
+            reviewerName: 'Nadia K.',
+            userPhone: '+201001112233',
+            rating: 5,
+            comment: 'Amazing ramen!',
+            createdAt: now,
+          ),
+          ReviewModel(
+            id: '102',
+            reviewerName: 'Omar H.',
+            userPhone: null,
+            rating: 4,
+            comment: 'Great atmosphere.',
+            createdAt: now.subtract(const Duration(hours: 2)),
+          ),
+        ];
+
+        final pageKey = CacheKeys.commentsPage(
+          restaurantId: 'rest-1',
+          offset: 0,
+          limit: 20,
+        );
+
+        await db.upsertCommentsPage(
+          restaurantId: 'rest-1',
+          pageKey: pageKey,
+          reviews: reviews,
+          markAllComplete: true,
+        );
+
+        expect(await cache.isAllCommentsValid('rest-1'), isTrue);
+        expect(
+          await cache.isCommentsPageValid(
+            restaurantId: 'rest-1',
+            offset: 0,
+            limit: 5,
+          ),
+          isTrue,
+        );
+
+        final loaded = await db.getCachedCommentsPage(
+          restaurantId: 'rest-1',
+          offset: 0,
+          limit: 20,
+        );
+        expect(loaded.length, 2);
+        expect(loaded.first.userPhone, '+201001112233');
+        expect(loaded.last.userPhone, isNull);
+
+        final fiveStar = await db.getCachedCommentsPage(
+          restaurantId: 'rest-1',
+          offset: 0,
+          limit: 20,
+          starFilter: 5,
+        );
+        expect(fiveStar.length, 1);
+        expect(fiveStar.single.id, '101');
+
+        final summary = await db.getCachedRatingSummary('rest-1');
+        expect(summary.totalReviews, 2);
+        expect(summary.averageRating, 4.5);
+        expect(summary.starCounts[5], 1);
+        expect(summary.starCounts[4], 1);
+
+        await cache.clearAll();
+        expect(await cache.isAllCommentsValid('rest-1'), isFalse);
+        expect(
+          await db.getCachedCommentsPage(
+            restaurantId: 'rest-1',
+            offset: 0,
+            limit: 20,
+          ),
+          isEmpty,
+        );
+      },
+    );
   });
 }

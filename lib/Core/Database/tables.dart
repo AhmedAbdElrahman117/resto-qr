@@ -118,3 +118,22 @@ class CachedBanners extends Table {
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
+
+@DataClassName('CachedCommentRow')
+@TableIndex(name: 'idx_cached_comments_restaurant', columns: {#restaurantId})
+@TableIndex(
+  name: 'idx_cached_comments_restaurant_rating',
+  columns: {#restaurantId, #rating},
+)
+class CachedComments extends Table {
+  TextColumn get id => text()();
+  TextColumn get restaurantId => text()();
+  TextColumn get reviewerName => text()();
+  TextColumn get userPhone => text().nullable()();
+  IntColumn get rating => integer()();
+  TextColumn get comment => text()();
+  DateTimeColumn get createdAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}

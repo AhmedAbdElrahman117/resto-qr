@@ -5,6 +5,7 @@ import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Home/Widgets/rating_stars_row.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ReviewCard extends StatelessWidget {
   const ReviewCard({
@@ -13,6 +14,14 @@ class ReviewCard extends StatelessWidget {
   });
 
   final ReviewModel review;
+
+  Future<void> _callPhone(String phone) async {
+    final cleaned = phone.replaceAll(RegExp(r'[^\d+]'), '');
+    if (cleaned.isEmpty) return;
+    try {
+      await launchUrl(Uri(scheme: 'tel', path: cleaned));
+    } catch (_) {}
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +36,7 @@ class ReviewCard extends StatelessWidget {
         ? neonBlue
         : theme.primaryText(context);
     final timeText = review.formatRelativeTime(context);
+    final phoneText = review.userPhone?.trim() ?? '';
 
     return CustomContainer(
       padding: const .all(16),
@@ -76,6 +86,49 @@ class ReviewCard extends StatelessWidget {
               ),
             ],
           ),
+          if (phoneText.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Material(
+              color: neonBlue.withValues(alpha: isDark ? 0.14 : 0.08),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(10),
+                side: BorderSide(
+                  color: neonBlue.withValues(alpha: isDark ? 0.28 : 0.18),
+                ),
+              ),
+              clipBehavior: .antiAlias,
+              child: InkWell(
+                onTap: () => _callPhone(phoneText),
+                child: Padding(
+                  padding: const .symmetric(horizontal: 10, vertical: 6),
+                  child: Row(
+                    mainAxisSize: .min,
+                    children: [
+                      Icon(
+                        Icons.phone_outlined,
+                        size: 14,
+                        color: neonBlue,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Directionality(
+                          textDirection: .ltr,
+                          child: Text(
+                            phoneText,
+                            maxLines: 1,
+                            overflow: .ellipsis,
+                            style: AppText()
+                                .regular12(context, neonBlue)
+                                .copyWith(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
           if (review.comment.trim().isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(

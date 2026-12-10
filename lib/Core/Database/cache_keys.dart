@@ -4,6 +4,7 @@ abstract final class CacheEntity {
   static const String items = 'items';
   static const String offers = 'offers';
   static const String banners = 'banners';
+  static const String comments = 'comments';
 }
 
 abstract final class CacheKeys {
@@ -21,4 +22,15 @@ abstract final class CacheKeys {
   static String offers(String menuId) => '${CacheEntity.offers}:$menuId';
 
   static String banners(String menuId) => '${CacheEntity.banners}:$menuId';
+
+  static String commentsAll(String restaurantId) =>
+      '${CacheEntity.comments}:all:$restaurantId';
+
+  static String commentsPage({
+    required String restaurantId,
+    required int offset,
+    required int limit,
+    int? starFilter,
+  }) =>
+      '${CacheEntity.comments}:page:$restaurantId:${starFilter ?? 'all'}:$offset:$limit';
 }

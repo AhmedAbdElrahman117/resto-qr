@@ -4091,6 +4091,481 @@ class CachedBannersCompanion extends UpdateCompanion<CachedBannerRow> {
   }
 }
 
+class $CachedCommentsTable extends CachedComments
+    with TableInfo<$CachedCommentsTable, CachedCommentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CachedCommentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _restaurantIdMeta = const VerificationMeta(
+    'restaurantId',
+  );
+  @override
+  late final GeneratedColumn<String> restaurantId = GeneratedColumn<String>(
+    'restaurant_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reviewerNameMeta = const VerificationMeta(
+    'reviewerName',
+  );
+  @override
+  late final GeneratedColumn<String> reviewerName = GeneratedColumn<String>(
+    'reviewer_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userPhoneMeta = const VerificationMeta(
+    'userPhone',
+  );
+  @override
+  late final GeneratedColumn<String> userPhone = GeneratedColumn<String>(
+    'user_phone',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ratingMeta = const VerificationMeta('rating');
+  @override
+  late final GeneratedColumn<int> rating = GeneratedColumn<int>(
+    'rating',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commentMeta = const VerificationMeta(
+    'comment',
+  );
+  @override
+  late final GeneratedColumn<String> comment = GeneratedColumn<String>(
+    'comment',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    restaurantId,
+    reviewerName,
+    userPhone,
+    rating,
+    comment,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cached_comments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CachedCommentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('restaurant_id')) {
+      context.handle(
+        _restaurantIdMeta,
+        restaurantId.isAcceptableOrUnknown(
+          data['restaurant_id']!,
+          _restaurantIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_restaurantIdMeta);
+    }
+    if (data.containsKey('reviewer_name')) {
+      context.handle(
+        _reviewerNameMeta,
+        reviewerName.isAcceptableOrUnknown(
+          data['reviewer_name']!,
+          _reviewerNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_reviewerNameMeta);
+    }
+    if (data.containsKey('user_phone')) {
+      context.handle(
+        _userPhoneMeta,
+        userPhone.isAcceptableOrUnknown(data['user_phone']!, _userPhoneMeta),
+      );
+    }
+    if (data.containsKey('rating')) {
+      context.handle(
+        _ratingMeta,
+        rating.isAcceptableOrUnknown(data['rating']!, _ratingMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ratingMeta);
+    }
+    if (data.containsKey('comment')) {
+      context.handle(
+        _commentMeta,
+        comment.isAcceptableOrUnknown(data['comment']!, _commentMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commentMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CachedCommentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CachedCommentRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      restaurantId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}restaurant_id'],
+      )!,
+      reviewerName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reviewer_name'],
+      )!,
+      userPhone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_phone'],
+      ),
+      rating: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rating'],
+      )!,
+      comment: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      ),
+    );
+  }
+
+  @override
+  $CachedCommentsTable createAlias(String alias) {
+    return $CachedCommentsTable(attachedDatabase, alias);
+  }
+}
+
+class CachedCommentRow extends DataClass
+    implements Insertable<CachedCommentRow> {
+  final String id;
+  final String restaurantId;
+  final String reviewerName;
+  final String? userPhone;
+  final int rating;
+  final String comment;
+  final DateTime? createdAt;
+  const CachedCommentRow({
+    required this.id,
+    required this.restaurantId,
+    required this.reviewerName,
+    this.userPhone,
+    required this.rating,
+    required this.comment,
+    this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['restaurant_id'] = Variable<String>(restaurantId);
+    map['reviewer_name'] = Variable<String>(reviewerName);
+    if (!nullToAbsent || userPhone != null) {
+      map['user_phone'] = Variable<String>(userPhone);
+    }
+    map['rating'] = Variable<int>(rating);
+    map['comment'] = Variable<String>(comment);
+    if (!nullToAbsent || createdAt != null) {
+      map['created_at'] = Variable<DateTime>(createdAt);
+    }
+    return map;
+  }
+
+  CachedCommentsCompanion toCompanion(bool nullToAbsent) {
+    return CachedCommentsCompanion(
+      id: Value(id),
+      restaurantId: Value(restaurantId),
+      reviewerName: Value(reviewerName),
+      userPhone: userPhone == null && nullToAbsent
+          ? const Value.absent()
+          : Value(userPhone),
+      rating: Value(rating),
+      comment: Value(comment),
+      createdAt: createdAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdAt),
+    );
+  }
+
+  factory CachedCommentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CachedCommentRow(
+      id: serializer.fromJson<String>(json['id']),
+      restaurantId: serializer.fromJson<String>(json['restaurantId']),
+      reviewerName: serializer.fromJson<String>(json['reviewerName']),
+      userPhone: serializer.fromJson<String?>(json['userPhone']),
+      rating: serializer.fromJson<int>(json['rating']),
+      comment: serializer.fromJson<String>(json['comment']),
+      createdAt: serializer.fromJson<DateTime?>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'restaurantId': serializer.toJson<String>(restaurantId),
+      'reviewerName': serializer.toJson<String>(reviewerName),
+      'userPhone': serializer.toJson<String?>(userPhone),
+      'rating': serializer.toJson<int>(rating),
+      'comment': serializer.toJson<String>(comment),
+      'createdAt': serializer.toJson<DateTime?>(createdAt),
+    };
+  }
+
+  CachedCommentRow copyWith({
+    String? id,
+    String? restaurantId,
+    String? reviewerName,
+    Value<String?> userPhone = const Value.absent(),
+    int? rating,
+    String? comment,
+    Value<DateTime?> createdAt = const Value.absent(),
+  }) => CachedCommentRow(
+    id: id ?? this.id,
+    restaurantId: restaurantId ?? this.restaurantId,
+    reviewerName: reviewerName ?? this.reviewerName,
+    userPhone: userPhone.present ? userPhone.value : this.userPhone,
+    rating: rating ?? this.rating,
+    comment: comment ?? this.comment,
+    createdAt: createdAt.present ? createdAt.value : this.createdAt,
+  );
+  CachedCommentRow copyWithCompanion(CachedCommentsCompanion data) {
+    return CachedCommentRow(
+      id: data.id.present ? data.id.value : this.id,
+      restaurantId: data.restaurantId.present
+          ? data.restaurantId.value
+          : this.restaurantId,
+      reviewerName: data.reviewerName.present
+          ? data.reviewerName.value
+          : this.reviewerName,
+      userPhone: data.userPhone.present ? data.userPhone.value : this.userPhone,
+      rating: data.rating.present ? data.rating.value : this.rating,
+      comment: data.comment.present ? data.comment.value : this.comment,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedCommentRow(')
+          ..write('id: $id, ')
+          ..write('restaurantId: $restaurantId, ')
+          ..write('reviewerName: $reviewerName, ')
+          ..write('userPhone: $userPhone, ')
+          ..write('rating: $rating, ')
+          ..write('comment: $comment, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    restaurantId,
+    reviewerName,
+    userPhone,
+    rating,
+    comment,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CachedCommentRow &&
+          other.id == this.id &&
+          other.restaurantId == this.restaurantId &&
+          other.reviewerName == this.reviewerName &&
+          other.userPhone == this.userPhone &&
+          other.rating == this.rating &&
+          other.comment == this.comment &&
+          other.createdAt == this.createdAt);
+}
+
+class CachedCommentsCompanion extends UpdateCompanion<CachedCommentRow> {
+  final Value<String> id;
+  final Value<String> restaurantId;
+  final Value<String> reviewerName;
+  final Value<String?> userPhone;
+  final Value<int> rating;
+  final Value<String> comment;
+  final Value<DateTime?> createdAt;
+  final Value<int> rowid;
+  const CachedCommentsCompanion({
+    this.id = const Value.absent(),
+    this.restaurantId = const Value.absent(),
+    this.reviewerName = const Value.absent(),
+    this.userPhone = const Value.absent(),
+    this.rating = const Value.absent(),
+    this.comment = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CachedCommentsCompanion.insert({
+    required String id,
+    required String restaurantId,
+    required String reviewerName,
+    this.userPhone = const Value.absent(),
+    required int rating,
+    required String comment,
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       restaurantId = Value(restaurantId),
+       reviewerName = Value(reviewerName),
+       rating = Value(rating),
+       comment = Value(comment);
+  static Insertable<CachedCommentRow> custom({
+    Expression<String>? id,
+    Expression<String>? restaurantId,
+    Expression<String>? reviewerName,
+    Expression<String>? userPhone,
+    Expression<int>? rating,
+    Expression<String>? comment,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (restaurantId != null) 'restaurant_id': restaurantId,
+      if (reviewerName != null) 'reviewer_name': reviewerName,
+      if (userPhone != null) 'user_phone': userPhone,
+      if (rating != null) 'rating': rating,
+      if (comment != null) 'comment': comment,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CachedCommentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? restaurantId,
+    Value<String>? reviewerName,
+    Value<String?>? userPhone,
+    Value<int>? rating,
+    Value<String>? comment,
+    Value<DateTime?>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return CachedCommentsCompanion(
+      id: id ?? this.id,
+      restaurantId: restaurantId ?? this.restaurantId,
+      reviewerName: reviewerName ?? this.reviewerName,
+      userPhone: userPhone ?? this.userPhone,
+      rating: rating ?? this.rating,
+      comment: comment ?? this.comment,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (restaurantId.present) {
+      map['restaurant_id'] = Variable<String>(restaurantId.value);
+    }
+    if (reviewerName.present) {
+      map['reviewer_name'] = Variable<String>(reviewerName.value);
+    }
+    if (userPhone.present) {
+      map['user_phone'] = Variable<String>(userPhone.value);
+    }
+    if (rating.present) {
+      map['rating'] = Variable<int>(rating.value);
+    }
+    if (comment.present) {
+      map['comment'] = Variable<String>(comment.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedCommentsCompanion(')
+          ..write('id: $id, ')
+          ..write('restaurantId: $restaurantId, ')
+          ..write('reviewerName: $reviewerName, ')
+          ..write('userPhone: $userPhone, ')
+          ..write('rating: $rating, ')
+          ..write('comment: $comment, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4102,6 +4577,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CachedItemsTable cachedItems = $CachedItemsTable(this);
   late final $CachedOffersTable cachedOffers = $CachedOffersTable(this);
   late final $CachedBannersTable cachedBanners = $CachedBannersTable(this);
+  late final $CachedCommentsTable cachedComments = $CachedCommentsTable(this);
   late final Index idxCacheMetaEntity = Index(
     'idx_cache_meta_entity',
     'CREATE INDEX idx_cache_meta_entity ON cache_metadata (entity_type)',
@@ -4130,6 +4606,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_cached_banners_menu',
     'CREATE INDEX idx_cached_banners_menu ON cached_banners (menu_id)',
   );
+  late final Index idxCachedCommentsRestaurant = Index(
+    'idx_cached_comments_restaurant',
+    'CREATE INDEX idx_cached_comments_restaurant ON cached_comments (restaurant_id)',
+  );
+  late final Index idxCachedCommentsRestaurantRating = Index(
+    'idx_cached_comments_restaurant_rating',
+    'CREATE INDEX idx_cached_comments_restaurant_rating ON cached_comments (restaurant_id, rating)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4141,6 +4625,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     cachedItems,
     cachedOffers,
     cachedBanners,
+    cachedComments,
     idxCacheMetaEntity,
     idxCacheMetaScope,
     idxCachedCategoriesMenu,
@@ -4148,6 +4633,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxCachedItemsRestaurant,
     idxCachedOffersMenu,
     idxCachedBannersMenu,
+    idxCachedCommentsRestaurant,
+    idxCachedCommentsRestaurantRating,
   ];
 }
 
@@ -6181,6 +6668,263 @@ typedef $$CachedBannersTableProcessedTableManager =
       CachedBannerRow,
       PrefetchHooks Function()
     >;
+typedef $$CachedCommentsTableCreateCompanionBuilder =
+    CachedCommentsCompanion Function({
+      required String id,
+      required String restaurantId,
+      required String reviewerName,
+      Value<String?> userPhone,
+      required int rating,
+      required String comment,
+      Value<DateTime?> createdAt,
+      Value<int> rowid,
+    });
+typedef $$CachedCommentsTableUpdateCompanionBuilder =
+    CachedCommentsCompanion Function({
+      Value<String> id,
+      Value<String> restaurantId,
+      Value<String> reviewerName,
+      Value<String?> userPhone,
+      Value<int> rating,
+      Value<String> comment,
+      Value<DateTime?> createdAt,
+      Value<int> rowid,
+    });
+
+class $$CachedCommentsTableFilterComposer
+    extends Composer<_$AppDatabase, $CachedCommentsTable> {
+  $$CachedCommentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get restaurantId => $composableBuilder(
+    column: $table.restaurantId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reviewerName => $composableBuilder(
+    column: $table.reviewerName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userPhone => $composableBuilder(
+    column: $table.userPhone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get comment => $composableBuilder(
+    column: $table.comment,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CachedCommentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CachedCommentsTable> {
+  $$CachedCommentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get restaurantId => $composableBuilder(
+    column: $table.restaurantId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reviewerName => $composableBuilder(
+    column: $table.reviewerName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get userPhone => $composableBuilder(
+    column: $table.userPhone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get comment => $composableBuilder(
+    column: $table.comment,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CachedCommentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CachedCommentsTable> {
+  $$CachedCommentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get restaurantId => $composableBuilder(
+    column: $table.restaurantId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reviewerName => $composableBuilder(
+    column: $table.reviewerName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get userPhone =>
+      $composableBuilder(column: $table.userPhone, builder: (column) => column);
+
+  GeneratedColumn<int> get rating =>
+      $composableBuilder(column: $table.rating, builder: (column) => column);
+
+  GeneratedColumn<String> get comment =>
+      $composableBuilder(column: $table.comment, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$CachedCommentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CachedCommentsTable,
+          CachedCommentRow,
+          $$CachedCommentsTableFilterComposer,
+          $$CachedCommentsTableOrderingComposer,
+          $$CachedCommentsTableAnnotationComposer,
+          $$CachedCommentsTableCreateCompanionBuilder,
+          $$CachedCommentsTableUpdateCompanionBuilder,
+          (
+            CachedCommentRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CachedCommentsTable,
+              CachedCommentRow
+            >,
+          ),
+          CachedCommentRow,
+          PrefetchHooks Function()
+        > {
+  $$CachedCommentsTableTableManager(
+    _$AppDatabase db,
+    $CachedCommentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CachedCommentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CachedCommentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CachedCommentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> restaurantId = const Value.absent(),
+                Value<String> reviewerName = const Value.absent(),
+                Value<String?> userPhone = const Value.absent(),
+                Value<int> rating = const Value.absent(),
+                Value<String> comment = const Value.absent(),
+                Value<DateTime?> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CachedCommentsCompanion(
+                id: id,
+                restaurantId: restaurantId,
+                reviewerName: reviewerName,
+                userPhone: userPhone,
+                rating: rating,
+                comment: comment,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String restaurantId,
+                required String reviewerName,
+                Value<String?> userPhone = const Value.absent(),
+                required int rating,
+                required String comment,
+                Value<DateTime?> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CachedCommentsCompanion.insert(
+                id: id,
+                restaurantId: restaurantId,
+                reviewerName: reviewerName,
+                userPhone: userPhone,
+                rating: rating,
+                comment: comment,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CachedCommentsTable, CachedCommentRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CachedCommentsTable,
+                    CachedCommentRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CachedCommentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CachedCommentsTable,
+      CachedCommentRow,
+      $$CachedCommentsTableFilterComposer,
+      $$CachedCommentsTableOrderingComposer,
+      $$CachedCommentsTableAnnotationComposer,
+      $$CachedCommentsTableCreateCompanionBuilder,
+      $$CachedCommentsTableUpdateCompanionBuilder,
+      (
+        CachedCommentRow,
+        BaseReferences<_$AppDatabase, $CachedCommentsTable, CachedCommentRow>,
+      ),
+      CachedCommentRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6197,4 +6941,6 @@ class $AppDatabaseManager {
       $$CachedOffersTableTableManager(_db, _db.cachedOffers);
   $$CachedBannersTableTableManager get cachedBanners =>
       $$CachedBannersTableTableManager(_db, _db.cachedBanners);
+  $$CachedCommentsTableTableManager get cachedComments =>
+      $$CachedCommentsTableTableManager(_db, _db.cachedComments);
 }

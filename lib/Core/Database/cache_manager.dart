@@ -130,6 +130,28 @@ class CacheManager {
   Future<bool> isBannersValid(String menuId) =>
       _db.isCacheValid(CacheKeys.banners(menuId));
 
+  Future<bool> isAllCommentsValid(String restaurantId) =>
+      _db.isCacheValid(CacheKeys.commentsAll(restaurantId));
+
+  Future<bool> isCommentsPageValid({
+    required String restaurantId,
+    required int offset,
+    required int limit,
+    int? starFilter,
+  }) async {
+    if (await _db.isCacheValid(CacheKeys.commentsAll(restaurantId))) {
+      return true;
+    }
+    return _db.isCacheValid(
+      CacheKeys.commentsPage(
+        restaurantId: restaurantId,
+        offset: offset,
+        limit: limit,
+        starFilter: starFilter,
+      ),
+    );
+  }
+
   // ---------------------------------------------------------------------------
   // Write-Through & Cross-Entity Invalidation Handlers
   // ---------------------------------------------------------------------------
@@ -544,6 +566,29 @@ class CacheManager {
                 entityType: CacheEntity.profile,
                 type: CacheChangeType.invalidated,
                 scopeId: userId,
+              ),
+            );
+          },
+        )
+        ..onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'comments',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'restaurant_id',
+            value: restaurantId,
+          ),
+          callback: (_) async {
+            await _db.invalidateByScope(
+              entityType: CacheEntity.comments,
+              scopeId: restaurantId,
+            );
+            _emit(
+              CacheChangeEvent(
+                entityType: CacheEntity.comments,
+                type: CacheChangeType.invalidated,
+                scopeId: restaurantId,
               ),
             );
           },

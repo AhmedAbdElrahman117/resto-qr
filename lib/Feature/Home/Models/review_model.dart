@@ -5,6 +5,7 @@ class ReviewModel {
   const ReviewModel({
     required this.id,
     required this.reviewerName,
+    this.userPhone,
     required this.rating,
     required this.comment,
     this.createdAt,
@@ -14,6 +15,7 @@ class ReviewModel {
 
   final String id;
   final String reviewerName;
+  final String? userPhone;
   final int rating;
   final String comment;
   final DateTime? createdAt;
@@ -22,6 +24,7 @@ class ReviewModel {
 
   factory ReviewModel.fromMap(Map<String, dynamic> map, {int index = 0}) {
     final rawName = (map['user_name'] as String?)?.trim() ?? '';
+    final rawPhone = (map['user_phone'] as String?)?.trim();
     final rawRating = map['rating'];
     final parsedRating = rawRating is num
         ? rawRating.toInt().clamp(1, 5)
@@ -34,6 +37,7 @@ class ReviewModel {
     return ReviewModel(
       id: (map['id'] ?? '').toString(),
       reviewerName: rawName,
+      userPhone: (rawPhone != null && rawPhone.isNotEmpty) ? rawPhone : null,
       rating: parsedRating,
       comment: (map['comment'] as String?)?.trim() ?? '',
       createdAt: parsedDate,
@@ -100,6 +104,7 @@ class EmptyReviewModel extends ReviewModel {
     : super(
         id: 'skeleton',
         reviewerName: 'Elena Martinez',
+        userPhone: '+20 100 000 0000',
         rating: 5,
         comment:
             'The food was fresh and delicious, and ordering through the QR menu was effortless.',

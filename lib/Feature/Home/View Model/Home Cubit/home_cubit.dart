@@ -40,6 +40,9 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
         (event.type == CacheChangeType.updated ||
             event.type == CacheChangeType.invalidated)) {
       getTop5Items(restaurantId: restaurantId);
+    } else if (event.entityType == CacheEntity.comments &&
+        event.type == CacheChangeType.invalidated) {
+      getLatestReviews(restaurantId: restaurantId);
     }
   }
 
