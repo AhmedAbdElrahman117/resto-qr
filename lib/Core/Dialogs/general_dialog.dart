@@ -59,7 +59,94 @@ class GeneralDialog extends StatelessWidget {
                 ),
               ),
               child: Stack(
+                alignment: .topCenter,
                 children: [
+                  SizedBox(
+                    width: .infinity,
+                    child: Padding(
+                      padding: const .fromLTRB(24, 28, 24, 22),
+                      child: Column(
+                        mainAxisSize: .min,
+                        crossAxisAlignment: .center,
+                        children: [
+                          // Layered glowing circular emblem
+                          Container(
+                            width: 78,
+                            height: 78,
+                            alignment: .center,
+                            decoration: BoxDecoration(
+                              shape: .circle,
+                              color: accent.withValues(
+                                alpha: isDark ? 0.12 : 0.08,
+                              ),
+                            ),
+                            child: Container(
+                              width: 58,
+                              height: 58,
+                              alignment: .center,
+                              decoration: BoxDecoration(
+                                shape: .circle,
+                                gradient: LinearGradient(
+                                  begin: .topLeft,
+                                  end: .bottomRight,
+                                  colors: [
+                                    accent.withValues(
+                                      alpha: isDark ? 0.28 : 0.18,
+                                    ),
+                                    accent.withValues(
+                                      alpha: isDark ? 0.14 : 0.09,
+                                    ),
+                                  ],
+                                ),
+                                border: .all(
+                                  color: accent.withValues(
+                                    alpha: isDark ? 0.45 : 0.28,
+                                  ),
+                                  width: 1.2,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: accent.withValues(
+                                      alpha: isDark ? 0.24 : 0.14,
+                                    ),
+                                    blurRadius: 16,
+                                    offset: const Offset(0, 6),
+                                  ),
+                                ],
+                              ),
+                              child: Icon(
+                                resolvedIcon,
+                                size: 28,
+                                color: accent,
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 18),
+
+                          Text(
+                            title ?? l10n.deleteItem,
+                            style: AppText().bold20(context),
+                            textAlign: .center,
+                          ),
+
+                          const SizedBox(height: 8),
+
+                          Text(
+                            message ?? l10n.deleteItemConfirmation,
+                            style: AppText()
+                                .regular14(
+                                  context,
+                                  theme.secondaryText(context),
+                                )
+                                .copyWith(height: 1.55),
+                            textAlign: .center,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
                   if (showCloseButton)
                     PositionedDirectional(
                       top: 12,
@@ -70,7 +157,9 @@ class GeneralDialog extends StatelessWidget {
                             .withValues(alpha: isDark ? 0.6 : 0.85),
                         shape: CircleBorder(
                           side: BorderSide(
-                            color: theme.borderColor(context).withValues(alpha: 0.7),
+                            color: theme
+                                .borderColor(context)
+                                .withValues(alpha: 0.7),
                           ),
                         ),
                         clipBehavior: .antiAlias,
@@ -90,79 +179,6 @@ class GeneralDialog extends StatelessWidget {
                         ),
                       ),
                     ),
-
-                  Padding(
-                    padding: const .fromLTRB(24, 28, 24, 22),
-                    child: Column(
-                      mainAxisSize: .min,
-                      children: [
-                        // Layered glowing circular emblem
-                        Container(
-                          width: 78,
-                          height: 78,
-                          alignment: .center,
-                          decoration: BoxDecoration(
-                            shape: .circle,
-                            color: accent.withValues(alpha: isDark ? 0.12 : 0.08),
-                          ),
-                          child: Container(
-                            width: 58,
-                            height: 58,
-                            alignment: .center,
-                            decoration: BoxDecoration(
-                              shape: .circle,
-                              gradient: LinearGradient(
-                                begin: .topLeft,
-                                end: .bottomRight,
-                                colors: [
-                                  accent.withValues(alpha: isDark ? 0.28 : 0.18),
-                                  accent.withValues(alpha: isDark ? 0.14 : 0.09),
-                                ],
-                              ),
-                              border: .all(
-                                color: accent.withValues(
-                                  alpha: isDark ? 0.45 : 0.28,
-                                ),
-                                width: 1.2,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: accent.withValues(
-                                    alpha: isDark ? 0.24 : 0.14,
-                                  ),
-                                  blurRadius: 16,
-                                  offset: const Offset(0, 6),
-                                ),
-                              ],
-                            ),
-                            child: Icon(
-                              resolvedIcon,
-                              size: 28,
-                              color: accent,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 18),
-
-                        Text(
-                          title ?? l10n.deleteItem,
-                          style: AppText().bold20(context),
-                          textAlign: .center,
-                        ),
-
-                        const SizedBox(height: 8),
-
-                        Text(
-                          message ?? l10n.deleteItemConfirmation,
-                          style: AppText()
-                              .regular14(context, theme.secondaryText(context))
-                              .copyWith(height: 1.55),
-                          textAlign: .center,
-                        ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
             ),
