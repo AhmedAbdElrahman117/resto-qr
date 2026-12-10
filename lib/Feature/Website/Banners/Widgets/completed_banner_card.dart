@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Dialogs/general_dialog.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
-import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_dialogs.dart';
 import 'package:resto_qr/Core/Utils/app_extensions.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
@@ -24,167 +24,240 @@ class CompletedBannerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = AppTheme();
+    final constants = AppConstants();
+    final l10n = AppLocalization.of(context);
+    final isDark = theme.isDark(context);
+    final hasLink = banner.redirectUrl?.trim().isNotEmpty == true;
+    final expiresAt = banner.expiresAt;
+
     return Container(
       decoration: BoxDecoration(
-        color: AppTheme().primaryBackground(context),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme().borderColor(context)),
+        color: theme.fillColor(context),
+        borderRadius: .circular(16),
+        border: .all(
+          color: theme.borderColor(context),
+          width: 1.5,
+        ),
       ),
+      clipBehavior: .antiAlias,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
-          Stack(
-            children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(15),
-                ),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 200,
-                  child: UniversalImage(source: banner.imageUrl),
-                ),
-              ),
-              Positioned(
-                top: 12,
-                left: 12,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppTheme().secondaryText(context),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    AppLocalization.of(context).expired,
-                    style: AppText()
-                        .caption(context)
-                        .copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+          // Archived / Dimmed Banner Preview
+          SizedBox(
+            width: .infinity,
+            height: 175,
+            child: Stack(
+              fit: .expand,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                ColorFiltered(
+                  colorFilter: const ColorFilter.mode(
+                    Color(0x4D0F172A),
+                    BlendMode.darken,
+                  ),
+                  child: UniversalImage(
+                    source: banner.imageUrl,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: .topCenter,
+                      end: .bottomCenter,
+                      stops: [0.0, 0.5, 1.0],
+                      colors: [
+                        Color(0x660F172A),
+                        Color(0x1A0F172A),
+                        Color(0xA60F172A),
+                      ],
+                    ),
+                  ),
+                ),
+                PositionedDirectional(
+                  top: 12,
+                  start: 12,
+                  child: Container(
+                    padding: const .symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: const Color(0xCC0F172A),
+                      borderRadius: .circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: .min,
+                      spacing: 5,
+                      children: [
+                        const Icon(
+                          Icons.history_rounded,
+                          size: 13,
+                          color: Colors.white70,
+                        ),
+                        Text(
+                          l10n.expired,
+                          style: AppText()
+                              .semiBold14(context, Colors.white)
+                              .copyWith(fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                PositionedDirectional(
+                  bottom: 12,
+                  end: 12,
+                  child: Container(
+                    padding: const .symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: const Color(0xCC0F172A),
+                      borderRadius: .circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: .min,
+                      spacing: 5,
+                      children: [
+                        Icon(
+                          Icons.touch_app_rounded,
+                          size: 14,
+                          color: constants.neonBlue,
+                        ),
+                        Text(
+                          l10n.totalClicks(banner.interactions),
+                          style: AppText()
+                              .semiBold14(context, Colors.white)
+                              .copyWith(fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // Metadata + Republish / Delete Bar
+          Padding(
+            padding: const .all(14),
+            child: Column(
+              crossAxisAlignment: .start,
+              children: [
+                if (expiresAt != null)
+                  Row(
+                    spacing: 6,
                     children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.touch_app_outlined,
-                            size: 16,
-                            color: AppConstants().neonBlue,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            AppLocalization.of(context).totalClicks(
-                              banner.interactions,
-                            ),
-                            style: AppText()
-                                .caption(context)
-                                .copyWith(
-                                  color: AppConstants().neonBlue,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                          ),
-                        ],
+                      Icon(
+                        Icons.event_busy_rounded,
+                        size: 16,
+                        color: theme.secondaryText(context),
                       ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.history,
-                            size: 16,
-                            color: AppTheme().secondaryText(context),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            AppLocalization.of(context).ended(
-                              banner.expiresAt!.toDateTimeShort(),
-                            ),
-                            style: AppText()
-                                .caption(context)
-                                .copyWith(
-                                  color: AppTheme().secondaryText(context),
-                                ),
-                          ),
-                        ],
+                      Expanded(
+                        child: Text(
+                          l10n.ended(expiresAt.toDateTimeShort()),
+                          maxLines: 1,
+                          overflow: .ellipsis,
+                          style: AppText().caption(context),
+                        ),
                       ),
                     ],
                   ),
-                ),
-                const SizedBox(width: 12),
 
-                // Republish Button
-                Container(
-                  decoration: BoxDecoration(
-                    color: AppConstants().neonBlue.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: IconButton(
-                    icon: Icon(
-                      Icons.refresh,
-                      color: AppConstants().neonBlue,
-                      size: 20,
-                    ),
-                    onPressed: () {
-                      AppDialogs().showDialog(
-                        context: context,
-                        child: AddBannerDialog(
-                          cubit: context.read<BannerCubit>(),
-                          menuId: banner.menuId,
-                          ownerId: context.read<LoginCubit>().state.user.id!,
-                          currentBanner: banner,
+                if (hasLink) ...[
+                  if (expiresAt != null) const SizedBox(height: 8),
+                  Row(
+                    spacing: 6,
+                    children: [
+                      Icon(
+                        Icons.link_rounded,
+                        size: 16,
+                        color: theme.secondaryText(context),
+                      ),
+                      Expanded(
+                        child: Text(
+                          banner.redirectUrl!.trim(),
+                          maxLines: 1,
+                          overflow: .ellipsis,
+                          style: AppText().smallTag(context),
                         ),
-                      );
-                    },
-                    tooltip: AppLocalization.of(context).republishBanner,
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(width: 8),
+                ],
 
-                // Delete Button
-                Container(
-                  decoration: BoxDecoration(
-                    color: AppConstants().errorRed.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: IconButton(
-                    icon: Icon(
-                      Icons.delete_outline,
-                      color: AppConstants().errorRed,
-                      size: 20,
-                    ),
-                    onPressed: () {
-                      AppDialogs().showDialog(
-                        context: context,
-                        child: GeneralDialog(
-                          title: AppLocalization.of(context).deleteBanner,
-                          message: AppLocalization.of(
-                            context,
-                          ).deleteExpiredBannerConfirmation,
-                          onConfirm: (dialogContext) {
-                            Navigation().pop(dialogContext);
-                            context.read<BannerCubit>().deleteBanner(
-                              banner: banner,
-                            );
-                          },
+                Divider(
+                  color: theme.borderColor(context),
+                  height: 24,
+                ),
+
+                Row(
+                  spacing: 10,
+                  children: [
+                    Expanded(
+                      child: TextButton.icon(
+                        onPressed: () {
+                          AppDialogs().showDialog(
+                            context: context,
+                            child: AddBannerDialog(
+                              cubit: context.read<BannerCubit>(),
+                              menuId: banner.menuId,
+                              restaurantId: context
+                                  .read<LoginCubit>()
+                                  .state
+                                  .user
+                                  .restaurantID!,
+                              currentBanner: banner,
+                            ),
+                          );
+                        },
+                        icon: const Icon(Icons.refresh_rounded, size: 17),
+                        label: Text(
+                          l10n.republishBanner,
+                          maxLines: 1,
+                          overflow: .ellipsis,
+                          style: AppText().semiBold14(context, Colors.white),
                         ),
-                      );
-                    },
-                    tooltip: AppLocalization.of(context).deleteBanner,
-                  ),
+                        style: TextButton.styleFrom(
+                          backgroundColor: constants.neonBlue,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: .circular(12),
+                          ),
+                          padding: const .symmetric(
+                            vertical: 12,
+                            horizontal: 16,
+                          ),
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        AppDialogs().showDialog(
+                          context: context,
+                          child: GeneralDialog(
+                            title: l10n.deleteBanner,
+                            message: l10n.deleteExpiredBannerConfirmation,
+                            onConfirm: (dialogContext) {
+                              Navigation().pop(dialogContext);
+                              context.read<BannerCubit>().deleteBanner(
+                                banner: banner,
+                              );
+                            },
+                          ),
+                        );
+                      },
+                      tooltip: l10n.deleteBanner,
+                      icon: const Icon(Icons.delete_outline_rounded, size: 20),
+                      style: IconButton.styleFrom(
+                        backgroundColor: constants.errorRed.withValues(
+                          alpha: isDark ? 0.18 : 0.12,
+                        ),
+                        foregroundColor: constants.errorRed,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: .circular(12),
+                        ),
+                        padding: const .symmetric(vertical: 12, horizontal: 14),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

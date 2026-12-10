@@ -16,14 +16,14 @@ import 'package:resto_qr/Feature/Website/Banners/View%20Model/banner_state.dart'
 class AddBannerDialog extends StatefulWidget {
   final BannerCubit cubit;
   final String menuId;
-  final String ownerId;
+  final String restaurantId;
   final BannerModel? currentBanner;
 
   const AddBannerDialog({
     super.key,
     required this.cubit,
     required this.menuId,
-    required this.ownerId,
+    required this.restaurantId,
     this.currentBanner,
   });
 
@@ -50,7 +50,7 @@ class _AddBannerDialogState extends State<AddBannerDialog> {
 
   @override
   void initState() {
-    widget.cubit.getMenuItems(ownerId: widget.ownerId);
+    widget.cubit.getMenuItems(restaurantId: widget.restaurantId);
     super.initState();
   }
 

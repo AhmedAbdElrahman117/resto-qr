@@ -102,7 +102,11 @@ class BannerManagementPage extends StatelessWidget {
               child: AddBannerDialog(
                 cubit: context.read<BannerCubit>(),
                 menuId: context.read<LoginCubit>().state.user.menuId!,
-                ownerId: context.read<LoginCubit>().state.user.id!,
+                restaurantId: context
+                    .read<LoginCubit>()
+                    .state
+                    .user
+                    .restaurantID!,
               ),
             );
           },

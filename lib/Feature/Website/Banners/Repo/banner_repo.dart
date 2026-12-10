@@ -53,14 +53,14 @@ class BannerRepo {
   }
 
   Future<Either<AppException, List<Map<String, dynamic>>>> getMenuItems({
-    required String ownerId,
+    required String restaurantId,
   }) async {
     if (_cachedItems.isNotEmpty) return right(_cachedItems);
 
     try {
       final res = await _db
           .get(table: 'menu_items', columns: 'id, name')
-          .eq('owner_id', ownerId)
+          .eq('restaurant_id', restaurantId)
           .timeout(const .new(seconds: 15));
 
       _cachedItems = List<Map<String, dynamic>>.from(res);

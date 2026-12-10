@@ -30,10 +30,10 @@ class BannerCubit extends Cubit<BannerState> with SafeCubit {
     await _repo.getBanners(menuID: menuID);
   }
 
-  void getMenuItems({required String ownerId}) async {
+  void getMenuItems({required String restaurantId}) async {
     safeEmit(BannerItemsLoadingState());
 
-    final res = await _repo.getMenuItems(ownerId: ownerId);
+    final res = await _repo.getMenuItems(restaurantId: restaurantId);
 
     res.fold(
       (l) => safeEmit(BannerErrorState(message: l.message)),
