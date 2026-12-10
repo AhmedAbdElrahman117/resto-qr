@@ -153,11 +153,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage(
       "Al menos 8 caracteres",
     ),
+    "atLeastOneLowercase": MessageLookupByLibrary.simpleMessage(
+      "Al menos una letra minúscula (a-z)",
+    ),
     "atLeastOneNumber": MessageLookupByLibrary.simpleMessage(
       "Al menos un número",
     ),
     "atLeastOneSpecialCharacter": MessageLookupByLibrary.simpleMessage(
       "Al menos un carácter especial",
+    ),
+    "atLeastOneUppercase": MessageLookupByLibrary.simpleMessage(
+      "Al menos una letra mayúscula (A-Z)",
     ),
     "authenticationError": MessageLookupByLibrary.simpleMessage(
       "Error de autenticación",
@@ -844,6 +850,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "passwordRequired": MessageLookupByLibrary.simpleMessage(
       "Contraseña obligatoria",
+    ),
+    "passwordRequirementsNotMet": MessageLookupByLibrary.simpleMessage(
+      "La contraseña debe cumplir todos los requisitos siguientes",
     ),
     "passwordTooShort": MessageLookupByLibrary.simpleMessage(
       "Tu contraseña debe tener al menos 6 caracteres.",

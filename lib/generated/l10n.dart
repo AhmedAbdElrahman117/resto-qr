@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'intl/messages_all.dart';
 
@@ -4550,6 +4550,36 @@ class S {
     return Intl.message(
       'Please enter your username',
       name: 'usernameRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `At least one uppercase letter (A-Z)`
+  String get atLeastOneUppercase {
+    return Intl.message(
+      'At least one uppercase letter (A-Z)',
+      name: 'atLeastOneUppercase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `At least one lowercase letter (a-z)`
+  String get atLeastOneLowercase {
+    return Intl.message(
+      'At least one lowercase letter (a-z)',
+      name: 'atLeastOneLowercase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password must meet all requirements below`
+  String get passwordRequirementsNotMet {
+    return Intl.message(
+      'Password must meet all requirements below',
+      name: 'passwordRequirementsNotMet',
       desc: '',
       args: [],
     );

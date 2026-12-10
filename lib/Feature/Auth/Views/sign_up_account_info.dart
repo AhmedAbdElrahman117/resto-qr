@@ -20,11 +20,7 @@ class SignUpAccountInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    accountInfoHelper.constraintController.setTitles([
-      l10n.atLeastEightCharacters,
-      l10n.atLeastOneNumber,
-      l10n.atLeastOneSpecialCharacter,
-    ]);
+    accountInfoHelper.constraintController.applyLocalizedTitles(context);
     return Form(
       key: accountInfoHelper.accountInfo,
       child: SingleChildScrollView(
@@ -62,9 +58,10 @@ class SignUpAccountInfo extends StatelessWidget {
               focusNode: accountInfoHelper.passwordFocus,
               nextFocus: accountInfoHelper.confirmPasswordFocus,
               onChanged: (value) {
-                accountInfoHelper.constraintController.checkPassword();
-                accountInfoHelper.constraintController.allValid();
+                accountInfoHelper.constraintController.checkPassword(value);
               },
+              validator: (value) => accountInfoHelper.constraintController
+                  .validatePassword(context, value),
             ),
             const SizedBox(height: 12),
             ConfirmPasswordTextField(

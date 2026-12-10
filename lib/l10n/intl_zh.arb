@@ -535,5 +535,8 @@
     "qrSaveErrorDescription": "尝试将二维码保存到相册时发生错误。请重试。",
     "accountSecurity": "账户安全",
     "changePasswordSubtitle": "通过邮箱验证码设置新密码",
-    "usernameRequired": "请输入您的用户名"
+    "usernameRequired": "请输入您的用户名",
+    "atLeastOneUppercase": "至少包含一个大写字母 (A-Z)",
+    "atLeastOneLowercase": "至少包含一个小写字母 (a-z)",
+    "passwordRequirementsNotMet": "密码必须满足以下所有要求"
 }

@@ -144,11 +144,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage(
       "8 أحرف على الأقل",
     ),
+    "atLeastOneLowercase": MessageLookupByLibrary.simpleMessage(
+      "حرف صغير واحد على الأقل (a-z)",
+    ),
     "atLeastOneNumber": MessageLookupByLibrary.simpleMessage(
       "رقم واحد على الأقل",
     ),
     "atLeastOneSpecialCharacter": MessageLookupByLibrary.simpleMessage(
       "حرف خاص واحد على الأقل",
+    ),
+    "atLeastOneUppercase": MessageLookupByLibrary.simpleMessage(
+      "حرف كبير واحد على الأقل (A-Z)",
     ),
     "authenticationError": MessageLookupByLibrary.simpleMessage(
       "خطأ في المصادقة",
@@ -783,6 +789,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "passwordRequired": MessageLookupByLibrary.simpleMessage(
       "كلمة المرور مطلوبة",
+    ),
+    "passwordRequirementsNotMet": MessageLookupByLibrary.simpleMessage(
+      "يجب أن تستوفي كلمة المرور جميع المتطلبات أدناه",
     ),
     "passwordTooShort": MessageLookupByLibrary.simpleMessage(
       "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",

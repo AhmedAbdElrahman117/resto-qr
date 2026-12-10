@@ -535,5 +535,8 @@
     "qrSaveErrorDescription": "Une erreur s'est produite lors de l'enregistrement du code QR dans votre galerie. Veuillez réessayer.",
     "accountSecurity": "Sécurité du compte",
     "changePasswordSubtitle": "Vérifiez votre e-mail par code pour définir un nouveau mot de passe",
-    "usernameRequired": "Veuillez saisir votre nom d'utilisateur"
+    "usernameRequired": "Veuillez saisir votre nom d'utilisateur",
+    "atLeastOneUppercase": "Au moins une lettre majuscule (A-Z)",
+    "atLeastOneLowercase": "Au moins une lettre minuscule (a-z)",
+    "passwordRequirementsNotMet": "Le mot de passe doit respecter toutes les exigences ci-dessous"
 }

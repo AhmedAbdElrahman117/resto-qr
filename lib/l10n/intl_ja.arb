@@ -535,5 +535,8 @@
     "qrSaveErrorDescription": "QRコードをギャラリーに保存中にエラーが発生しました。もう一度お試しください。",
     "accountSecurity": "アカウントセキュリティ",
     "changePasswordSubtitle": "メール認証コードで新しいパスワードを設定します",
-    "usernameRequired": "ユーザー名を入力してください"
+    "usernameRequired": "ユーザー名を入力してください",
+    "atLeastOneUppercase": "大文字（A-Z）を1文字以上",
+    "atLeastOneLowercase": "小文字（a-z）を1文字以上",
+    "passwordRequirementsNotMet": "パスワードは以下のすべての条件を満たす必要があります"
 }

@@ -19,6 +19,8 @@ class AppConstants {
   final RegExp emailRegex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$');
 
   final RegExp passwordLength = RegExp(r'^.{8,}$');
-  final RegExp hasSpecialChar = RegExp(r'[!@#\$%^&*(),.?":{}|<>]');
-  final RegExp hasNumber = RegExp(r'(?=.*[0-9])');
+  final RegExp hasUppercase = RegExp(r'[A-Z]');
+  final RegExp hasLowercase = RegExp(r'[a-z]');
+  final RegExp hasSpecialChar = RegExp(r'[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/;~`]');
+  final RegExp hasNumber = RegExp(r'[0-9]');
 }

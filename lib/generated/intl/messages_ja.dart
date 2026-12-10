@@ -132,9 +132,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "anonymousCustomer": MessageLookupByLibrary.simpleMessage("お客様"),
     "applyDiscount": MessageLookupByLibrary.simpleMessage("割引を適用"),
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage("8文字以上"),
+    "atLeastOneLowercase": MessageLookupByLibrary.simpleMessage(
+      "小文字（a-z）を1文字以上",
+    ),
     "atLeastOneNumber": MessageLookupByLibrary.simpleMessage("数字を1つ以上"),
     "atLeastOneSpecialCharacter": MessageLookupByLibrary.simpleMessage(
       "特殊文字を1つ以上",
+    ),
+    "atLeastOneUppercase": MessageLookupByLibrary.simpleMessage(
+      "大文字（A-Z）を1文字以上",
     ),
     "authenticationError": MessageLookupByLibrary.simpleMessage("認証エラー"),
     "availability": MessageLookupByLibrary.simpleMessage("提供状況"),
@@ -662,6 +668,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "パスワードの確認は必須です",
     ),
     "passwordRequired": MessageLookupByLibrary.simpleMessage("パスワードは必須です"),
+    "passwordRequirementsNotMet": MessageLookupByLibrary.simpleMessage(
+      "パスワードは以下のすべての条件を満たす必要があります",
+    ),
     "passwordTooShort": MessageLookupByLibrary.simpleMessage(
       "パスワードは6文字以上である必要があります。",
     ),

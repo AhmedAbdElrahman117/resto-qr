@@ -535,5 +535,8 @@
     "qrSaveErrorDescription": "حدث خطأ أثناء محاولة حفظ رمز QR في المعرض. يرجى المحاولة مرة أخرى.",
     "accountSecurity": "أمان الحساب",
     "changePasswordSubtitle": "تحقق من بريدك الإلكتروني برمز لتعيين كلمة مرور جديدة",
-    "usernameRequired": "يرجى إدخال اسم المستخدم"
+    "usernameRequired": "يرجى إدخال اسم المستخدم",
+    "atLeastOneUppercase": "حرف كبير واحد على الأقل (A-Z)",
+    "atLeastOneLowercase": "حرف صغير واحد على الأقل (a-z)",
+    "passwordRequirementsNotMet": "يجب أن تستوفي كلمة المرور جميع المتطلبات أدناه"
 }

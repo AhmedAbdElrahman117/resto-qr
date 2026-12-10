@@ -71,11 +71,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    constraintController.setTitles([
-      l10n.atLeastEightCharacters,
-      l10n.atLeastOneNumber,
-      l10n.atLeastOneSpecialCharacter,
-    ]);
+    constraintController.applyLocalizedTitles(context);
 
     Widget content = Stack(
       children: [
@@ -105,9 +101,10 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                       focusNode: passwordFocus,
                       nextFocus: confirmPasswordFocus,
                       onChanged: (value) {
-                        constraintController.checkPassword();
-                        constraintController.allValid();
+                        constraintController.checkPassword(value);
                       },
+                      validator: (value) => constraintController
+                          .validatePassword(context, value),
                     ),
                     const SizedBox(height: 28),
                     ConfirmPasswordTextField(
@@ -169,6 +166,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
   }
 
   void change() {
+    constraintController.checkPassword();
     if (_formKey.currentState!.validate() && constraintController.allValid()) {
       _cubit.changePassword(
         email: widget.email,

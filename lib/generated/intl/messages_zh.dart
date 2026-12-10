@@ -128,9 +128,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "anonymousCustomer": MessageLookupByLibrary.simpleMessage("顾客"),
     "applyDiscount": MessageLookupByLibrary.simpleMessage("应用折扣"),
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage("至少8个字符"),
+    "atLeastOneLowercase": MessageLookupByLibrary.simpleMessage(
+      "至少包含一个小写字母 (a-z)",
+    ),
     "atLeastOneNumber": MessageLookupByLibrary.simpleMessage("至少包含一个数字"),
     "atLeastOneSpecialCharacter": MessageLookupByLibrary.simpleMessage(
       "至少包含一个特殊字符",
+    ),
+    "atLeastOneUppercase": MessageLookupByLibrary.simpleMessage(
+      "至少包含一个大写字母 (A-Z)",
     ),
     "authenticationError": MessageLookupByLibrary.simpleMessage("身份验证错误"),
     "availability": MessageLookupByLibrary.simpleMessage("供应状态"),
@@ -584,6 +590,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "确认密码为必填项",
     ),
     "passwordRequired": MessageLookupByLibrary.simpleMessage("密码为必填项"),
+    "passwordRequirementsNotMet": MessageLookupByLibrary.simpleMessage(
+      "密码必须满足以下所有要求",
+    ),
     "passwordTooShort": MessageLookupByLibrary.simpleMessage("您的密码必须至少包含6个字符。"),
     "passwordsNotIdentical": MessageLookupByLibrary.simpleMessage("两次输入的密码不一致"),
     "permissionDenied": MessageLookupByLibrary.simpleMessage("您没有执行此操作的权限。"),

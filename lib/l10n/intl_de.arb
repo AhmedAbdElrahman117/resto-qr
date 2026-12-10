@@ -535,5 +535,8 @@
     "qrSaveErrorDescription": "Beim Speichern des QR-Codes in Ihrer Galerie ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
     "accountSecurity": "Kontosicherheit",
     "changePasswordSubtitle": "E-Mail per Code bestätigen, um ein neues Passwort festzulegen",
-    "usernameRequired": "Bitte geben Sie Ihren Benutzernamen ein"
+    "usernameRequired": "Bitte geben Sie Ihren Benutzernamen ein",
+    "atLeastOneUppercase": "Mindestens ein Großbuchstabe (A-Z)",
+    "atLeastOneLowercase": "Mindestens ein Kleinbuchstabe (a-z)",
+    "passwordRequirementsNotMet": "Das Passwort muss alle unten stehenden Anforderungen erfüllen"
 }
