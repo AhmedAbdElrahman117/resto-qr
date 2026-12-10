@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -95,10 +96,11 @@ class QrCodeCubit extends Cubit<QrCodeState> with SafeCubit {
 
   Future<void> openQrCodeInBrowser({required String target}) async {
     try {
-      final Uri url = Uri.https(target);
+      final Uri url = Uri.parse(target);
 
       await launchUrl(url, mode: LaunchMode.externalApplication);
     } catch (e) {
+      log(e.toString());
       safeEmit(QrCodeOpenInBrowserError());
     }
   }

@@ -244,20 +244,16 @@ class HomePage extends StatelessWidget {
                         ),
                         loadingBuilder: (context, state) => SliverToBoxAdapter(
                           child: SizedBox(
-                            height: 140,
+                            height: 156,
                             child: ListView.separated(
                               scrollDirection: Axis.horizontal,
                               physics: const BouncingScrollPhysics(),
-                              itemCount: 5,
+                              itemCount: 4,
                               separatorBuilder: (context, index) =>
-                                  const SizedBox(width: 24),
+                                  const SizedBox(width: 14),
                               itemBuilder: (context, index) {
                                 return Skeletonizer(
                                   enabled: true,
-                                  containersColor: AppConstants().neonBlue
-                                      .withValues(
-                                        alpha: 0.5,
-                                      ),
                                   child: TopBannersCard(
                                     banner: EmptyBannerModel(),
                                     index: index + 1,
@@ -272,13 +268,13 @@ class HomePage extends StatelessWidget {
 
                           return SliverToBoxAdapter(
                             child: SizedBox(
-                              height: 140,
+                              height: 156,
                               child: ListView.separated(
                                 scrollDirection: Axis.horizontal,
                                 physics: const BouncingScrollPhysics(),
                                 itemCount: data.length,
                                 separatorBuilder: (context, index) =>
-                                    const SizedBox(width: 24),
+                                    const SizedBox(width: 14),
                                 itemBuilder: (context, index) {
                                   return TopBannersCard(
                                     banner: data[index],
