@@ -19,8 +19,6 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:toastification/toastification.dart';
 
-// TODO add reading events in the dashboard
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 

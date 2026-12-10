@@ -26,6 +26,8 @@ linter:
   # producing the lint.
   rules:
 analyzer:
+  errors:
+    strict_top_level_inference: ignore
   exclude:
     - build/**
     - android/**
