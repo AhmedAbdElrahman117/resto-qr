@@ -33,6 +33,7 @@ class ItemsRepo {
 
   final CacheManager _cache = CacheManager();
 
+  // ignore: unused_field
   StreamSubscription<CacheChangeEvent>? _cacheSub;
 
   final StreamWrapper<List<ItemModel>> itemsStream = StreamWrapper(

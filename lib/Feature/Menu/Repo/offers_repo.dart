@@ -31,6 +31,7 @@ class OffersRepo {
 
   final CacheManager _cache = CacheManager();
 
+  // ignore: unused_field
   StreamSubscription<CacheChangeEvent>? _cacheSub;
 
   final StreamWrapper<List<OfferModel>> offersStream = StreamWrapper(
