@@ -2,19 +2,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Dialogs/general_dialog.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
-import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_dialogs.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/custom_dialog.dart';
 import 'package:resto_qr/Core/Widgets/custom_switch_tile.dart';
 import 'package:resto_qr/Feature/Menu/Dialogs/add_discount_dialog.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 import 'package:resto_qr/Feature/Menu/View%20Model/Item%20Cubit/item_cubit.dart';
+import 'package:resto_qr/Feature/Menu/View%20Model/Item%20Cubit/item_states.dart';
 import 'package:resto_qr/Feature/Menu/Views/add_item_view.dart';
 
-// TODO: needs to be refined with the cubit
-class ItemControlMenu extends StatefulWidget {
+class ItemControlMenu extends StatelessWidget {
   const ItemControlMenu({
     super.key,
     required this.item,
@@ -22,204 +23,203 @@ class ItemControlMenu extends StatefulWidget {
 
   final ItemModel item;
 
-  @override
-  State<ItemControlMenu> createState() => _ItemControlMenuState();
-}
-
-class _ItemControlMenuState extends State<ItemControlMenu> {
-  late final ValueNotifier<bool?> isVisible;
-  final ValueNotifier<String?> loadingAction = ValueNotifier(null);
-
-  @override
-  void initState() {
-    isVisible = ValueNotifier(widget.item.isVisible);
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    isVisible.dispose();
-    loadingAction.dispose();
-    super.dispose();
-  }
+  bool _isAnyActionLoading(ItemStates state) =>
+      state is ItemToggleLoading ||
+      state is ItemDiscountLoading ||
+      state is ItemDeleteLoading;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
     final cubit = context.read<ItemCubit>();
 
-    return CustomDialog(
-      padding: .zero,
-      child: ValueListenableBuilder<String?>(
-        valueListenable: loadingAction,
-        builder: (context, currentAction, child) {
-          return Column(
-            mainAxisSize: .min,
-            children: [
-              header(context),
+    return BlocListener<ItemCubit, ItemStates>(
+      listener: (context, state) {
+        if (state is ItemDiscountUpdated || state is ItemDeleted) {
+          Navigation().pop(context);
+        }
+      },
+      child: CustomDialog(
+        padding: .zero,
+        child: Column(
+          mainAxisSize: .min,
+          children: [
+            header(context),
 
-              const Divider(height: 1),
+            const Divider(height: 1),
 
-              ValueListenableBuilder<bool?>(
-                valueListenable: isVisible,
-                builder: (context, value, child) {
-                  final bool isLoading = value == null;
-                  final bool currentSwitchState =
-                      value ?? widget.item.isVisible;
-
-                  return CustomSwitchTile(
-                    initialValue: currentSwitchState,
-                    title: l10n.itemVisibleToCustomers,
-                    color: AppConstants().neonBlue,
-                    secondry: isLoading
-                        ? CircularProgressIndicator.adaptive(
-                            backgroundColor: AppConstants().neonBlue,
-                          )
-                        : const Icon(Icons.visibility_outlined),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 8,
-                    ),
-                    radius: 0,
-                    onToggle: isLoading
-                        ? null
-                        : (newValue) async {
-                            try {
-                              isVisible.value = null;
-
-                              await cubit.toggleAvailability(
-                                item: widget.item,
-                                isVisible: newValue,
-                              );
-
-                              isVisible.value = newValue;
-                            } catch (e) {
-                              isVisible.value = widget.item.isVisible;
-                            }
-                          },
-                  );
-                },
-              ),
-
-              const Divider(height: 1),
-
-              optionTile(
-                context: context,
-                icon: Icons.discount,
-                title: widget.item.discount == null
-                    ? l10n.applyDiscount
-                    : l10n.updateDiscount,
-                isLoading: currentAction == 'update_discount',
-                onTap: () async {
-                  var res = await AppDialogs().showDialog(
-                    context: context,
-                    child: AddDiscountDialog(
-                      currentPrice: widget.item.price,
-                      currentDiscount: widget.item.discount,
-                      currentExpiry: widget.item.expiresAt,
-                    ),
-                  );
-
-                  if (res != null) {
-                    loadingAction.value = 'update_discount';
-                    await cubit.updateItem(
-                      item: widget.item.copyWith(
-                        discount: () => res['discount'].toString(),
-                        expiresAt: () => res['expiresAt'],
-                        discountPercent: () => res['discountPercentage'],
-                      ),
-                    );
-                    loadingAction.value = null;
-                    if (!context.mounted) return;
-                    Navigation().pop(context);
-                  }
-                },
-              ),
-
-              if (widget.item.discount != null) ...[
-                const Divider(height: 1),
-
-                optionTile(
-                  context: context,
-                  icon: Icons.remove,
-                  title: l10n.removeDiscountTitle,
-                  isLoading: currentAction == 'remove_discount',
-                  onTap: () async {
-                    AppDialogs().showDialog(
-                      context: context,
-                      child: GeneralDialog(
-                        title: l10n.removeDiscountTitle,
-                        message:
-                            'Are you sure you want to remove the discount from this item?',
-                        onConfirm: (dialogContext) async {
-                          Navigation().pop(dialogContext);
-
-                          loadingAction.value = 'remove_discount';
-                          await cubit.updateItem(
-                            item: widget.item.copyWith(
-                              discount: () => null,
-                              expiresAt: () => null,
-                            ),
+            BlocWidget<ItemCubit, ItemStates>(
+              buildWhen: (prev, curr) =>
+                  curr is ItemToggleLoading ||
+                  curr is ItemToggled ||
+                  curr is ItemToggleError,
+              listener: (context, state) {
+                if (state is ItemToggled) {
+                  item.isVisible = state.isActive;
+                }
+              },
+              builder: (context, state) {
+                final isLoading = state is ItemToggleLoading;
+                return CustomSwitchTile(
+                  key: ValueKey(item.isVisible),
+                  initialValue: item.isVisible,
+                  title: l10n.itemVisibleToCustomers,
+                  color: AppConstants().neonBlue,
+                  secondry: isLoading
+                      ? CircularProgressIndicator.adaptive(
+                          backgroundColor: AppConstants().neonBlue,
+                        )
+                      : const Icon(Icons.visibility_outlined),
+                  contentPadding: const .symmetric(
+                    horizontal: 24,
+                    vertical: 8,
+                  ),
+                  radius: 0,
+                  onToggle: isLoading
+                      ? null
+                      : (newValue) {
+                          cubit.toggleAvailability(
+                            item: item,
+                            isVisible: newValue,
                           );
-                          loadingAction.value = null;
-                          if (!context.mounted) return;
-                          Navigation().pop(context);
                         },
+                );
+              },
+            ),
+
+            const Divider(height: 1),
+
+            BlocWidget<ItemCubit, ItemStates>(
+              buildWhen: (prev, curr) =>
+                  curr is ItemDiscountLoading ||
+                  curr is ItemDiscountUpdated ||
+                  curr is ItemDiscountError,
+              builder: (context, state) {
+                final isLoading =
+                    state is ItemDiscountLoading && !state.isRemoving;
+                return optionTile(
+                  context: context,
+                  icon: Icons.discount,
+                  title: item.discount == null
+                      ? l10n.applyDiscount
+                      : l10n.updateDiscount,
+                  isLoading: isLoading,
+                  onTap: () async {
+                    final res = await AppDialogs().showDialog(
+                      context: context,
+                      child: AddDiscountDialog(
+                        currentPrice: item.price,
+                        currentDiscount: item.discount,
+                        currentExpiry: item.expiresAt,
                       ),
                     );
+
+                    if (res != null) {
+                      cubit.updateItemDiscount(
+                        item: item.copyWith(
+                          discount: () => res['discount'].toString(),
+                          expiresAt: () => res['expiresAt'],
+                          discountPercent: () => res['discountPercentage'],
+                        ),
+                      );
+                    }
                   },
-                ),
-              ],
+                );
+              },
+            ),
 
+            if (item.discount != null) ...[
               const Divider(height: 1),
 
-              optionTile(
-                context: context,
-                icon: Icons.edit_outlined,
-                title: l10n.editItemDetails,
-                onTap: () {
-                  Navigation().push(
-                    context,
-                    BlocProvider.value(
-                      value: context.read<ItemCubit>(),
-                      child: AddItemView(currentItem: widget.item),
-                    ),
-                  );
-                },
-              ),
-
-              const Divider(height: 1),
-
-              optionTile(
-                context: context,
-                icon: Icons.delete_outline,
-                title: l10n.deleteItem,
-                color: AppConstants().errorRed,
-                isLoading: currentAction == 'delete_item',
-                borderRadius: const BorderRadiusDirectional.only(
-                  bottomEnd: Radius.circular(12),
-                  bottomStart: Radius.circular(12),
-                ),
-                onTap: () {
-                  AppDialogs().showDialog(
+              BlocWidget<ItemCubit, ItemStates>(
+                buildWhen: (prev, curr) =>
+                    curr is ItemDiscountLoading ||
+                    curr is ItemDiscountUpdated ||
+                    curr is ItemDiscountError,
+                builder: (context, state) {
+                  final isLoading =
+                      state is ItemDiscountLoading && state.isRemoving;
+                  return optionTile(
                     context: context,
-                    child: GeneralDialog(
-                      onConfirm: (dialogContext) async {
-                        Navigation().pop(dialogContext); // pop dialog first
-
-                        loadingAction.value = 'delete_item';
-                        await cubit.deleteItem(item: widget.item);
-                        loadingAction.value = null;
-                        if (!context.mounted) return;
-                        Navigation().pop(context);
-                      },
-                    ),
+                    icon: Icons.remove,
+                    title: l10n.removeDiscountTitle,
+                    isLoading: isLoading,
+                    onTap: () {
+                      AppDialogs().showDialog(
+                        context: context,
+                        child: GeneralDialog(
+                          title: l10n.removeDiscountTitle,
+                          message: l10n.removeDiscountConfirmation,
+                          onConfirm: (dialogContext) {
+                            Navigation().pop(dialogContext);
+                            cubit.updateItemDiscount(
+                              item: item.copyWith(
+                                discount: () => null,
+                                expiresAt: () => null,
+                                discountPercent: () => null,
+                              ),
+                              isRemoving: true,
+                            );
+                          },
+                        ),
+                      );
+                    },
                   );
                 },
               ),
             ],
-          );
-        },
+
+            const Divider(height: 1),
+
+            optionTile(
+              context: context,
+              icon: Icons.edit_outlined,
+              title: l10n.editItemDetails,
+              onTap: () {
+                Navigation().push(
+                  context,
+                  BlocProvider.value(
+                    value: cubit,
+                    child: AddItemView(currentItem: item),
+                  ),
+                );
+              },
+            ),
+
+            const Divider(height: 1),
+
+            BlocWidget<ItemCubit, ItemStates>(
+              buildWhen: (prev, curr) =>
+                  curr is ItemDeleteLoading ||
+                  curr is ItemDeleted ||
+                  curr is ItemDeleteError,
+              builder: (context, state) {
+                return optionTile(
+                  context: context,
+                  icon: Icons.delete_outline,
+                  title: l10n.deleteItem,
+                  color: AppConstants().errorRed,
+                  isLoading: state is ItemDeleteLoading,
+                  borderRadius: const BorderRadiusDirectional.only(
+                    bottomEnd: .circular(12),
+                    bottomStart: .circular(12),
+                  ),
+                  onTap: () {
+                    AppDialogs().showDialog(
+                      context: context,
+                      child: GeneralDialog(
+                        onConfirm: (dialogContext) {
+                          Navigation().pop(dialogContext);
+                          cubit.deleteItem(item: item);
+                        },
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -267,9 +267,15 @@ class _ItemControlMenuState extends State<ItemControlMenu> {
             AppLocalization.of(context).manageItem,
             style: AppText().semiBold20(context),
           ),
-          IconButton(
-            icon: const Icon(Icons.close),
-            onPressed: () => Navigator.pop(context),
+          BlocWidget<ItemCubit, ItemStates>(
+            builder: (context, state) {
+              return IconButton(
+                icon: const Icon(Icons.close),
+                onPressed: _isAnyActionLoading(state)
+                    ? null
+                    : () => Navigator.pop(context),
+              );
+            },
           ),
         ],
       ),

@@ -49,7 +49,7 @@ class ItemCubit extends Cubit<ItemStates> with SafeCubit {
     );
 
     result.fold(
-      (l) => safeEmit(ItemsError(message: l.message)),
+      (l) => safeEmit(ItemAddError(message: l.message)),
       (r) => safeEmit(ItemAdded()),
     );
   }
@@ -69,36 +69,55 @@ class ItemCubit extends Cubit<ItemStates> with SafeCubit {
     );
 
     result.fold(
-      (l) => safeEmit(ItemsError(message: l.message)),
+      (l) => safeEmit(ItemUpdateError(message: l.message)),
       (r) => safeEmit(ItemUpdated()),
+    );
+  }
+
+  Future<void> updateItemDiscount({
+    required ItemModel item,
+    bool isRemoving = false,
+  }) async {
+    safeEmit(ItemDiscountLoading(isRemoving: isRemoving));
+
+    var result = await _itemsRepo.updateItem(
+      item: item,
+      categoryID: categoryID,
+    );
+
+    result.fold(
+      (l) => safeEmit(ItemDiscountError(message: l.message)),
+      (r) => safeEmit(ItemDiscountUpdated()),
     );
   }
 
   Future<void> deleteItem({
     required ItemModel item,
   }) async {
-    safeEmit(ItemsLoading());
+    safeEmit(ItemDeleteLoading());
 
     var result = await _itemsRepo.deleteItem(item: item);
 
     result.fold(
-      (l) => safeEmit(ItemsError(message: l.message)),
+      (l) => safeEmit(ItemDeleteError(message: l.message)),
       (r) => safeEmit(ItemDeleted()),
     );
   }
 
-  Future<void> toggleAvailability({
+  void toggleAvailability({
     required ItemModel item,
     required bool isVisible,
   }) async {
+    safeEmit(ItemToggleLoading());
+
     var result = await _itemsRepo.toggleItemVisibility(
       item: item,
       isVisible: isVisible,
     );
 
     result.fold(
-      (l) => safeEmit(ItemsError(message: l.message)),
-      (r) => safeEmit(ItemUpdated()),
+      (l) => safeEmit(ItemToggleError(message: l.message)),
+      (r) => safeEmit(ItemToggled(isActive: isVisible)),
     );
   }
 

@@ -62,9 +62,10 @@ class ItemsView extends StatelessWidget {
 
                         BlocWidget<ItemCubit, ItemStates>(
                           buildWhen: (prev, curr) =>
-                              curr is! ItemAdded ||
-                              curr is! ItemUpdated ||
-                              curr is! ItemDeleted,
+                              curr is ItemsError ||
+                              curr is ItemsEmpty ||
+                              curr is ItemsLoading ||
+                              curr is ItemsLoaded,
 
                           builder: (context, state) {
                             int count = state is ItemsLoaded
@@ -96,9 +97,10 @@ class ItemsView extends StatelessWidget {
                   BlocWidget<ItemCubit, ItemStates>(
                     isSliver: true,
                     buildWhen: (prev, curr) =>
-                        curr is! ItemAdded ||
-                        curr is! ItemUpdated ||
-                        curr is! ItemDeleted,
+                        curr is ItemsError ||
+                        curr is ItemsEmpty ||
+                        curr is ItemsLoading ||
+                        curr is ItemsLoaded,
 
                     builder: (context, state) {
                       if (state is ItemsEmpty) {
@@ -156,24 +158,52 @@ class ItemsView extends StatelessWidget {
   }
 
   void _listener(BuildContext context, ItemStates state) {
+    final l10n = AppLocalization.of(context);
     if (state is ItemAdded) {
       Toast().showSuccess(
-        title: AppLocalization.of(context).itemAdded,
-        description: AppLocalization.of(context).itemAddedDescription,
+        title: l10n.itemAdded,
+        description: l10n.itemAddedDescription,
       );
-    } else if (state is ItemUpdated) {
+    } else if (state is ItemUpdated ||
+        state is ItemDiscountUpdated ||
+        state is ItemToggled) {
       Toast().showSuccess(
-        title: AppLocalization.of(context).itemUpdated,
-        description: AppLocalization.of(context).itemUpdatedDescription,
+        title: l10n.itemUpdated,
+        description: l10n.itemUpdatedDescription,
       );
     } else if (state is ItemDeleted) {
       Toast().showSuccess(
-        title: AppLocalization.of(context).itemDeleted,
-        description: AppLocalization.of(context).itemDeletedDescription,
+        title: l10n.itemDeleted,
+        description: l10n.itemDeletedDescription,
       );
     } else if (state is ItemsError) {
       Toast().showError(
-        title: AppLocalization.of(context).error,
+        title: l10n.error,
+        description: state.errorMessage,
+      );
+    } else if (state is ItemAddError) {
+      Toast().showError(
+        title: l10n.error,
+        description: state.errorMessage,
+      );
+    } else if (state is ItemUpdateError) {
+      Toast().showError(
+        title: l10n.error,
+        description: state.errorMessage,
+      );
+    } else if (state is ItemDiscountError) {
+      Toast().showError(
+        title: l10n.error,
+        description: state.errorMessage,
+      );
+    } else if (state is ItemDeleteError) {
+      Toast().showError(
+        title: l10n.error,
+        description: state.errorMessage,
+      );
+    } else if (state is ItemToggleError) {
+      Toast().showError(
+        title: l10n.error,
         description: state.errorMessage,
       );
     }
