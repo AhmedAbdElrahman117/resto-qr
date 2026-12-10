@@ -76,7 +76,6 @@ class _BannerListCardState extends State<BannerListCard> {
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          // Hero Banner Preview with Gradient Scrim + Overlays
           SizedBox(
             width: .infinity,
             height: 185,
@@ -147,7 +146,6 @@ class _BannerListCardState extends State<BannerListCard> {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                // Redirect Link Pill Row
                 Container(
                   padding: const .symmetric(horizontal: 10, vertical: 8),
                   decoration: BoxDecoration(
@@ -224,7 +222,6 @@ class _BannerListCardState extends State<BannerListCard> {
                   height: 24,
                 ),
 
-                // Uniform Action Bar matching CategoryCard
                 Row(
                   spacing: 10,
                   children: [

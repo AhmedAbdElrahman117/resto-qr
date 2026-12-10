@@ -26,10 +26,7 @@ class TopBannersCard extends StatelessWidget {
     final statusColor = banner.isLive
         ? constants.successColor
         : constants.errorRed;
-    final formattedIndex = AppLocalization.formatNumber(
-      index,
-      context: context,
-    );
+
     final formattedClicks = AppLocalization.formatNumber(
       banner.interactions,
       context: context,
@@ -55,7 +52,6 @@ class TopBannersCard extends StatelessWidget {
               fit: BoxFit.cover,
             ),
 
-            // Subtle top & bottom gradient scrim so artwork shines while overlays stay crisp
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -89,6 +85,7 @@ class TopBannersCard extends StatelessWidget {
                         ),
                         child: Row(
                           mainAxisSize: .min,
+                          mainAxisAlignment: .start,
                           spacing: 5,
                           children: [
                             Container(
@@ -108,19 +105,6 @@ class TopBannersCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Container(
-                        padding: const .symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: const Color(0xBF0F172A),
-                          borderRadius: .circular(10),
-                        ),
-                        child: Text(
-                          '#$formattedIndex',
-                          style: AppText()
-                              .bold14(context, Colors.white)
-                              .copyWith(fontSize: 11),
-                        ),
-                      ),
                     ],
                   ),
 
@@ -132,12 +116,6 @@ class TopBannersCard extends StatelessWidget {
                           crossAxisAlignment: .start,
                           mainAxisSize: .min,
                           children: [
-                            Text(
-                              '${l10n.activeBanners} #$formattedIndex',
-                              maxLines: 1,
-                              overflow: .ellipsis,
-                              style: AppText().bold16(context, Colors.white),
-                            ),
                             if (banner.expiresAt != null) ...[
                               const SizedBox(height: 3),
                               Row(
@@ -157,8 +135,10 @@ class TopBannersCard extends StatelessWidget {
                                       ),
                                       maxLines: 1,
                                       overflow: .ellipsis,
-                                      style: AppText()
-                                          .regular12(context, Colors.white70),
+                                      style: AppText().regular12(
+                                        context,
+                                        Colors.white70,
+                                      ),
                                     ),
                                   ),
                                 ],
