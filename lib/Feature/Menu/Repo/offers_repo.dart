@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'dart:developer';
 
+import 'package:resto_qr/Core/Database/cache_keys.dart';
+import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/image_service.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
@@ -10,7 +13,9 @@ import 'package:resto_qr/Core/Utils/stream_wrapper.dart';
 import 'package:resto_qr/Feature/Menu/Models/offer_model.dart';
 
 class OffersRepo {
-  OffersRepo._();
+  OffersRepo._() {
+    _cacheSub = _cache.events.listen(_handleCacheEvent);
+  }
 
   static OffersRepo? _instance;
 
@@ -24,44 +29,88 @@ class OffersRepo {
 
   final ImageCompress _imageCompress = ImageCompress();
 
+  final CacheManager _cache = CacheManager();
+
+  StreamSubscription<CacheChangeEvent>? _cacheSub;
+
   final StreamWrapper<List<OfferModel>> offersStream = StreamWrapper(
     initialValue: [],
     broadcast: true,
   );
 
   List<OfferModel> _offers = [];
+  String? _loadedMenuId;
+
+  void _handleCacheEvent(CacheChangeEvent event) {
+    if (event.type == CacheChangeType.cleared) {
+      resetMemoryCache();
+      return;
+    }
+
+    if (event.entityType == CacheEntity.offers) {
+      if (event.type == CacheChangeType.invalidated) {
+        if (event.scopeId == null || event.scopeId == _loadedMenuId) {
+          _loadedMenuId = null;
+        }
+      } else if (event.type == CacheChangeType.updated &&
+          _loadedMenuId != null) {
+        _cache.db.getCachedOffers(_loadedMenuId!).then((cached) {
+          _offers = cached;
+          offersStream.update(List.from(_offers));
+        });
+      }
+    }
+  }
 
   Future<Either<AppException, Unit>> getOffers({
     required String menuID,
+    bool forceRefresh = false,
   }) async {
-    if (_offers.isNotEmpty) {
-      return right(unit);
-    } else {
-      try {
-        var response = await _rpc
-            .call(
-              function: 'get_offers',
-              params: {'p_menu_id': menuID},
-            )
-            .timeout(const .new(seconds: 15));
-
-        var data = List<Map<String, dynamic>>.from(response as List);
-
-        _offers = data.map((e) => OfferModel.fromJson(e)).toList();
-
+    if (!forceRefresh && await _cache.isOffersValid(menuID)) {
+      if (_loadedMenuId == menuID) {
         offersStream.update(List.from(_offers));
-
         return right(unit);
-      } catch (e, stackTrace) {
-        return left(
-          ExceptionHandler.handle(
-            error: e,
-            stackTrace: stackTrace,
-            isRpc: true,
-          ),
-        );
       }
+
+      final cached = await _cache.db.getCachedOffers(menuID);
+      _offers = cached;
+      _loadedMenuId = menuID;
+      offersStream.update(List.from(_offers));
+      return right(unit);
     }
+
+    return _cache.coalesce<Either<AppException, Unit>>(
+      CacheKeys.offers(menuID),
+      () async {
+        try {
+          var response = await _rpc
+              .call(
+                function: 'get_offers',
+                params: {'p_menu_id': menuID},
+              )
+              .timeout(const .new(seconds: 15));
+
+          var data = List<Map<String, dynamic>>.from(response as List);
+
+          _offers = data.map((e) => OfferModel.fromJson(e)).toList();
+          _loadedMenuId = menuID;
+
+          await _cache.db.replaceOffers(menuId: menuID, offers: _offers);
+
+          offersStream.update(List.from(_offers));
+
+          return right(unit);
+        } catch (e, stackTrace) {
+          return left(
+            ExceptionHandler.handle(
+              error: e,
+              stackTrace: stackTrace,
+              isRpc: true,
+            ),
+          );
+        }
+      },
+    );
   }
 
   Future<Either<AppException, Unit>> addItem({
@@ -69,19 +118,15 @@ class OffersRepo {
     required String image,
   }) async {
     try {
-      String? imagePath;
-
       var compress = await _imageCompress
           .compressToPath(image)
           .timeout(const .new(seconds: 15));
 
-      imagePath = compress;
-
-      if (imagePath != null) {
+      if (compress != null) {
         String imageUrl = await _imageService
             .singleUpload(
               uploadPath: '${offer.menuId}/offers',
-              image: imagePath,
+              image: compress,
             )
             .timeout(const .new(seconds: 45));
 
@@ -92,21 +137,19 @@ class OffersRepo {
             )
             .timeout(const .new(seconds: 15));
 
-        var newItem = data as Map<String, dynamic>;
+        final newOffer = OfferModel.fromJson(data as Map<String, dynamic>);
 
-        log('New Offer Added: $newItem');
+        await _cache.onOfferAdded(newOffer);
 
-        _offers.add(OfferModel.fromJson(newItem));
-
-        log('Offers List After Adding: $_offers');
-
-        _offers.sort((a, b) => b.createdAt!.compareTo(a.createdAt!));
-
-        log('Offers List After Sorting: $_offers');
+        _offers.add(newOffer);
+        _offers.sort(
+          (a, b) => (b.createdAt ?? DateTime(0)).compareTo(
+            a.createdAt ?? DateTime(0),
+          ),
+        );
+        _loadedMenuId = offer.menuId;
 
         offersStream.update(List.from(_offers));
-
-        log('Offers Stream Updated: ${offersStream.value}');
 
         return right(unit);
       }
@@ -117,11 +160,6 @@ class OffersRepo {
         ),
       );
     } catch (e, stackTrace) {
-      // if (e is PostgrestException) {
-      //   log('Supabase Error Message: ${e.message}');
-      //   log('Supabase Error Details: ${e.details}');
-      //   log('Supabase Error Hint: ${e.hint}');
-      // }
       return left(
         ExceptionHandler.handle(
           error: e,
@@ -169,16 +207,15 @@ class OffersRepo {
           )
           .timeout(const .new(seconds: 15));
 
-      var data = response as Map<String, dynamic>;
+      var newOffer = OfferModel.fromJson(response as Map<String, dynamic>);
 
-      var newOffer = OfferModel.fromJson(data);
+      await _cache.onOfferUpdated(newOffer);
 
-      _offers = (_offers).map((o) {
+      _offers = _offers.map((o) {
         if (o.id == newOffer.id) {
           return newOffer;
-        } else {
-          return o;
         }
+        return o;
       }).toList();
 
       offersStream.update(List.from(_offers));
@@ -204,6 +241,10 @@ class OffersRepo {
       await _db
           .delete(table: 'offers', id: offer.id)
           .timeout(const .new(seconds: 15));
+
+      if (offer.id != null) {
+        await _cache.onOfferDeleted(offer.id!);
+      }
 
       _offers.removeWhere((o) => o.id == offer.id);
 
@@ -234,12 +275,18 @@ class OffersRepo {
           )
           .timeout(const .new(seconds: 15));
 
-      _offers = (_offers).map((o) {
+      if (offer.id != null) {
+        await _cache.onOfferVisibilityChanged(
+          offerId: offer.id!,
+          isVisible: isVisible,
+        );
+      }
+
+      _offers = _offers.map((o) {
         if (o.id == offer.id) {
           return o.copyWith(isVisible: isVisible);
-        } else {
-          return o;
         }
+        return o;
       }).toList();
 
       offersStream.update(List.from(_offers));
@@ -253,8 +300,12 @@ class OffersRepo {
     }
   }
 
-  void dispose() {
-    _offers.clear();
-    offersStream.value?.clear();
+  void resetMemoryCache() {
+    _offers = [];
+    _loadedMenuId = null;
+    offersStream.update(const []);
   }
+
+  /// Keeps cached offers intact when [OfferCubit] closes for instant re-entry.
+  void dispose() {}
 }

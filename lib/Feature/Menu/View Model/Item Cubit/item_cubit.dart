@@ -7,18 +7,22 @@ import 'package:resto_qr/Feature/Menu/Repo/items_repo.dart';
 import 'package:resto_qr/Feature/Menu/View%20Model/Item%20Cubit/item_states.dart';
 
 class ItemCubit extends Cubit<ItemStates> with SafeCubit {
-  ItemCubit({required this.categoryID}) : super(ItemInitialState()) {
+  ItemCubit({required this.categoryID, this.restaurantID})
+    : super(ItemInitialState()) {
     getItems();
   }
 
   final ItemsRepo _itemsRepo = ItemsRepo();
 
   final String categoryID;
+  final String? restaurantID;
 
   StreamSubscription? _subscription;
 
-  void getItems() async {
+  Future<void> getItems({bool forceRefresh = false}) async {
     safeEmit(ItemsLoading());
+
+    await _subscription?.cancel();
 
     _subscription = _itemsRepo.itemsStream.stream.listen(
       (items) {
@@ -33,7 +37,12 @@ class ItemCubit extends Cubit<ItemStates> with SafeCubit {
       },
     );
 
-    await _itemsRepo.getItems(categoryID: categoryID);
+    final res = await _itemsRepo.getItems(
+      categoryID: categoryID,
+      restaurantId: restaurantID,
+      forceRefresh: forceRefresh,
+    );
+    res.fold((l) => safeEmit(ItemsError(message: l.message)), (_) {});
   }
 
   void addItem({

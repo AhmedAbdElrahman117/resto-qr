@@ -18,7 +18,7 @@ class CategoryCubit extends Cubit<CategoryState> with SafeCubit {
 
   StreamSubscription? _subscription;
 
-  Future<void> getCategories() async {
+  Future<void> getCategories({bool forceRefresh = false}) async {
     safeEmit(CategoryLoading());
 
     await _subscription?.cancel();
@@ -36,7 +36,11 @@ class CategoryCubit extends Cubit<CategoryState> with SafeCubit {
       onError: (error) => safeEmit(CategoryError(error.toString())),
     );
 
-    await _repo.getCateogries(menuID: menuID);
+    final res = await _repo.getCateogries(
+      menuID: menuID,
+      forceRefresh: forceRefresh,
+    );
+    res.fold((failure) => safeEmit(CategoryError(failure.message)), (_) {});
   }
 
   Future<void> addCategory({

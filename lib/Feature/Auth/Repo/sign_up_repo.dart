@@ -1,3 +1,4 @@
+import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Models/user_model.dart';
 import 'package:resto_qr/Core/Services/image_service.dart';
@@ -56,8 +57,10 @@ class SignUpRepo {
             .timeout(const .new(seconds: 15));
 
         var userData = loggedUser as Map<String, dynamic>;
+        final createdUser = UserModel.fromJson(userData);
+        await CacheManager().onProfileSaved(createdUser);
 
-        return right(UserModel.fromJson(userData));
+        return right(createdUser);
       }
 
       return left(

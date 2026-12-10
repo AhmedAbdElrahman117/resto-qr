@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Models/user_model.dart';
 import 'package:resto_qr/Core/Services/image_service.dart';
@@ -62,8 +63,10 @@ class ProfileSettingsRepo {
           .timeout(const .new(seconds: 15));
 
       var user = res as Map<String, dynamic>;
+      final updatedUser = UserModel.fromJson(user);
+      await CacheManager().onProfileSaved(updatedUser);
 
-      return right(UserModel.fromJson(user));
+      return right(updatedUser);
     } catch (e, stackTrace) {
       if (e is PostgrestException) {
         log('Supabase Error Message: ${e.message}');

@@ -16,8 +16,10 @@ class BannerCubit extends Cubit<BannerState> with SafeCubit {
     getBanners();
   }
 
-  void getBanners() async {
+  Future<void> getBanners({bool forceRefresh = false}) async {
     safeEmit(BannerLoadingState());
+
+    await _bannersSubscription?.cancel();
 
     _bannersSubscription = _repo.stream.listen(
       (banners) => banners.isEmpty
@@ -27,13 +29,23 @@ class BannerCubit extends Cubit<BannerState> with SafeCubit {
       onError: (error) => safeEmit(BannerErrorState(message: error.toString())),
     );
 
-    await _repo.getBanners(menuID: menuID);
+    final res = await _repo.getBanners(
+      menuID: menuID,
+      forceRefresh: forceRefresh,
+    );
+    res.fold((l) => safeEmit(BannerErrorState(message: l.message)), (_) {});
   }
 
-  void getMenuItems({required String restaurantId}) async {
+  Future<void> getMenuItems({
+    required String restaurantId,
+    bool forceRefresh = false,
+  }) async {
     safeEmit(BannerItemsLoadingState());
 
-    final res = await _repo.getMenuItems(restaurantId: restaurantId);
+    final res = await _repo.getMenuItems(
+      restaurantId: restaurantId,
+      forceRefresh: forceRefresh,
+    );
 
     res.fold(
       (l) => safeEmit(BannerErrorState(message: l.message)),

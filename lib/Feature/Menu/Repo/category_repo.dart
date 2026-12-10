@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:resto_qr/Core/Database/cache_keys.dart';
+import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/image_service.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
@@ -8,7 +12,9 @@ import 'package:resto_qr/Core/Utils/stream_wrapper.dart';
 import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
 
 class CategoryRepo {
-  CategoryRepo._();
+  CategoryRepo._() {
+    _cacheSub = _cache.events.listen(_handleCacheEvent);
+  }
 
   static CategoryRepo? _instance;
 
@@ -22,44 +28,100 @@ class CategoryRepo {
 
   final ImageCompress _imageCompress = ImageCompress();
 
+  final CacheManager _cache = CacheManager();
+
+  StreamSubscription<CacheChangeEvent>? _cacheSub;
+
   final StreamWrapper<List<CategoryModel>> categoriesStream = StreamWrapper(
     initialValue: [],
     broadcast: true,
   );
 
   List<CategoryModel> _categories = [];
+  String? _loadedMenuId;
+
+  void _handleCacheEvent(CacheChangeEvent event) {
+    if (event.type == CacheChangeType.cleared) {
+      resetMemoryCache();
+      return;
+    }
+
+    if (event.entityType != CacheEntity.categories) return;
+
+    if (event.type == CacheChangeType.invalidated) {
+      if (event.scopeId == null || event.scopeId == _loadedMenuId) {
+        _loadedMenuId = null;
+      }
+      return;
+    }
+
+    if (event.type == CacheChangeType.categoryCountAdjusted &&
+        event.scopeId != null &&
+        event.delta != null) {
+      final index = _categories.indexWhere((c) => c.id == event.scopeId);
+      if (index != -1) {
+        final current = _categories[index];
+        current.itemsCount = (current.itemsCount + event.delta!).clamp(
+          0,
+          1 << 30,
+        );
+        categoriesStream.update(List.from(_categories));
+      }
+    }
+  }
 
   Future<Either<AppException, List<CategoryModel>>> getCateogries({
     required String menuID,
+    bool forceRefresh = false,
   }) async {
-    if (_categories.isNotEmpty) {
-      return right(_categories);
-    } else {
-      try {
-        var response = await _rpc
-            .call(
-              function: 'get_categories',
-              params: {'p_menu_id': menuID},
-            )
-            .timeout(const .new(seconds: 15));
-
-        var data = List<Map<String, dynamic>>.from(response as List);
-
-        _categories = data.map((e) => CategoryModel.fromMap(e)).toList();
-
+    if (!forceRefresh && await _cache.isCategoriesValid(menuID)) {
+      if (_loadedMenuId == menuID) {
         categoriesStream.update(List.from(_categories));
-
         return right(_categories);
-      } catch (e, stackTrace) {
-        return left(
-          ExceptionHandler.handle(
-            error: e,
-            stackTrace: stackTrace,
-            isRpc: true,
-          ),
-        );
       }
+
+      final cached = await _cache.db.getCachedCategories(menuID);
+      _categories = cached;
+      _loadedMenuId = menuID;
+      categoriesStream.update(List.from(_categories));
+      return right(_categories);
     }
+
+    return _cache.coalesce<Either<AppException, List<CategoryModel>>>(
+      CacheKeys.categories(menuID),
+      () async {
+        try {
+          var response = await _rpc
+              .call(
+                function: 'get_categories',
+                params: {'p_menu_id': menuID},
+              )
+              .timeout(const .new(seconds: 15));
+
+          var data = List<Map<String, dynamic>>.from(response as List);
+
+          _categories = data.map((e) => CategoryModel.fromMap(e)).toList();
+          _loadedMenuId = menuID;
+
+          await _cache.db.replaceCategories(
+            menuId: menuID,
+            categories: _categories,
+          );
+
+          categoriesStream.update(List.from(_categories));
+
+          return right(_categories);
+        } catch (e, stackTrace) {
+          return left(
+            ExceptionHandler.handle(
+              error: e,
+              stackTrace: stackTrace,
+              isRpc: true,
+            ),
+          );
+        }
+      },
+    );
   }
 
   Future<Either<AppException, Unit>> addCategory({
@@ -76,7 +138,7 @@ class CategoryRepo {
         var imageUrl = await _imageService
             .singleUpload(
               uploadPath: '$menuID/categories',
-              image: image,
+              image: newPath,
             )
             .timeout(const .new(seconds: 45));
 
@@ -91,9 +153,15 @@ class CategoryRepo {
 
         var newCategory = CategoryModel.fromMap(data);
 
-        _categories.add(newCategory);
+        await _cache.onCategoryAdded(menuId: menuID, category: newCategory);
 
-        _categories.sort((a, b) => b.createdAt!.compareTo(a.createdAt!));
+        _categories.add(newCategory);
+        _categories.sort(
+          (a, b) => (b.createdAt ?? DateTime(0)).compareTo(
+            a.createdAt ?? DateTime(0),
+          ),
+        );
+        _loadedMenuId = menuID;
 
         categoriesStream.update(List.from(_categories));
 
@@ -153,12 +221,13 @@ class CategoryRepo {
 
       var newCategory = CategoryModel.fromMap(data);
 
-      _categories = (_categories).map((c) {
+      await _cache.onCategoryUpdated(menuId: menuID, category: newCategory);
+
+      _categories = _categories.map((c) {
         if (c.id == newCategory.id) {
           return newCategory;
-        } else {
-          return c;
         }
+        return c;
       }).toList();
 
       categoriesStream.update(List.from(_categories));
@@ -182,6 +251,11 @@ class CategoryRepo {
       await _db
           .delete(table: 'categories', id: category.id!)
           .timeout(const .new(seconds: 15));
+
+      await _cache.onCategoryDeleted(
+        categoryId: category.id!,
+        menuId: category.menuID ?? _loadedMenuId,
+      );
 
       _categories.removeWhere((c) => c.id == category.id);
 
@@ -208,7 +282,15 @@ class CategoryRepo {
           )
           .timeout(const .new(seconds: 15));
 
-      _categories.firstWhere((c) => c.id == category.id).isVisible = isVisible;
+      await _cache.onCategoryVisibilityChanged(
+        categoryId: category.id!,
+        isVisible: isVisible,
+      );
+
+      final index = _categories.indexWhere((c) => c.id == category.id);
+      if (index != -1) {
+        _categories[index].isVisible = isVisible;
+      }
 
       categoriesStream.update(List.from(_categories));
 
@@ -220,7 +302,14 @@ class CategoryRepo {
     }
   }
 
+  void resetMemoryCache() {
+    _categories = [];
+    _loadedMenuId = null;
+    categoriesStream.update(const []);
+  }
+
   void dispose() {
+    _cacheSub?.cancel();
     categoriesStream.dispose();
   }
 }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
@@ -31,13 +32,23 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   void initState() {
-    var loginState = context.read<LoginCubit>().state.user;
+    final loginCubit = context.read<LoginCubit>();
+    var loginState = loginCubit.state.user;
 
     restaurantId = loginState.restaurantID!;
 
     menuId = loginState.menuId!;
 
     menuUrl = loginState.menuUrl!;
+
+    if (loginState.id != null && loginState.id!.isNotEmpty) {
+      CacheManager().startRealtimeSync(
+        userId: loginState.id!,
+        restaurantId: restaurantId,
+        menuId: menuId,
+      );
+      loginCubit.syncProfileIfInvalidated();
+    }
 
     super.initState();
   }

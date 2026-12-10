@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Cubit/safe_cubit.dart';
+import 'package:resto_qr/Core/Database/cache_keys.dart';
+import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Feature/Home/Models/analytics_model.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Home/Repo/home_repo.dart';
@@ -9,6 +13,7 @@ import 'package:resto_qr/Feature/Home/View%20Model/Home%20Cubit/home_state.dart'
 class HomeCubit extends Cubit<HomeState> with SafeCubit {
   HomeCubit({required this.restaurantId, required this.menuId})
     : super(HomeInitialState()) {
+    _cacheSub = CacheManager().events.listen(_handleCacheEvent);
     Future.wait([
       getAnalytics(restaurantId: restaurantId, menuId: menuId),
       getTop5Items(restaurantId: restaurantId),
@@ -22,8 +27,21 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
 
   final HomeRepo _homeRepo = HomeRepo();
   final ReviewsRepo _reviewsRepo = ReviewsRepo();
+  StreamSubscription<CacheChangeEvent>? _cacheSub;
 
   AnalyticsModel? latestAnalytics;
+
+  void _handleCacheEvent(CacheChangeEvent event) {
+    if (event.entityType == CacheEntity.banners &&
+        (event.type == CacheChangeType.updated ||
+            event.type == CacheChangeType.invalidated)) {
+      getActiveBanners(menuId: menuId);
+    } else if (event.entityType == CacheEntity.items &&
+        (event.type == CacheChangeType.updated ||
+            event.type == CacheChangeType.invalidated)) {
+      getTop5Items(restaurantId: restaurantId);
+    }
+  }
 
   Future<void> getAnalytics({
     required String restaurantId,
@@ -45,10 +63,16 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
     );
   }
 
-  Future<void> getTop5Items({required String restaurantId}) async {
+  Future<void> getTop5Items({
+    required String restaurantId,
+    bool forceRefresh = false,
+  }) async {
     safeEmit(TopItemsLoadingState());
 
-    final result = await _homeRepo.getTop5Items(restaurantId: restaurantId);
+    final result = await _homeRepo.getTop5Items(
+      restaurantId: restaurantId,
+      forceRefresh: forceRefresh,
+    );
 
     result.fold(
       (error) => safeEmit(TopItemsErrorState(message: error.message)),
@@ -58,10 +82,16 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
     );
   }
 
-  Future<void> getActiveBanners({required String menuId}) async {
+  Future<void> getActiveBanners({
+    required String menuId,
+    bool forceRefresh = false,
+  }) async {
     safeEmit(BannersLoadingState());
 
-    final result = await _homeRepo.getActiveBanners(menuId: menuId);
+    final result = await _homeRepo.getActiveBanners(
+      menuId: menuId,
+      forceRefresh: forceRefresh,
+    );
 
     result.fold(
       (error) => safeEmit(BannersErrorState(message: error.message)),
@@ -104,5 +134,11 @@ class HomeCubit extends Cubit<HomeState> with SafeCubit {
         );
       },
     );
+  }
+
+  @override
+  Future<void> close() {
+    _cacheSub?.cancel();
+    return super.close();
   }
 }

@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:resto_qr/Core/Database/cache_keys.dart';
+import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/image_service.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
@@ -9,7 +13,9 @@ import 'package:resto_qr/Core/Utils/stream_wrapper.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 
 class ItemsRepo {
-  ItemsRepo._();
+  ItemsRepo._() {
+    _cacheSub = _cache.events.listen(_handleCacheEvent);
+  }
 
   static ItemsRepo? _instance;
 
@@ -25,73 +31,149 @@ class ItemsRepo {
 
   final ImageCompress _imageCompress = ImageCompress();
 
+  final CacheManager _cache = CacheManager();
+
+  StreamSubscription<CacheChangeEvent>? _cacheSub;
+
   final StreamWrapper<List<ItemModel>> itemsStream = StreamWrapper(
     initialValue: [],
     broadcast: true,
   );
 
-  List<ItemModel> _items = [];
+  final Map<String, List<ItemModel>> _itemsByCategory = {};
+  final Map<String, List<ItemModel>> _allItemsByRestaurant = {};
+  String? _activeCategoryId;
 
-  List<ItemModel> _allItems = [];
+  void _handleCacheEvent(CacheChangeEvent event) {
+    if (event.type == CacheChangeType.cleared) {
+      resetMemoryCache();
+      return;
+    }
 
-  Future<Either<AppException, Unit>> getItems({
-    required String categoryID,
-  }) async {
-    if (_items.isNotEmpty) {
-      return right(unit);
-    } else {
-      try {
-        var response = await _rpc
-            .call(
-              function: 'get_items',
-              params: {'p_category_id': categoryID},
-            )
-            .timeout(const .new(seconds: 15));
+    if (event.entityType != CacheEntity.items) return;
 
-        var data = List<Map<String, dynamic>>.from(response as List);
-
-        _items = data.map((e) => ItemModel.fromMap(e)).toList();
-
-        itemsStream.update(List.from(_items));
-
-        return right(unit);
-      } catch (e, stackTrace) {
-        return left(
-          ExceptionHandler.handle(
-            error: e,
-            stackTrace: stackTrace,
-            isRpc: true,
-          ),
-        );
+    if (event.type == CacheChangeType.invalidated) {
+      if (event.scopeId == null) {
+        _itemsByCategory.clear();
+        _allItemsByRestaurant.clear();
+      } else {
+        _itemsByCategory.remove(event.scopeId);
+        _allItemsByRestaurant.remove(event.scopeId);
       }
     }
   }
 
+  Future<Either<AppException, Unit>> getItems({
+    required String categoryID,
+    String? restaurantId,
+    bool forceRefresh = false,
+  }) async {
+    _activeCategoryId = categoryID;
+
+    if (!forceRefresh &&
+        await _cache.isCategoryItemsValid(
+          categoryId: categoryID,
+          restaurantId: restaurantId,
+        )) {
+      final memoryList = _itemsByCategory[categoryID];
+      if (memoryList != null) {
+        itemsStream.update(List.from(memoryList));
+        return right(unit);
+      }
+
+      final cached = await _cache.db.getCachedItemsByCategory(categoryID);
+      _itemsByCategory[categoryID] = cached;
+      itemsStream.update(List.from(cached));
+      return right(unit);
+    }
+
+    return _cache.coalesce<Either<AppException, Unit>>(
+      CacheKeys.itemsByCategory(categoryID),
+      () async {
+        try {
+          var response = await _rpc
+              .call(
+                function: 'get_items',
+                params: {'p_category_id': categoryID},
+              )
+              .timeout(const .new(seconds: 15));
+
+          var data = List<Map<String, dynamic>>.from(response as List);
+
+          final items = data.map((e) => ItemModel.fromMap(e)).toList();
+          _itemsByCategory[categoryID] = items;
+
+          await _cache.db.replaceCategoryItems(
+            categoryId: categoryID,
+            items: items,
+          );
+
+          if (_activeCategoryId == categoryID) {
+            itemsStream.update(List.from(items));
+          }
+
+          return right(unit);
+        } catch (e, stackTrace) {
+          return left(
+            ExceptionHandler.handle(
+              error: e,
+              stackTrace: stackTrace,
+              isRpc: true,
+            ),
+          );
+        }
+      },
+    );
+  }
+
   Future<Either<AppException, List<ItemModel>>> getAllItems({
     required String restaurantId,
+    bool forceRefresh = false,
   }) async {
-    try {
-      var response = await _db
-          .get(table: 'menu_items')
-          .eq('restaurant_id', restaurantId)
-          .order('views_count')
-          .select()
-          .timeout(const .new(seconds: 15));
+    if (!forceRefresh && await _cache.isAllItemsValid(restaurantId)) {
+      final memoryAll = _allItemsByRestaurant[restaurantId];
+      if (memoryAll != null) {
+        return right(List.from(memoryAll));
+      }
 
-      var data = List<Map<String, dynamic>>.from(response as List);
-
-      _allItems = data.map((e) => ItemModel.fromMap(e)).toList();
-
-      return right(_allItems);
-    } catch (e, stackTrace) {
-      return left(
-        ExceptionHandler.handle(
-          error: e,
-          stackTrace: stackTrace,
-          isRpc: true,
-        ),
-      );
+      final cached = await _cache.db.getCachedAllItems(restaurantId);
+      _allItemsByRestaurant[restaurantId] = cached;
+      return right(List.from(cached));
     }
+
+    return _cache.coalesce<Either<AppException, List<ItemModel>>>(
+      CacheKeys.allItems(restaurantId),
+      () async {
+        try {
+          var response = await _db
+              .get(table: 'menu_items')
+              .eq('restaurant_id', restaurantId)
+              .order('views_count', ascending: false)
+              .select()
+              .timeout(const .new(seconds: 15));
+
+          var data = List<Map<String, dynamic>>.from(response as List);
+
+          final allItems = data.map((e) => ItemModel.fromMap(e)).toList();
+          _allItemsByRestaurant[restaurantId] = allItems;
+
+          await _cache.db.replaceAllItems(
+            restaurantId: restaurantId,
+            items: allItems,
+          );
+
+          return right(List.from(allItems));
+        } catch (e, stackTrace) {
+          return left(
+            ExceptionHandler.handle(
+              error: e,
+              stackTrace: stackTrace,
+              isRpc: true,
+            ),
+          );
+        }
+      },
+    );
   }
 
   Future<Either<AppException, Unit>> addItem({
@@ -100,9 +182,7 @@ class ItemsRepo {
     required String categoryID,
   }) async {
     try {
-      List<String?> imagePaths = [];
-
-      imagePaths = await Future.wait(
+      List<String?> imagePaths = await Future.wait(
         images.map((image) async {
           var newPath = await _imageCompress.compressToPath(image);
           return newPath;
@@ -126,13 +206,32 @@ class ItemsRepo {
             )
             .timeout(const .new(seconds: 15));
 
-        var newItem = data as Map<String, dynamic>;
+        var newItem = ItemModel.fromMap(data as Map<String, dynamic>);
 
-        _items.add(ItemModel.fromMap(newItem));
+        await _cache.onItemAdded(categoryId: categoryID, item: newItem);
 
-        _items.sort((a, b) => b.createdAt!.compareTo(a.createdAt!));
+        final list = List<ItemModel>.from(_itemsByCategory[categoryID] ?? []);
+        list.add(newItem);
+        list.sort(
+          (a, b) => (b.createdAt ?? DateTime(0)).compareTo(
+            a.createdAt ?? DateTime(0),
+          ),
+        );
+        _itemsByCategory[categoryID] = list;
 
-        itemsStream.update(List.from(_items));
+        final restaurantId = newItem.restaurantID;
+        if (restaurantId != null &&
+            _allItemsByRestaurant.containsKey(restaurantId)) {
+          final allList = List<ItemModel>.from(
+            _allItemsByRestaurant[restaurantId]!,
+          )..add(newItem);
+          allList.sort((a, b) => b.viewsCount.compareTo(a.viewsCount));
+          _allItemsByRestaurant[restaurantId] = allList;
+        }
+
+        if (_activeCategoryId == categoryID) {
+          itemsStream.update(List.from(list));
+        }
 
         return right(unit);
       }
@@ -143,11 +242,6 @@ class ItemsRepo {
         ),
       );
     } catch (e, stackTrace) {
-      // if (e is PostgrestException) {
-      //   log('Supabase Error Message: ${e.message}');
-      //   log('Supabase Error Details: ${e.details}');
-      //   log('Supabase Error Hint: ${e.hint}');
-      // }
       return left(
         ExceptionHandler.handle(
           error: e,
@@ -173,7 +267,6 @@ class ItemsRepo {
           }),
         ).timeout(const .new(seconds: 15));
 
-        //clean nulls
         imagePaths.removeWhere((path) => path == null);
 
         if (imagePaths.isNotEmpty) {
@@ -184,7 +277,7 @@ class ItemsRepo {
               )
               .timeout(const .new(seconds: 45));
 
-          item.mergeImage(imageUrls);
+          item = item.mergeImage(imageUrls);
         }
       }
 
@@ -196,9 +289,9 @@ class ItemsRepo {
             )
             .timeout(const .new(seconds: 15));
 
-        item.imageURL.removeWhere(
-          (element) => deletedImageUrls.contains(element),
-        );
+        final remaining = List<String>.from(item.imageURL)
+          ..removeWhere((element) => deletedImageUrls.contains(element));
+        item = item.copyWith(imageURL: remaining);
       }
 
       var response = await _rpc
@@ -208,27 +301,32 @@ class ItemsRepo {
           )
           .timeout(const .new(seconds: 15));
 
-      var data = response as Map<String, dynamic>;
+      var newItem = ItemModel.fromMap(response as Map<String, dynamic>);
 
-      var newItem = ItemModel.fromMap(data);
+      await _cache.onItemUpdated(categoryId: categoryID, item: newItem);
 
-      _items = (_items).map((i) {
-        if (i.id == newItem.id) {
-          return newItem;
-        } else {
-          return i;
+      final existing = _itemsByCategory[categoryID];
+      if (existing != null) {
+        final updated = existing
+            .map((i) => i.id == newItem.id ? newItem : i)
+            .toList();
+        _itemsByCategory[categoryID] = updated;
+        if (_activeCategoryId == categoryID) {
+          itemsStream.update(List.from(updated));
         }
-      }).toList();
+      }
 
-      itemsStream.update(List.from(_items));
+      final restaurantId = newItem.restaurantID;
+      if (restaurantId != null &&
+          _allItemsByRestaurant.containsKey(restaurantId)) {
+        _allItemsByRestaurant[restaurantId] =
+            _allItemsByRestaurant[restaurantId]!
+                .map((i) => i.id == newItem.id ? newItem : i)
+                .toList();
+      }
 
       return right(unit);
     } catch (e, stackTrace) {
-      // if (e is PostgrestException) {
-      //   log('Supabase Error Message: ${e.message}');
-      //   log('Supabase Error Details: ${e.details}');
-      //   log('Supabase Error Hint: ${e.hint}');
-      // }
       return left(
         ExceptionHandler.handle(
           error: e,
@@ -253,9 +351,29 @@ class ItemsRepo {
           .delete(table: 'menu_items', id: item.id!)
           .timeout(const .new(seconds: 15));
 
-      _items.removeWhere((i) => i.id == item.id);
+      final categoryId = item.categoryID ?? _activeCategoryId ?? '';
 
-      itemsStream.update(List.from(_items));
+      await _cache.onItemDeleted(
+        categoryId: categoryId,
+        itemId: item.id!,
+        restaurantId: item.restaurantID,
+      );
+
+      final existing = _itemsByCategory[categoryId];
+      if (existing != null) {
+        existing.removeWhere((i) => i.id == item.id);
+        if (_activeCategoryId == categoryId) {
+          itemsStream.update(List.from(existing));
+        }
+      }
+
+      final restaurantId = item.restaurantID;
+      if (restaurantId != null &&
+          _allItemsByRestaurant.containsKey(restaurantId)) {
+        _allItemsByRestaurant[restaurantId]!.removeWhere(
+          (i) => i.id == item.id,
+        );
+      }
 
       return right(unit);
     } catch (e, stackTrace) {
@@ -282,9 +400,33 @@ class ItemsRepo {
           )
           .timeout(const .new(seconds: 15));
 
-      _items.firstWhere((i) => i.id == item.id).isVisible = isVisible;
+      await _cache.onItemVisibilityChanged(
+        itemId: item.id!,
+        isVisible: isVisible,
+        restaurantId: item.restaurantID,
+      );
 
-      itemsStream.update(List.from(_items));
+      final categoryId = item.categoryID ?? _activeCategoryId ?? '';
+      final existing = _itemsByCategory[categoryId];
+      if (existing != null) {
+        final index = existing.indexWhere((i) => i.id == item.id);
+        if (index != -1) {
+          existing[index].isVisible = isVisible;
+        }
+        if (_activeCategoryId == categoryId) {
+          itemsStream.update(List.from(existing));
+        }
+      }
+
+      final restaurantId = item.restaurantID;
+      if (restaurantId != null &&
+          _allItemsByRestaurant.containsKey(restaurantId)) {
+        final all = _allItemsByRestaurant[restaurantId]!;
+        final index = all.indexWhere((i) => i.id == item.id);
+        if (index != -1) {
+          all[index].isVisible = isVisible;
+        }
+      }
 
       return right(unit);
     } catch (e, stackTrace) {
@@ -294,8 +436,15 @@ class ItemsRepo {
     }
   }
 
+  void resetMemoryCache() {
+    _itemsByCategory.clear();
+    _allItemsByRestaurant.clear();
+    _activeCategoryId = null;
+    itemsStream.update(const []);
+  }
+
+  /// Called when an [ItemCubit] closes — keeps cached items intact for instant re-entry.
   void dispose() {
-    _items.clear();
-    itemsStream.value?.clear();
+    _activeCategoryId = null;
   }
 }

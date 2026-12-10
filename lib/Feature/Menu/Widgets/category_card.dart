@@ -9,6 +9,7 @@ import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
 import 'package:resto_qr/Core/Widgets/universal_image.dart';
+import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_cubit.dart';
 import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
 import 'package:resto_qr/Feature/Menu/View%20Model/Category%20Cubit/category_cubit.dart';
 import 'package:resto_qr/Feature/Menu/View%20Model/Category%20Cubit/category_state.dart';
@@ -59,8 +60,14 @@ class CategoryCard extends StatelessWidget {
                   ? Navigation().push(
                       context,
                       BlocProvider(
-                        create: (context) =>
-                            ItemCubit(categoryID: category.id!),
+                        create: (context) => ItemCubit(
+                          categoryID: category.id!,
+                          restaurantID: context
+                              .read<LoginCubit>()
+                              .state
+                              .user
+                              .restaurantID,
+                        ),
                         child: ItemsView(categoryName: category.name),
                       ),
                     )

@@ -18,8 +18,10 @@ class OfferCubit extends Cubit<OfferStates> with SafeCubit {
 
   StreamSubscription? _subscription;
 
-  void getOffers() async {
+  Future<void> getOffers({bool forceRefresh = false}) async {
     safeEmit(OffersLoading());
+
+    await _subscription?.cancel();
 
     _subscription = _offersRepo.offersStream.stream.listen(
       (items) {
@@ -34,13 +36,23 @@ class OfferCubit extends Cubit<OfferStates> with SafeCubit {
       },
     );
 
-    await _offersRepo.getOffers(menuID: menuID);
+    final res = await _offersRepo.getOffers(
+      menuID: menuID,
+      forceRefresh: forceRefresh,
+    );
+    res.fold((l) => safeEmit(OffersError(message: l.message)), (_) {});
   }
 
-  void getAllItems({required String restaurantId}) async {
+  Future<void> getAllItems({
+    required String restaurantId,
+    bool forceRefresh = false,
+  }) async {
     safeEmit(OfferItemsLoading());
 
-    var result = await ItemsRepo().getAllItems(restaurantId: restaurantId);
+    var result = await ItemsRepo().getAllItems(
+      restaurantId: restaurantId,
+      forceRefresh: forceRefresh,
+    );
 
     result.fold(
       (l) => safeEmit(OfferItemsError(message: l.message)),

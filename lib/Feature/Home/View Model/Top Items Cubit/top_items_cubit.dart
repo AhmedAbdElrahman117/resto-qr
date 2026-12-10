@@ -12,10 +12,13 @@ class TopItemsCubit extends Cubit<TopItemsState> with SafeCubit {
 
   final String restaurantId;
 
-  void getAllItems() async {
+  Future<void> getAllItems({bool forceRefresh = false}) async {
     safeEmit(TopItemsLoadingState());
 
-    var res = await _repo.getAllItems(restaurantId: restaurantId);
+    var res = await _repo.getAllItems(
+      restaurantId: restaurantId,
+      forceRefresh: forceRefresh,
+    );
 
     res.fold(
       (l) => safeEmit(TopItemsErrorState(message: l.message)),
