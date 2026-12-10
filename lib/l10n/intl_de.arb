@@ -530,5 +530,7 @@
     "cartShortLabel": "{count} Warenkorb",
     "favoritesShortLabel": "{count} Fav.",
     "failedToLoadAnalytics": "Analysen konnten nicht geladen werden",
-    "noAnalyticsActivity": "Keine Aktivitäten in diesem Zeitraum erfasst"
+    "noAnalyticsActivity": "Keine Aktivitäten in diesem Zeitraum erfasst",
+    "saveFailed": "Speichern fehlgeschlagen",
+    "qrSaveErrorDescription": "Beim Speichern des QR-Codes in Ihrer Galerie ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
 }

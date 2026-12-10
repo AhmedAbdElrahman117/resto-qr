@@ -859,6 +859,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "qrPrintErrorDescription": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ أثناء محاولة طباعة رمز QR. يرجى المحاولة مرة أخرى.",
     ),
+    "qrSaveErrorDescription": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ أثناء محاولة حفظ رمز QR في المعرض. يرجى المحاولة مرة أخرى.",
+    ),
     "qrScanNotificationsDescription": MessageLookupByLibrary.simpleMessage(
       "استقبل إشعارات عند قيام شخص بمسح رمز QR الخاص بك",
     ),
@@ -936,6 +939,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveDataFailed": MessageLookupByLibrary.simpleMessage(
       "حدثت مشكلة أثناء حفظ بياناتك.",
     ),
+    "saveFailed": MessageLookupByLibrary.simpleMessage("فشل الحفظ"),
     "saveItem": MessageLookupByLibrary.simpleMessage("حفظ الصنف"),
     "saveOffer": MessageLookupByLibrary.simpleMessage("حفظ العرض"),
     "saveToGallery": MessageLookupByLibrary.simpleMessage("حفظ في المعرض"),

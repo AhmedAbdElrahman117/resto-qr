@@ -910,6 +910,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "qrPrintErrorDescription": MessageLookupByLibrary.simpleMessage(
       "Beim Drucken des QR-Codes ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
     ),
+    "qrSaveErrorDescription": MessageLookupByLibrary.simpleMessage(
+      "Beim Speichern des QR-Codes in Ihrer Galerie ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+    ),
     "qrScanNotificationsDescription": MessageLookupByLibrary.simpleMessage(
       "Erhalten Sie Benachrichtigungen, wenn jemand Ihren QR-Code scannt",
     ),
@@ -996,6 +999,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveChanges": MessageLookupByLibrary.simpleMessage("Änderungen speichern"),
     "saveDataFailed": MessageLookupByLibrary.simpleMessage(
       "Beim Speichern Ihrer Daten ist ein Problem aufgetreten.",
+    ),
+    "saveFailed": MessageLookupByLibrary.simpleMessage(
+      "Speichern fehlgeschlagen",
     ),
     "saveItem": MessageLookupByLibrary.simpleMessage("Artikel speichern"),
     "saveOffer": MessageLookupByLibrary.simpleMessage("Angebot speichern"),

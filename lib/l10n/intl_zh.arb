@@ -530,5 +530,7 @@
     "cartShortLabel": "{count} 加购",
     "favoritesShortLabel": "{count} 收藏",
     "failedToLoadAnalytics": "加载分析数据失败",
-    "noAnalyticsActivity": "该时间段内暂无记录的活动"
+    "noAnalyticsActivity": "该时间段内暂无记录的活动",
+    "saveFailed": "保存失败",
+    "qrSaveErrorDescription": "尝试将二维码保存到相册时发生错误。请重试。"
 }

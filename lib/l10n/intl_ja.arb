@@ -530,5 +530,7 @@
     "cartShortLabel": "{count} カート",
     "favoritesShortLabel": "{count} お気に入り",
     "failedToLoadAnalytics": "分析データの読み込みに失敗しました",
-    "noAnalyticsActivity": "この期間のアクティビティはまだありません"
+    "noAnalyticsActivity": "この期間のアクティビティはまだありません",
+    "saveFailed": "保存に失敗しました",
+    "qrSaveErrorDescription": "QRコードをギャラリーに保存中にエラーが発生しました。もう一度お試しください。"
 }

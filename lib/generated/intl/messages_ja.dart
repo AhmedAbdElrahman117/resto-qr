@@ -721,6 +721,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "qrPrintErrorDescription": MessageLookupByLibrary.simpleMessage(
       "QRコードの印刷中にエラーが発生しました。もう一度お試しください。",
     ),
+    "qrSaveErrorDescription": MessageLookupByLibrary.simpleMessage(
+      "QRコードをギャラリーに保存中にエラーが発生しました。もう一度お試しください。",
+    ),
     "qrScanNotificationsDescription": MessageLookupByLibrary.simpleMessage(
       "誰かがQRコードをスキャンしたときに通知を受け取ります",
     ),
@@ -788,6 +791,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveDataFailed": MessageLookupByLibrary.simpleMessage(
       "データの保存中に問題が発生しました。",
     ),
+    "saveFailed": MessageLookupByLibrary.simpleMessage("保存に失敗しました"),
     "saveItem": MessageLookupByLibrary.simpleMessage("商品を保存"),
     "saveOffer": MessageLookupByLibrary.simpleMessage("オファーを保存"),
     "saveToGallery": MessageLookupByLibrary.simpleMessage("ギャラリーに保存"),

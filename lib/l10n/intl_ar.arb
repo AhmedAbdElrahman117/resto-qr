@@ -530,5 +530,7 @@
     "cartShortLabel": "{count} سلة",
     "favoritesShortLabel": "{count} مفضلة",
     "failedToLoadAnalytics": "فشل تحميل التحليلات",
-    "noAnalyticsActivity": "لا توجد تفاعلات مسجلة لهذه الفترة بعد"
+    "noAnalyticsActivity": "لا توجد تفاعلات مسجلة لهذه الفترة بعد",
+    "saveFailed": "فشل الحفظ",
+    "qrSaveErrorDescription": "حدث خطأ أثناء محاولة حفظ رمز QR في المعرض. يرجى المحاولة مرة أخرى."
 }

@@ -227,10 +227,9 @@ class _QrCodePageState extends State<QrCodePage> {
         description: l10n.savedToGalleryDescription,
       );
     } else if (state is QrCodeSaveError) {
-      //TODO: Add error description for save error
       Toast().showError(
         title: l10n.error,
-        description: '',
+        description: l10n.qrSaveErrorDescription,
       );
     } else if (state is QrCodePrintError) {
       Toast().showError(

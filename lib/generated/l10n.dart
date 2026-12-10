@@ -4509,6 +4509,21 @@ class S {
       args: [],
     );
   }
+
+  /// `Save Failed`
+  String get saveFailed {
+    return Intl.message('Save Failed', name: 'saveFailed', desc: '', args: []);
+  }
+
+  /// `An error occurred while trying to save the QR code to your gallery. Please try again.`
+  String get qrSaveErrorDescription {
+    return Intl.message(
+      'An error occurred while trying to save the QR code to your gallery. Please try again.',
+      name: 'qrSaveErrorDescription',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

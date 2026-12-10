@@ -530,5 +530,7 @@
     "cartShortLabel": "{count} panier",
     "favoritesShortLabel": "{count} fav",
     "failedToLoadAnalytics": "Échec du chargement des analyses",
-    "noAnalyticsActivity": "Aucune activité enregistrée pour cette période"
+    "noAnalyticsActivity": "Aucune activité enregistrée pour cette période",
+    "saveFailed": "Échec de l'enregistrement",
+    "qrSaveErrorDescription": "Une erreur s'est produite lors de l'enregistrement du code QR dans votre galerie. Veuillez réessayer."
 }

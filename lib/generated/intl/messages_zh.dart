@@ -635,6 +635,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "qrPrintErrorDescription": MessageLookupByLibrary.simpleMessage(
       "打印二维码时发生错误。请重试。",
     ),
+    "qrSaveErrorDescription": MessageLookupByLibrary.simpleMessage(
+      "尝试将二维码保存到相册时发生错误。请重试。",
+    ),
     "qrScanNotificationsDescription": MessageLookupByLibrary.simpleMessage(
       "有人扫描二维码时接收通知",
     ),
@@ -692,6 +695,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveCategory": MessageLookupByLibrary.simpleMessage("保存分类"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("保存更改"),
     "saveDataFailed": MessageLookupByLibrary.simpleMessage("保存数据时遇到问题。"),
+    "saveFailed": MessageLookupByLibrary.simpleMessage("保存失败"),
     "saveItem": MessageLookupByLibrary.simpleMessage("保存商品"),
     "saveOffer": MessageLookupByLibrary.simpleMessage("保存优惠"),
     "saveToGallery": MessageLookupByLibrary.simpleMessage("保存到图库"),
