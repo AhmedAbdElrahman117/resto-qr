@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Core/Widgets/custom_slider.dart';
 import 'package:resto_qr/Core/Widgets/custom_switch_tile.dart';
@@ -52,27 +53,32 @@ class _CardRadiusPreviewState extends State<CardRadiusPreview> {
           );
         },
       ),
-      body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        padding: const .symmetric(vertical: 24, horizontal: 16),
-        child: Column(
-          crossAxisAlignment: .start,
-          children: [
-            Text(l10n.preview, style: AppText().semiBold16(context)),
+      body: ResponsiveConstrainedBody(
+        maxWidth: 680,
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: .symmetric(
+            vertical: Responsive.spacing(context, 24),
+            horizontal: Responsive.horizontalPadding(context),
+          ),
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(l10n.preview, style: AppText().semiBold16(context)),
 
-            const SizedBox(height: 4),
+              const SizedBox(height: 4),
 
-            Text(
-              l10n.cardRadiusPreviewDescription,
-              style: AppText().caption(context),
-            ),
+              Text(
+                l10n.cardRadiusPreviewDescription,
+                style: AppText().caption(context),
+              ),
 
-            const SizedBox(height: 12),
+              SizedBox(height: Responsive.spacing(context, 12)),
 
-            CustomContainer(
-              padding: const .all(20),
-              width: .infinity,
-              height: 200,
+              CustomContainer(
+                padding: .all(Responsive.w(context, 20, min: 14, max: 24)),
+                width: .infinity,
+                height: Responsive.w(context, 190, min: 150, max: 230),
               child: ListenableBuilder(
                 listenable: Listenable.merge([
                   _currentRadius,
@@ -142,8 +148,9 @@ class _CardRadiusPreviewState extends State<CardRadiusPreview> {
               ),
             ),
 
-            const SizedBox(height: 32),
-          ],
+              SizedBox(height: Responsive.spacing(context, 32)),
+            ],
+          ),
         ),
       ),
     );
@@ -192,7 +199,14 @@ class _CardRadiusPreviewState extends State<CardRadiusPreview> {
       children: [
         Row(
           children: [
-            Text(title, style: AppText().semiBold16(context)),
+            Flexible(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: .ellipsis,
+                style: AppText().semiBold16(context),
+              ),
+            ),
             if (badge != null) ...[
               const SizedBox(width: 8),
               Container(

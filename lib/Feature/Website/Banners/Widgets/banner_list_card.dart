@@ -9,6 +9,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/universal_image.dart';
 import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_cubit.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
@@ -63,10 +64,13 @@ class _BannerListCardState extends State<BannerListCard> {
     final expiresAt = widget.banner.expiresAt;
     final isExpired = expiresAt != null && expiresAt.isBefore(DateTime.now());
 
+    final previewHeight = Responsive.w(context, 180, min: 145, max: 220);
+    final cardPad = Responsive.w(context, 14, min: 10, max: 18);
+
     return Container(
       decoration: BoxDecoration(
         color: theme.fillColor(context),
-        borderRadius: .circular(16),
+        borderRadius: .circular(Responsive.radius(context, 16)),
         border: .all(
           color: theme.borderColor(context),
           width: 1.5,
@@ -78,7 +82,7 @@ class _BannerListCardState extends State<BannerListCard> {
         children: [
           SizedBox(
             width: .infinity,
-            height: 185,
+            height: previewHeight,
             child: Stack(
               fit: .expand,
               children: [
@@ -142,7 +146,7 @@ class _BannerListCardState extends State<BannerListCard> {
 
           // Details + Action Bar
           Padding(
-            padding: const .all(14),
+            padding: .all(cardPad),
             child: Column(
               crossAxisAlignment: .start,
               children: [

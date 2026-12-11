@@ -9,6 +9,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/native_toast.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Utils/toast.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
@@ -70,23 +71,27 @@ class _QrCodePageState extends State<QrCodePage> {
         .restaurantName
         .trim();
 
+    final hPad = Responsive.horizontalPadding(context);
+
     return BlocListener<QrCodeCubit, QrCodeState>(
       listener: _listener,
       child: Scaffold(
-        body: CustomScrollView(
-          physics: const BouncingScrollPhysics(),
-          slivers: [
-            SliverAppBar(
-              title: Text(l10n.qrCode),
-              centerTitle: true,
-              floating: true,
-              snap: true,
-            ),
+        body: ResponsiveConstrainedBody(
+          maxWidth: 680,
+          child: CustomScrollView(
+            physics: const BouncingScrollPhysics(),
+            slivers: [
+              SliverAppBar(
+                title: Text(l10n.qrCode),
+                centerTitle: true,
+                floating: true,
+                snap: true,
+              ),
 
-            const SliverSizedBox(height: 16),
+              SliverSizedBox(height: Responsive.spacing(context, 16)),
 
-            SliverPadding(
-              padding: const .symmetric(horizontal: 16),
+              SliverPadding(
+                padding: .symmetric(horizontal: hPad),
               sliver: SliverMainAxisGroup(
                 slivers: [
                   SliverToBoxAdapter(
@@ -209,11 +214,12 @@ class _QrCodePageState extends State<QrCodePage> {
                     ),
                   ),
 
-                  const SliverSizedBox(height: 32),
+                  SliverSizedBox(height: Responsive.spacing(context, 32)),
                 ],
               ),
             ),
           ],
+        ),
         ),
       ),
     );
@@ -272,29 +278,33 @@ class _QrShowcaseCard extends StatelessWidget {
     final constants = AppConstants();
     final isDark = theme.isDark(context);
 
+    final cardPad = Responsive.w(context, 20, min: 14, max: 24);
+    final headerIconBox = Responsive.w(context, 38, min: 32, max: 44);
+    final qrFramePad = Responsive.w(context, 14, min: 10, max: 18);
+
     return CustomContainer(
-      padding: const .all(20),
-      borderRadius: 20,
+      padding: .all(cardPad),
+      borderRadius: Responsive.radius(context, 20),
       child: Column(
         children: [
           Row(
             children: [
               Container(
-                width: 38,
-                height: 38,
+                width: headerIconBox,
+                height: headerIconBox,
                 decoration: BoxDecoration(
                   color: constants.neonBlue.withValues(
                     alpha: isDark ? 0.18 : 0.12,
                   ),
-                  borderRadius: .circular(10),
+                  borderRadius: .circular(Responsive.radius(context, 10)),
                 ),
                 child: Icon(
                   Icons.qr_code_2_rounded,
                   color: constants.neonBlue,
-                  size: 22,
+                  size: Responsive.icon(context, 22, min: 18, max: 26),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: Responsive.spacing(context, 12)),
               Expanded(
                 child: Text(
                   restaurantName.isNotEmpty ? restaurantName : l10n.myMenu,
@@ -303,9 +313,12 @@ class _QrShowcaseCard extends StatelessWidget {
                   style: AppText().bold18(context),
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: Responsive.spacing(context, 8)),
               Container(
-                padding: const .symmetric(horizontal: 10, vertical: 5),
+                padding: .symmetric(
+                  horizontal: Responsive.w(context, 10, min: 8, max: 12),
+                  vertical: Responsive.w(context, 5, min: 4, max: 6),
+                ),
                 decoration: BoxDecoration(
                   color: constants.successColor.withValues(
                     alpha: isDark ? 0.18 : 0.12,
@@ -339,12 +352,12 @@ class _QrShowcaseCard extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: 22),
+          SizedBox(height: Responsive.spacing(context, 22)),
 
           Container(
-            padding: const .all(14),
+            padding: .all(qrFramePad),
             decoration: BoxDecoration(
-              borderRadius: .circular(22),
+              borderRadius: .circular(Responsive.radius(context, 22)),
               gradient: LinearGradient(
                 begin: .topLeft,
                 end: .bottomRight,
@@ -507,38 +520,44 @@ class _QuickActionTile extends StatelessWidget {
     final constants = AppConstants();
     final isDark = theme.isDark(context);
 
+    final iconBox = Responsive.w(context, 40, min: 34, max: 46);
+    final tileRadius = Responsive.radius(context, 14);
+
     return Opacity(
       opacity: enabled ? 1 : 0.55,
       child: Material(
         color: theme.fillColor(context),
         shape: RoundedRectangleBorder(
-          borderRadius: .circular(14),
+          borderRadius: .circular(tileRadius),
           side: BorderSide(
             color: theme.borderColor(context),
             width: 1.5,
           ),
         ),
         child: InkWell(
-          borderRadius: .circular(14),
+          borderRadius: .circular(tileRadius),
           onTap: enabled ? onTap : null,
           child: Padding(
-            padding: const .symmetric(vertical: 14, horizontal: 8),
+            padding: .symmetric(
+              vertical: Responsive.w(context, 14, min: 10, max: 16),
+              horizontal: Responsive.w(context, 8, min: 6, max: 12),
+            ),
             child: Column(
               mainAxisSize: .min,
-              spacing: 8,
+              spacing: Responsive.spacing(context, 8),
               children: [
                 Container(
-                  width: 40,
-                  height: 40,
+                  width: iconBox,
+                  height: iconBox,
                   decoration: BoxDecoration(
                     color: constants.neonBlue.withValues(
                       alpha: isDark ? 0.18 : 0.12,
                     ),
-                    borderRadius: .circular(12),
+                    borderRadius: .circular(Responsive.radius(context, 12)),
                   ),
                   child: Icon(
                     icon,
-                    size: 20,
+                    size: Responsive.icon(context, 20, min: 17, max: 23),
                     color: constants.neonBlue,
                   ),
                 ),

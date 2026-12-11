@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Cubit/app_cubit.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/info_box.dart';
 import 'package:resto_qr/Core/Widgets/sliver_sized_box.dart';
 import 'package:resto_qr/Feature/Settings/Widgets/notification_toggle.dart';
@@ -13,21 +14,24 @@ class NotificationSettingsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final hPad = Responsive.horizontalPadding(context);
     return Scaffold(
-      body: CustomScrollView(
-        physics: const BouncingScrollPhysics(),
-        slivers: [
-          SliverAppBar(
-            title: Text(l10n.notificationSettings),
-            centerTitle: true,
-            floating: true,
-            snap: true,
-          ),
+      body: ResponsiveConstrainedBody(
+        maxWidth: 720,
+        child: CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            SliverAppBar(
+              title: Text(l10n.notificationSettings),
+              centerTitle: true,
+              floating: true,
+              snap: true,
+            ),
 
-          const SliverSizedBox(height: 16),
+            SliverSizedBox(height: Responsive.spacing(context, 16)),
 
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            SliverPadding(
+              padding: .symmetric(horizontal: hPad),
             sliver: SliverMainAxisGroup(
               slivers: [
                 SliverToBoxAdapter(
@@ -112,11 +116,12 @@ class NotificationSettingsView extends StatelessWidget {
                   ),
                 ),
 
-                const SliverSizedBox(height: 32),
+                SliverSizedBox(height: Responsive.spacing(context, 32)),
               ],
             ),
           ),
         ],
+      ),
       ),
     );
   }

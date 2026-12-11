@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Core/Widgets/loading_scaffold.dart';
 import 'package:resto_qr/Feature/Website/View%20Model/website_cubit.dart';
@@ -41,58 +42,69 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
           );
         },
       ),
-      body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        padding: const .symmetric(vertical: 24, horizontal: 16),
-        child: Column(
-          crossAxisAlignment: .start,
-          children: [
-            Text(l10n.preview, style: AppText().semiBold16(context)),
+      body: ResponsiveConstrainedBody(
+        maxWidth: 680,
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: .symmetric(
+            vertical: Responsive.spacing(context, 24),
+            horizontal: Responsive.horizontalPadding(context),
+          ),
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(l10n.preview, style: AppText().semiBold16(context)),
 
-            const SizedBox(height: 4),
+              const SizedBox(height: 4),
 
-            Text(
-              l10n.backgroundColorPreviewDescription,
-              style: AppText().caption(context),
-            ),
+              Text(
+                l10n.backgroundColorPreviewDescription,
+                style: AppText().caption(context),
+              ),
 
-            const SizedBox(height: 12),
+              SizedBox(height: Responsive.spacing(context, 12)),
 
-            ValueListenableBuilder(
-              valueListenable: _currentColor,
-              builder: (context, color, _) {
-                return previewBox(color, context);
-              },
-            ),
+              ValueListenableBuilder(
+                valueListenable: _currentColor,
+                builder: (context, color, _) {
+                  return previewBox(color, context);
+                },
+              ),
 
-            const SizedBox(height: 32),
+              SizedBox(height: Responsive.spacing(context, 28)),
 
-            Row(
-              children: [
-                Text(l10n.pickAColor, style: AppText().semiBold16(context)),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.pickAColor,
+                      maxLines: 1,
+                      overflow: .ellipsis,
+                      style: AppText().semiBold16(context),
+                    ),
+                  ),
 
-                const Spacer(),
+                  ValueListenableBuilder(
+                    valueListenable: _currentColor,
+                    builder: (context, color, _) {
+                      return colorCirclePreview(color, context);
+                    },
+                  ),
+                ],
+              ),
 
-                ValueListenableBuilder(
-                  valueListenable: _currentColor,
-                  builder: (context, color, _) {
-                    return colorCirclePreview(color);
-                  },
-                ),
-              ],
-            ),
+              const SizedBox(height: 4),
 
-            const SizedBox(height: 4),
+              Text(
+                l10n.chooseBackgroundColor,
+                style: AppText().caption(context),
+              ),
 
-            Text(
-              l10n.chooseBackgroundColor,
-              style: AppText().caption(context),
-            ),
+              SizedBox(height: Responsive.spacing(context, 12)),
 
-            const SizedBox(height: 12),
-
-            ColorPaletteWidget(primaryColor: _currentColor),
-          ],
+              ColorPaletteWidget(primaryColor: _currentColor),
+            ],
+          ),
         ),
       ),
     );
@@ -101,13 +113,13 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
   CustomContainer previewBox(Color color, BuildContext context) {
     return CustomContainer(
       color: color,
-      padding: const .all(20),
+      padding: .all(Responsive.w(context, 20, min: 14, max: 24)),
       width: .infinity,
       child: Skeletonizer(
         enabled: true,
         child: Column(
           mainAxisSize: .min,
-          spacing: 10,
+          spacing: Responsive.spacing(context, 10),
           crossAxisAlignment: .start,
           mainAxisAlignment: .spaceEvenly,
           children: List.generate(
@@ -122,10 +134,11 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
     );
   }
 
-  Container colorCirclePreview(Color color) {
+  Container colorCirclePreview(Color color, BuildContext context) {
+    final size = Responsive.w(context, 24, min: 20, max: 28);
     return Container(
-      width: 24,
-      height: 24,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
         color: color,
         shape: .circle,

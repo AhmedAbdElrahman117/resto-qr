@@ -8,6 +8,7 @@ import 'package:resto_qr/Core/Utils/app_dialogs.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/universal_image.dart';
 import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_cubit.dart';
 import 'package:resto_qr/Feature/Menu/Models/category_model.dart';
@@ -80,7 +81,7 @@ class CategoryCard extends StatelessWidget {
                       ),
                     ),
               child: Padding(
-                padding: const .all(16),
+                padding: .all(Responsive.spacing(context, 14)),
                 child: Column(
                   children: [
                     _itemDetails(context),
@@ -91,7 +92,7 @@ class CategoryCard extends StatelessWidget {
                         children: [
                           Divider(
                             color: AppTheme().borderColor(context),
-                            height: 28,
+                            height: Responsive.h(context, 24, min: 18, max: 28),
                           ),
 
                           _itemControls(context),
@@ -109,19 +110,20 @@ class CategoryCard extends StatelessWidget {
   }
 
   Widget _itemDetails(BuildContext context) {
+    final thumbSize = Responsive.w(context, 56, min: 46, max: 66);
     return Row(
       children: [
         Container(
-          width: 60,
-          height: 60,
-          padding: const .all(12),
+          width: thumbSize,
+          height: thumbSize,
+          padding: .all(Responsive.spacing(context, 10)),
           decoration: BoxDecoration(
             color: AppConstants().neonBlue.withValues(alpha: 0.12),
-            borderRadius: .circular(12),
+            borderRadius: .circular(Responsive.radius(context, 12)),
           ),
           child: UniversalImage(source: category.imageURL ?? 'http'),
         ),
-        const SizedBox(width: 20),
+        SizedBox(width: Responsive.spacing(context, 16)),
         Expanded(
           child: Column(
             spacing: 4,

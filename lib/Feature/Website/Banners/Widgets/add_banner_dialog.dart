@@ -5,6 +5,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_dialog.dart';
 import 'package:resto_qr/Core/Widgets/custom_switch_tile.dart';
 import 'package:resto_qr/Core/Widgets/full_width_button.dart';
@@ -135,7 +136,7 @@ class _AddBannerDialogState extends State<AddBannerDialog> {
           }
         },
         child: CustomDialog(
-          padding: const .all(20),
+          padding: .all(Responsive.w(context, 20, min: 14, max: 24)),
           child: Form(
             key: _formKey,
             child: SingleChildScrollView(
@@ -146,11 +147,15 @@ class _AddBannerDialogState extends State<AddBannerDialog> {
                   Row(
                     mainAxisAlignment: .spaceBetween,
                     children: [
-                      Text(
-                        widget.currentBanner == null
-                            ? l10n.addNewBanner
-                            : l10n.editBanner,
-                        style: AppText().bold20(context),
+                      Expanded(
+                        child: Text(
+                          widget.currentBanner == null
+                              ? l10n.addNewBanner
+                              : l10n.editBanner,
+                          maxLines: 1,
+                          overflow: .ellipsis,
+                          style: AppText().bold20(context),
+                        ),
                       ),
 
                       CloseButton(
@@ -158,7 +163,7 @@ class _AddBannerDialogState extends State<AddBannerDialog> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: Responsive.spacing(context, 16)),
 
                   PickImageButton(
                     title: l10n.uploadBannerImage,
@@ -348,6 +353,7 @@ class _AddBannerDialogState extends State<AddBannerDialog> {
   ) {
     return DropdownButtonFormField<String>(
       initialValue: selectedItemValue,
+      isExpanded: true,
       dropdownColor: AppTheme().primaryBackground(
         context,
       ),

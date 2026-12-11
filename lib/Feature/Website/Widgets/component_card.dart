@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/universal_image.dart';
 import 'package:resto_qr/Feature/Website/Models/component_model.dart';
 import 'package:resto_qr/Feature/Website/View%20Model/website_cubit.dart';
@@ -19,6 +20,9 @@ class ComponentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final iconBox = Responsive.w(context, 56, min: 44, max: 64);
+    final radius = Responsive.radius(context, 12);
+
     return ListTile(
       onTap: () {
         var bloc = context.read<WebsiteCubit>();
@@ -28,9 +32,12 @@ class ComponentCard extends StatelessWidget {
         );
       },
       tileColor: AppTheme().fillColor(context),
-      contentPadding: const .symmetric(vertical: 8, horizontal: 16),
+      contentPadding: .symmetric(
+        vertical: Responsive.w(context, 8, min: 6, max: 12),
+        horizontal: Responsive.w(context, 14, min: 10, max: 18),
+      ),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: .circular(radius),
         side: BorderSide(
           color: AppTheme().borderColor(context),
           width: 2,
@@ -38,12 +45,12 @@ class ComponentCard extends StatelessWidget {
       ),
       leading: Skeleton.leaf(
         child: Container(
-          width: 60,
-          height: 60,
-          padding: const .all(12),
+          width: iconBox,
+          height: iconBox,
+          padding: .all(Responsive.w(context, 11, min: 8, max: 14)),
           decoration: BoxDecoration(
             color: AppConstants().neonBlue.withValues(alpha: 0.15),
-            borderRadius: .circular(12),
+            borderRadius: .circular(radius),
           ),
           child: UniversalImage(
             source: component.image,
@@ -62,6 +69,7 @@ class ComponentCard extends StatelessWidget {
       trailing: Icon(
         Icons.arrow_forward_ios_rounded,
         color: AppConstants().neonBlue,
+        size: Responsive.icon(context, 18, min: 15, max: 22),
       ),
     );
   }

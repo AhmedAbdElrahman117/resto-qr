@@ -3,6 +3,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 
 class FontStyleOption extends StatelessWidget {
   const FontStyleOption({
@@ -22,8 +23,12 @@ class FontStyleOption extends StatelessWidget {
       value: titleAndValue,
       activeColor: AppConstants().neonBlue,
       tileColor: AppTheme().fillColor(context),
+      contentPadding: .symmetric(
+        horizontal: Responsive.w(context, 12, min: 8, max: 16),
+        vertical: Responsive.w(context, 4, min: 2, max: 6),
+      ),
       shape: RoundedRectangleBorder(
-        borderRadius: .circular(12),
+        borderRadius: .circular(Responsive.radius(context, 12)),
         side: BorderSide(
           color: AppTheme().borderColor(context),
           width: 2,

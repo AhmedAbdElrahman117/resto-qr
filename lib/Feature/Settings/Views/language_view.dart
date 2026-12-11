@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Cubit/app_cubit.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/sliver_sized_box.dart';
 import 'package:resto_qr/Feature/Settings/Models/language_model.dart';
 import 'package:resto_qr/Feature/Settings/Widgets/language_option_tile.dart';
@@ -33,63 +34,69 @@ class _LanguageViewState extends State<LanguageView> {
       (cubit) => cubit.state.languageCode,
     );
 
+    final hPad = Responsive.horizontalPadding(context);
+
     return Scaffold(
-      body: RadioGroup<String>(
-        onChanged: (value) {
-          context.read<AppCubit>().changeLanguage(
-            languageCode: value!,
-            languageName: _languages.firstWhere((e) => e.code == value).name,
-          );
-        },
-        groupValue: currentLanguage,
-        child: CustomScrollView(
-          physics: const BouncingScrollPhysics(),
-          slivers: [
-            SliverAppBar(
-              title: Text(l10n.language),
-              centerTitle: true,
-              floating: true,
-              snap: true,
-            ),
-
-            SliverPadding(
-              padding: const .symmetric(horizontal: 16),
-              sliver: SliverMainAxisGroup(
-                slivers: [
-                  const SliverSizedBox(height: 16),
-
-                  SliverToBoxAdapter(
-                    child: Text(
-                      AppLocalization.of(context).preferedLanguage,
-                      style: AppText().semiBold18(context),
-                    ),
-                  ),
-
-                  const SliverSizedBox(height: 4),
-
-                  SliverToBoxAdapter(
-                    child: Text(
-                      AppLocalization.of(context).preferedLanguageDescription,
-                      style: AppText().caption(context),
-                    ),
-                  ),
-
-                  const SliverSizedBox(height: 16),
-
-                  SliverList.separated(
-                    itemCount: _languages.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 12),
-                    itemBuilder: (context, index) => LanguageOptionTile(
-                      language: _languages[index],
-                      groupValue: currentLanguage,
-                    ),
-                  ),
-
-                  const SliverSizedBox(height: 32),
-                ],
+      body: ResponsiveConstrainedBody(
+        maxWidth: 720,
+        child: RadioGroup<String>(
+          onChanged: (value) {
+            context.read<AppCubit>().changeLanguage(
+              languageCode: value!,
+              languageName: _languages.firstWhere((e) => e.code == value).name,
+            );
+          },
+          groupValue: currentLanguage,
+          child: CustomScrollView(
+            physics: const BouncingScrollPhysics(),
+            slivers: [
+              SliverAppBar(
+                title: Text(l10n.language),
+                centerTitle: true,
+                floating: true,
+                snap: true,
               ),
-            ),
-          ],
+
+              SliverPadding(
+                padding: .symmetric(horizontal: hPad),
+                sliver: SliverMainAxisGroup(
+                  slivers: [
+                    SliverSizedBox(height: Responsive.spacing(context, 16)),
+
+                    SliverToBoxAdapter(
+                      child: Text(
+                        AppLocalization.of(context).preferedLanguage,
+                        style: AppText().semiBold18(context),
+                      ),
+                    ),
+
+                    const SliverSizedBox(height: 4),
+
+                    SliverToBoxAdapter(
+                      child: Text(
+                        AppLocalization.of(context).preferedLanguageDescription,
+                        style: AppText().caption(context),
+                      ),
+                    ),
+
+                    SliverSizedBox(height: Responsive.spacing(context, 16)),
+
+                    SliverList.separated(
+                      itemCount: _languages.length,
+                      separatorBuilder: (_, _) =>
+                          SizedBox(height: Responsive.spacing(context, 12)),
+                      itemBuilder: (context, index) => LanguageOptionTile(
+                        language: _languages[index],
+                        groupValue: currentLanguage,
+                      ),
+                    ),
+
+                    SliverSizedBox(height: Responsive.spacing(context, 32)),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

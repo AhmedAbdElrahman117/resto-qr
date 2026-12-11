@@ -8,6 +8,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Core/Widgets/custom_text_field.dart';
 import 'package:resto_qr/Core/Widgets/full_width_button.dart';
@@ -83,6 +84,7 @@ class _AddOfferViewState extends State<AddOfferView>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
     return LoadingScaffold<OfferCubit, OfferStates>(
       body: BlocListener<OfferCubit, OfferStates>(
         listener: (context, state) {
@@ -92,25 +94,29 @@ class _AddOfferViewState extends State<AddOfferView>
         },
         child: Form(
           key: formKey,
-          child: CustomScrollView(
-            controller: _scrollController,
-            physics: const BouncingScrollPhysics(),
-            slivers: [
-              SliverAppBar(
-                title: Text(
-                  widget.currentOffer == null
-                      ? l10n.addNewOffer
-                      : l10n.editOffer,
+          child: ResponsiveConstrainedBody(
+            maxWidth: 680,
+            child: CustomScrollView(
+              controller: _scrollController,
+              physics: const BouncingScrollPhysics(),
+              slivers: [
+                SliverAppBar(
+                  title: Text(
+                    widget.currentOffer == null
+                        ? l10n.addNewOffer
+                        : l10n.editOffer,
+                  ),
+                  centerTitle: true,
+                  floating: true,
+                  snap: true,
                 ),
-                centerTitle: true,
-                floating: true,
-                snap: true,
-              ),
 
-              const SliverSizedBox(height: 16),
+                SliverSizedBox(
+                  height: Responsive.h(context, 16, min: 12, max: 20),
+                ),
 
-              SliverPadding(
-                padding: const .symmetric(horizontal: 16),
+                SliverPadding(
+                  padding: .symmetric(horizontal: hPad),
                 sliver: SliverMainAxisGroup(
                   slivers: [
                     SliverToBoxAdapter(
@@ -252,79 +258,88 @@ class _AddOfferViewState extends State<AddOfferView>
                               ? AppLocalization.current.addAtLeastOneItem
                               : null;
                         },
-                        builder: (field) => GestureDetector(
-                          onTap: () async {
-                            var res = await AppDialogs()
-                                .showDialog<List<ItemModel>>(
-                                  context: context,
-                                  child: BlocProvider.value(
-                                    value: context.read<OfferCubit>(),
-                                    child: AddOfferItemDialog(
-                                      initialItems:
-                                          widget.currentOffer?.items ??
-                                          offerItems.value,
-                                    ),
-                                  ),
-                                );
-
-                            offerItems.value = res != null && res.isNotEmpty
-                                ? List.from(res)
-                                : null;
-
-                            field.didChange(offerItems.value);
-                            field.validate();
-                          },
-                          child: CustomContainer(
-                            borderRadius: 12,
-                            padding: const .symmetric(
-                              horizontal: 16,
-                              vertical: 12,
-                            ),
-                            borderColor: field.hasError
-                                ? AppConstants().errorRed
-                                : null,
-                            child: ValueListenableBuilder(
-                              valueListenable: offerItems,
-                              builder: (context, value, child) {
-                                return Row(
-                                  spacing: 16,
-                                  children: [
-                                    Icon(
-                                      value == null
-                                          ? Icons.add_rounded
-                                          : Icons.edit_rounded,
-                                    ),
-                                    Text(
-                                      value == null
-                                          ? AppLocalization.current.addItems
-                                          : '${AppLocalization.formatNumber(value.length)} ${AppLocalization.current.items}',
-                                      style: AppText().semiBold14(context),
-                                    ),
-
-                                    // Explicitly draw the error text if validation fails
-                                    if (field.hasError) ...[
-                                      const SizedBox(height: 6),
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                          left: 12,
-                                        ),
-                                        child: Text(
-                                          field.errorText!,
-                                          style: AppText()
-                                              .caption(context)
-                                              .copyWith(
-                                                color: Theme.of(
-                                                  context,
-                                                ).colorScheme.error,
-                                              ),
+                        builder: (field) => Column(
+                          crossAxisAlignment: .start,
+                          mainAxisSize: .min,
+                          children: [
+                            GestureDetector(
+                              onTap: () async {
+                                var res = await AppDialogs()
+                                    .showDialog<List<ItemModel>>(
+                                      context: context,
+                                      child: BlocProvider.value(
+                                        value: context.read<OfferCubit>(),
+                                        child: AddOfferItemDialog(
+                                          initialItems:
+                                              widget.currentOffer?.items ??
+                                              offerItems.value,
                                         ),
                                       ),
-                                    ],
-                                  ],
-                                );
+                                    );
+
+                                offerItems.value =
+                                    res != null && res.isNotEmpty
+                                    ? List.from(res)
+                                    : null;
+
+                                field.didChange(offerItems.value);
+                                field.validate();
                               },
+                              child: CustomContainer(
+                                borderRadius: Responsive.radius(context, 12),
+                                padding: .symmetric(
+                                  horizontal: Responsive.spacing(context, 16),
+                                  vertical: Responsive.spacing(context, 12),
+                                ),
+                                borderColor: field.hasError
+                                    ? AppConstants().errorRed
+                                    : null,
+                                child: ValueListenableBuilder(
+                                  valueListenable: offerItems,
+                                  builder: (context, value, child) {
+                                    return Row(
+                                      spacing: Responsive.spacing(context, 14),
+                                      children: [
+                                        Icon(
+                                          value == null
+                                              ? Icons.add_rounded
+                                              : Icons.edit_rounded,
+                                          size: Responsive.icon(context, 22),
+                                        ),
+                                        Expanded(
+                                          child: Text(
+                                            value == null
+                                                ? l10n.addItems
+                                                : '${AppLocalization.formatNumber(value.length, context: context)} ${l10n.items}',
+                                            maxLines: 1,
+                                            overflow: .ellipsis,
+                                            style: AppText().semiBold14(
+                                              context,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              ),
                             ),
-                          ),
+                            if (field.hasError) ...[
+                              const SizedBox(height: 6),
+                              Padding(
+                                padding: .symmetric(
+                                  horizontal: Responsive.spacing(context, 12),
+                                ),
+                                child: Text(
+                                  field.errorText!,
+                                  style: AppText().regular12(
+                                    context,
+                                    AppConstants().errorRed,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
                         ),
                       ),
                     ),
@@ -492,7 +507,8 @@ class _AddOfferViewState extends State<AddOfferView>
                   ],
                 ),
               ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

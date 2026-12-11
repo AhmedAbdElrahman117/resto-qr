@@ -37,94 +37,97 @@ class TopItemsView extends StatelessWidget {
 
             SliverPadding(
               padding: .symmetric(horizontal: hPad),
-            sliver: SliverMainAxisGroup(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: Row(
-                    children: [
-                      Text(
-                        l10n.leaderboard,
-                        style: AppText().semiBold18(context),
-                      ),
+              sliver: SliverMainAxisGroup(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Row(
+                      children: [
+                        Text(
+                          l10n.leaderboard,
+                          style: AppText().semiBold18(context),
+                        ),
 
-                      const Spacer(),
+                        const Spacer(),
 
-                      BlocWidget<TopItemsCubit, TopItemsState>(
-                        builder: (context, state) {
-                          int count = state is TopItemsLoadedState
-                              ? state.topItems.length
-                              : 0;
+                        BlocWidget<TopItemsCubit, TopItemsState>(
+                          builder: (context, state) {
+                            int count = state is TopItemsLoadedState
+                                ? state.topItems.length
+                                : 0;
 
-                          return Skeletonizer(
-                            enabled: state is TopItemsLoadingState,
-                            enableSwitchAnimation: true,
-                            child: CounterWidget(count: count),
-                          );
-                        },
-                      ),
-                    ],
+                            return Skeletonizer(
+                              enabled: state is TopItemsLoadingState,
+                              enableSwitchAnimation: true,
+                              child: CounterWidget(count: count),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
-                ),
 
-                const SliverSizedBox(height: 6),
+                  const SliverSizedBox(height: 6),
 
-                SliverToBoxAdapter(
-                  child: Text(
-                    l10n.leaderboardDescription,
-                    style: AppText().caption(context),
+                  SliverToBoxAdapter(
+                    child: Text(
+                      l10n.leaderboardDescription,
+                      style: AppText().caption(context),
+                    ),
                   ),
-                ),
 
-                const SliverSizedBox(height: 16),
+                  const SliverSizedBox(height: 16),
 
-                BlocWidget<TopItemsCubit, TopItemsState>(
-                  isSliver: true,
-                  builder: (context, state) {
-                    if (state is TopItemsEmptyState) {
-                      return SliverFillRemaining(
-                        hasScrollBody: false,
-                        child: EmptyStateWidget(
-                          title: l10n.noItems,
-                          message: l10n.noItemsToDisplay,
+                  BlocWidget<TopItemsCubit, TopItemsState>(
+                    isSliver: true,
+                    builder: (context, state) {
+                      if (state is TopItemsEmptyState) {
+                        return SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: EmptyStateWidget(
+                            title: l10n.noItems,
+                            message: l10n.noItemsToDisplay,
+                          ),
+                        );
+                      } else if (state is TopItemsErrorState) {
+                        return SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: EmptyStateWidget(
+                            title: l10n.error,
+                            message: state.message,
+                            image: Assets.imagesError,
+                          ),
+                        );
+                      }
+
+                      var data = state is TopItemsLoadedState
+                          ? state.topItems
+                          : List.generate(
+                              20,
+                              (index) => EmptyItemModel(),
+                            );
+
+                      return Skeletonizer.sliver(
+                        enabled: state is TopItemsLoadingState,
+                        child: SliverList.separated(
+                          itemCount: data.length,
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: 12),
+                          itemBuilder: (context, index) => TopItemTile(
+                            item: data[index],
+                            rank: '${index + 1}',
+                          ),
                         ),
                       );
-                    } else if (state is TopItemsErrorState) {
-                      return SliverFillRemaining(
-                        hasScrollBody: false,
-                        child: EmptyStateWidget(
-                          title: l10n.error,
-                          message: state.message,
-                          image: Assets.imagesError,
-                        ),
-                      );
-                    }
+                    },
+                  ),
 
-                    var data = state is TopItemsLoadedState
-                        ? state.topItems
-                        : List.generate(
-                            20,
-                            (index) => EmptyItemModel(),
-                          );
-
-                    return Skeletonizer.sliver(
-                      enabled: state is TopItemsLoadingState,
-                      child: SliverList.separated(
-                        itemCount: data.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 12),
-                        itemBuilder: (context, index) => TopItemTile(
-                          item: data[index],
-                          rank: '${index + 1}',
-                        ),
-                      ),
-                    );
-                  },
-                ),
-
-            const SliverSizedBox(height: 32),
+                  const SliverSizedBox(height: 32),
+                ],
+              ),
+            ),
           ],
         ),
       ),
-    ),
     );
   }
 }

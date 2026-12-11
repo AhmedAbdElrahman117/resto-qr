@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_text_field.dart';
 import 'package:resto_qr/Core/Widgets/full_width_button.dart';
 import 'package:resto_qr/Core/Widgets/info_box.dart';
@@ -47,6 +48,7 @@ class _AddCategoryViewState extends State<AddCategoryView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
     return BlocListener<CategoryCubit, CategoryState>(
       listener: (context, state) {
         if (state is CategoryAdded || state is CategoryUpdated) {
@@ -56,22 +58,26 @@ class _AddCategoryViewState extends State<AddCategoryView> {
       child: LoadingScaffold<CategoryCubit, CategoryState>(
         body: Form(
           key: _formKey,
-          child: CustomScrollView(
-            physics: const BouncingScrollPhysics(),
-            slivers: [
-              SliverAppBar(
-                title: Text(
-                  isNewCategory() ? l10n.addCategory : l10n.editCategory,
+          child: ResponsiveConstrainedBody(
+            maxWidth: 680,
+            child: CustomScrollView(
+              physics: const BouncingScrollPhysics(),
+              slivers: [
+                SliverAppBar(
+                  title: Text(
+                    isNewCategory() ? l10n.addCategory : l10n.editCategory,
+                  ),
+                  centerTitle: true,
+                  floating: true,
+                  snap: true,
                 ),
-                centerTitle: true,
-                floating: true,
-                snap: true,
-              ),
 
-              const SliverSizedBox(height: 16),
+                SliverSizedBox(
+                  height: Responsive.h(context, 16, min: 12, max: 20),
+                ),
 
-              SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                SliverPadding(
+                  padding: .symmetric(horizontal: hPad),
                 sliver: SliverMainAxisGroup(
                   slivers: [
                     SliverToBoxAdapter(
@@ -200,7 +206,8 @@ class _AddCategoryViewState extends State<AddCategoryView> {
                   ],
                 ),
               ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

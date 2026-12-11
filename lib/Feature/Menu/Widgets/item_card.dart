@@ -6,6 +6,7 @@ import 'package:resto_qr/Core/Utils/app_dialogs.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/app_extensions.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/cached_image.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
@@ -37,20 +38,20 @@ class ItemCard extends StatelessWidget {
           );
         },
         child: Padding(
-          padding: const .all(12),
+          padding: .all(Responsive.spacing(context, 12)),
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: .circular(10),
+                borderRadius: .circular(Responsive.radius(context, 10)),
                 child: CachedImage(
-                  width: 90,
-                  height: 90,
+                  width: Responsive.w(context, 82, min: 64, max: 96),
+                  height: Responsive.w(context, 82, min: 64, max: 96),
                   fit: .cover,
                   url: item.imageURL.first,
                 ),
               ),
 
-              const SizedBox(width: 16),
+              SizedBox(width: Responsive.spacing(context, 14)),
 
               Expanded(
                 child: Column(
@@ -112,6 +113,7 @@ class ItemCard extends StatelessWidget {
 
               Icon(
                 Icons.arrow_forward_ios_rounded,
+                size: Responsive.icon(context, 18),
                 color: AppConstants().neonBlue,
               ),
             ],
@@ -121,11 +123,17 @@ class ItemCard extends StatelessWidget {
     );
   }
 
-  Row discountWidget(BuildContext context) {
-    return Row(
+  Widget discountWidget(BuildContext context) {
+    return Wrap(
+      crossAxisAlignment: .center,
+      spacing: Responsive.spacing(context, 8),
+      runSpacing: 4,
       children: [
         CustomContainer(
-          padding: const .symmetric(horizontal: 8, vertical: 3),
+          padding: .symmetric(
+            horizontal: Responsive.spacing(context, 8),
+            vertical: 3,
+          ),
           color: AppConstants().neonBlue.withValues(alpha: 0.12),
           borderColor: AppConstants().neonBlue.withValues(alpha: 0.12),
           borderRadius: 20,
@@ -137,37 +145,37 @@ class ItemCard extends StatelessWidget {
           ),
         ),
 
-        if (item.discount != null && item.discount!.isNotEmpty) ...[
-          const SizedBox(width: 8),
+        if (item.discount != null && item.discount!.isNotEmpty)
           Text(
             '\$${item.price}',
             style: AppText()
                 .caption(context)
                 .copyWith(decoration: .lineThrough),
           ),
-        ],
       ],
     );
   }
 
-  Row expiryDateWidget(BuildContext context) {
+  Widget expiryDateWidget(BuildContext context) {
     return Row(
       children: [
-        const Icon(
+        Icon(
           Icons.timer_outlined,
-          size: 14,
+          size: Responsive.icon(context, 14),
           color: Colors.orange,
         ),
 
         const SizedBox(width: 4),
 
-        Text(
-          AppLocalization.of(context).expires(
-            item.expiresAt!.toDateTimeShort(),
+        Expanded(
+          child: Text(
+            AppLocalization.of(context).expires(
+              item.expiresAt!.toDateTimeShort(),
+            ),
+            maxLines: 1,
+            overflow: .ellipsis,
+            style: AppText().regular12(context, Colors.orange),
           ),
-          style: AppText()
-              .caption(context)
-              .copyWith(color: Colors.orange, fontSize: 12),
         ),
       ],
     );

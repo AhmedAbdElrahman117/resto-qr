@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Utils/toast.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/counter_widget.dart';
@@ -80,37 +81,44 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
       ),
     ];
 
+    final hPad = Responsive.horizontalPadding(context);
+
     return BlocListener<WebsiteCubit, WebsiteState>(
       listener: _listener,
       child: Scaffold(
-        body: CustomScrollView(
-          physics: const BouncingScrollPhysics(),
-          slivers: [
-            SliverAppBar(
-              title: Text(l10n.websiteCustomization),
-              centerTitle: true,
-              floating: true,
-              snap: true,
-            ),
+        body: ResponsiveConstrainedBody(
+          maxWidth: 760,
+          child: CustomScrollView(
+            physics: const BouncingScrollPhysics(),
+            slivers: [
+              SliverAppBar(
+                title: Text(l10n.websiteCustomization),
+                centerTitle: true,
+                floating: true,
+                snap: true,
+              ),
 
-            SliverSizedBox(height: 16),
+              SliverSizedBox(height: Responsive.spacing(context, 16)),
 
-            SliverPadding(
-              padding: .symmetric(horizontal: 16),
-              sliver: SliverMainAxisGroup(
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Row(
-                      crossAxisAlignment: .center,
-                      children: [
-                        Text(
-                          l10n.marketingAndPromotions,
-                          style: AppText().semiBold18(context),
-                        ),
+              SliverPadding(
+                padding: .symmetric(horizontal: hPad),
+                sliver: SliverMainAxisGroup(
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Row(
+                        crossAxisAlignment: .center,
+                        spacing: Responsive.spacing(context, 8),
+                        children: [
+                          Expanded(
+                            child: Text(
+                              l10n.marketingAndPromotions,
+                              maxLines: 1,
+                              overflow: .ellipsis,
+                              style: AppText().semiBold18(context),
+                            ),
+                          ),
 
-                        const Spacer(),
-
-                        BlocWidget<WebsiteCubit, WebsiteState>(
+                          BlocWidget<WebsiteCubit, WebsiteState>(
                           buildWhen: (prev, curr) =>
                               curr is! WebsiteUpdatedState,
                           builder: (context, state) {
@@ -157,22 +165,25 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
               ),
             ),
 
-            const SliverSizedBox(height: 32),
+            SliverSizedBox(height: Responsive.spacing(context, 28)),
 
             SliverPadding(
-              padding: .symmetric(horizontal: 16),
+              padding: .symmetric(horizontal: hPad),
               sliver: SliverMainAxisGroup(
                 slivers: [
                   SliverToBoxAdapter(
                     child: Row(
                       crossAxisAlignment: .center,
+                      spacing: Responsive.spacing(context, 8),
                       children: [
-                        Text(
-                          l10n.components,
-                          style: AppText().semiBold18(context),
+                        Expanded(
+                          child: Text(
+                            l10n.components,
+                            maxLines: 1,
+                            overflow: .ellipsis,
+                            style: AppText().semiBold18(context),
+                          ),
                         ),
-
-                        const Spacer(),
 
                         BlocWidget<WebsiteCubit, WebsiteState>(
                           buildWhen: (prev, curr) =>
@@ -212,7 +223,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
             ),
 
             SliverPadding(
-              padding: .symmetric(horizontal: 16),
+              padding: .symmetric(horizontal: hPad),
               sliver: BlocWidget<WebsiteCubit, WebsiteState>(
                 isSliver: true,
                 buildWhen: (prev, curr) => curr is! WebsiteUpdatedState,
@@ -239,8 +250,9 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
                 },
               ),
             ),
-            const SliverSizedBox(height: 32),
+            SliverSizedBox(height: Responsive.spacing(context, 32)),
           ],
+        ),
         ),
       ),
     );

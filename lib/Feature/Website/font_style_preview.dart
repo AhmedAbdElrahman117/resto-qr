@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Core/Widgets/loading_scaffold.dart';
 import 'package:resto_qr/Feature/Website/View%20Model/website_cubit.dart';
@@ -46,23 +47,28 @@ class _FontStylePreviewState extends State<FontStylePreview> {
           context.read<WebsiteCubit>().update(fontFamily: _currentFont.value);
         },
       ),
-      body: ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: const .symmetric(vertical: 24, horizontal: 16),
-        children: [
-          Text(l10n.preview, style: AppText().semiBold16(context)),
-
-          const SizedBox(height: 4),
-
-          Text(
-            l10n.fontStylePreviewDescription,
-            style: AppText().caption(context),
+      body: ResponsiveConstrainedBody(
+        maxWidth: 680,
+        child: ListView(
+          physics: const BouncingScrollPhysics(),
+          padding: .symmetric(
+            vertical: Responsive.spacing(context, 24),
+            horizontal: Responsive.horizontalPadding(context),
           ),
+          children: [
+            Text(l10n.preview, style: AppText().semiBold16(context)),
 
-          const SizedBox(height: 12),
+            const SizedBox(height: 4),
 
-          CustomContainer(
-            padding: const .all(20),
+            Text(
+              l10n.fontStylePreviewDescription,
+              style: AppText().caption(context),
+            ),
+
+            SizedBox(height: Responsive.spacing(context, 12)),
+
+            CustomContainer(
+              padding: .all(Responsive.w(context, 20, min: 14, max: 24)),
             child: ValueListenableBuilder(
               valueListenable: _currentFont,
               builder: (context, value, _) {
@@ -129,8 +135,9 @@ class _FontStylePreviewState extends State<FontStylePreview> {
             },
           ),
 
-          const SizedBox(height: 32),
-        ],
+            SizedBox(height: Responsive.spacing(context, 32)),
+          ],
+        ),
       ),
     );
   }

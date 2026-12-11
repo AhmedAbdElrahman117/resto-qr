@@ -8,6 +8,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/universal_image.dart';
 import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_cubit.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
@@ -31,10 +32,13 @@ class CompletedBannerCard extends StatelessWidget {
     final hasLink = banner.redirectUrl?.trim().isNotEmpty == true;
     final expiresAt = banner.expiresAt;
 
+    final previewHeight = Responsive.w(context, 170, min: 140, max: 210);
+    final cardPad = Responsive.w(context, 14, min: 10, max: 18);
+
     return Container(
       decoration: BoxDecoration(
         color: theme.fillColor(context),
-        borderRadius: .circular(16),
+        borderRadius: .circular(Responsive.radius(context, 16)),
         border: .all(
           color: theme.borderColor(context),
           width: 1.5,
@@ -47,7 +51,7 @@ class CompletedBannerCard extends StatelessWidget {
           // Archived / Dimmed Banner Preview
           SizedBox(
             width: .infinity,
-            height: 175,
+            height: previewHeight,
             child: Stack(
               fit: .expand,
               children: [
@@ -137,7 +141,7 @@ class CompletedBannerCard extends StatelessWidget {
 
           // Metadata + Republish / Delete Bar
           Padding(
-            padding: const .all(14),
+            padding: .all(cardPad),
             child: Column(
               crossAxisAlignment: .start,
               children: [

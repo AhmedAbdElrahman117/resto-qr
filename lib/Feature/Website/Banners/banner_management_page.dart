@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_dialogs.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Utils/toast.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/empty_state_widget.dart';
@@ -163,18 +164,28 @@ class BannerManagementPage extends StatelessWidget {
         ),
       );
     }
-    return ListView.separated(
-      padding: const .all(16),
-      physics: const BouncingScrollPhysics(),
-      itemCount: banners.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 16),
-      itemBuilder: (context, index) {
-        if (isActive) {
-          return BannerListCard(banner: banners[index]);
-        } else {
-          return CompletedBannerCard(banner: banners[index]);
-        }
-      },
+    final hPad = Responsive.horizontalPadding(context);
+    return ResponsiveConstrainedBody(
+      maxWidth: 760,
+      child: ListView.separated(
+        padding: .fromLTRB(
+          hPad,
+          Responsive.spacing(context, 16),
+          hPad,
+          Responsive.spacing(context, 84),
+        ),
+        physics: const BouncingScrollPhysics(),
+        itemCount: banners.length,
+        separatorBuilder: (context, index) =>
+            SizedBox(height: Responsive.spacing(context, 16)),
+        itemBuilder: (context, index) {
+          if (isActive) {
+            return BannerListCard(banner: banners[index]);
+          } else {
+            return CompletedBannerCard(banner: banners[index]);
+          }
+        },
+      ),
     );
   }
 }

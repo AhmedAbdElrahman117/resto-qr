@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Core/Widgets/loading_scaffold.dart';
 import 'package:resto_qr/Feature/Website/View%20Model/website_cubit.dart';
@@ -39,88 +40,102 @@ class _PrimaryColorPreviewState extends State<PrimaryColorPreview> {
           );
         },
       ),
-      body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        padding: const .symmetric(vertical: 24, horizontal: 16),
-        child: Column(
-          crossAxisAlignment: .start,
-          children: [
-            Text(l10n.preview, style: AppText().semiBold16(context)),
+      body: ResponsiveConstrainedBody(
+        maxWidth: 680,
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: .symmetric(
+            vertical: Responsive.spacing(context, 24),
+            horizontal: Responsive.horizontalPadding(context),
+          ),
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(l10n.preview, style: AppText().semiBold16(context)),
 
-            const SizedBox(height: 4),
+              const SizedBox(height: 4),
 
-            Text(
-              l10n.primaryColorPreviewDescription,
-              style: AppText().caption(context),
-            ),
-
-            const SizedBox(height: 12),
-
-            CustomContainer(
-              padding: const EdgeInsets.all(20),
-              child: ValueListenableBuilder(
-                valueListenable: _primaryColor,
-                builder: (context, color, _) {
-                  return Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          spacing: 8,
-                          children: [
-                            Icon(
-                              Icons.sell_rounded,
-                              color: color,
-                              size: 28,
-                            ),
-                            Text(
-                              '\$12.99',
-                              style: AppText()
-                                  .bold20(context)
-                                  .copyWith(color: color),
-                            ),
-                            Text(
-                              l10n.priceTag,
-                              style: AppText().caption(context),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          spacing: 8,
-                          children: [
-                            previewButton(color, context),
-                            Text(
-                              l10n.actionButton,
-                              style: AppText().caption(context),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  );
-                },
+              Text(
+                l10n.primaryColorPreviewDescription,
+                style: AppText().caption(context),
               ),
-            ),
 
-            const SizedBox(height: 32),
+              SizedBox(height: Responsive.spacing(context, 12)),
 
-            Text(l10n.pickAColor, style: AppText().semiBold16(context)),
+              CustomContainer(
+                padding: .all(Responsive.w(context, 20, min: 14, max: 24)),
+                child: ValueListenableBuilder(
+                  valueListenable: _primaryColor,
+                  builder: (context, color, _) {
+                    return Row(
+                      spacing: Responsive.spacing(context, 8),
+                      children: [
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            spacing: Responsive.spacing(context, 8),
+                            children: [
+                              Icon(
+                                Icons.sell_rounded,
+                                color: color,
+                                size: Responsive.icon(
+                                  context,
+                                  28,
+                                  min: 22,
+                                  max: 32,
+                                ),
+                              ),
+                              Text(
+                                '\$12.99',
+                                style: AppText()
+                                    .bold20(context)
+                                    .copyWith(color: color),
+                              ),
+                              Text(
+                                l10n.priceTag,
+                                textAlign: .center,
+                                style: AppText().caption(context),
+                              ),
+                            ],
+                          ),
+                        ),
 
-            const SizedBox(height: 4),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            spacing: Responsive.spacing(context, 8),
+                            children: [
+                              previewButton(color, context),
+                              Text(
+                                l10n.actionButton,
+                                textAlign: .center,
+                                style: AppText().caption(context),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
 
-            Text(
-              l10n.choosePrimaryColor,
-              style: AppText().caption(context),
-            ),
+              SizedBox(height: Responsive.spacing(context, 28)),
 
-            const SizedBox(height: 12),
+              Text(l10n.pickAColor, style: AppText().semiBold16(context)),
 
-            ColorPaletteWidget(primaryColor: _primaryColor),
-          ],
+              const SizedBox(height: 4),
+
+              Text(
+                l10n.choosePrimaryColor,
+                style: AppText().caption(context),
+              ),
+
+              SizedBox(height: Responsive.spacing(context, 12)),
+
+              ColorPaletteWidget(primaryColor: _primaryColor),
+            ],
+          ),
         ),
       ),
     );

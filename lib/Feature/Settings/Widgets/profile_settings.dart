@@ -5,6 +5,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Utils/toast.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Core/Widgets/custom_text_field.dart';
@@ -157,35 +158,38 @@ class _ProfileSettingsState extends State<ProfileSettings> {
     final l10n = AppLocalization.of(context);
     final user = context.read<LoginCubit>().state.user;
 
+    final hPad = Responsive.horizontalPadding(context);
+
     return LoadingScaffold<ProfileCubit, ProfileStates>(
       body: BlocListener<ProfileCubit, ProfileStates>(
         listener: _listener,
         child: Form(
           key: _formKey,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-              child: CustomScrollView(
-                physics: const BouncingScrollPhysics(),
-                slivers: [
-                  SliverAppBar(
-                    title: Text(l10n.profileSettings),
-                    centerTitle: true,
-                    floating: true,
-                    snap: true,
-                  ),
+          child: ResponsiveConstrainedBody(
+            maxWidth: _maxContentWidth,
+            child: CustomScrollView(
+              physics: const BouncingScrollPhysics(),
+              slivers: [
+                SliverAppBar(
+                  title: Text(l10n.profileSettings),
+                  centerTitle: true,
+                  floating: true,
+                  snap: true,
+                ),
 
-                  SliverPadding(
-                    padding: const .symmetric(horizontal: 16),
-                    sliver: SliverMainAxisGroup(
-                      slivers: [
-                        const SliverSizedBox(height: 16),
+                SliverPadding(
+                  padding: .symmetric(horizontal: hPad),
+                  sliver: SliverMainAxisGroup(
+                    slivers: [
+                      SliverSizedBox(height: Responsive.spacing(context, 16)),
 
-                        // Branded Logo Header Card
-                        SliverToBoxAdapter(
-                          child: CustomContainer(
-                            padding: const .all(20),
-                            borderRadius: 20,
+                      // Branded Logo Header Card
+                      SliverToBoxAdapter(
+                        child: CustomContainer(
+                          padding: .all(
+                            Responsive.w(context, 20, min: 14, max: 24),
+                          ),
+                          borderRadius: Responsive.radius(context, 20),
                             child: Column(
                               children: [
                                 PickImageButton(
@@ -361,12 +365,11 @@ class _ProfileSettingsState extends State<ProfileSettings> {
                           ),
                         ),
 
-                        const SliverSizedBox(height: 36),
-                      ],
-                    ),
+                      SliverSizedBox(height: Responsive.spacing(context, 36)),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -407,38 +410,41 @@ class _ChangePasswordCard extends StatelessWidget {
     final constants = AppConstants();
     final isDark = theme.isDark(context);
 
+    final iconBox = Responsive.w(context, 44, min: 36, max: 50);
+    final radius = Responsive.radius(context, 16);
+
     return Material(
       color: theme.fillColor(context),
       shape: RoundedRectangleBorder(
-        borderRadius: .circular(16),
+        borderRadius: .circular(radius),
         side: BorderSide(
           color: theme.borderColor(context),
           width: 1.5,
         ),
       ),
       child: InkWell(
-        borderRadius: .circular(16),
+        borderRadius: .circular(radius),
         onTap: onTap,
         child: Padding(
-          padding: const .all(16),
+          padding: .all(Responsive.w(context, 16, min: 12, max: 20)),
           child: Row(
             children: [
               Container(
-                width: 44,
-                height: 44,
+                width: iconBox,
+                height: iconBox,
                 decoration: BoxDecoration(
                   color: constants.neonBlue.withValues(
                     alpha: isDark ? 0.18 : 0.12,
                   ),
-                  borderRadius: .circular(12),
+                  borderRadius: .circular(Responsive.radius(context, 12)),
                 ),
                 child: Icon(
                   Icons.lock_reset_rounded,
                   color: constants.neonBlue,
-                  size: 22,
+                  size: Responsive.icon(context, 22, min: 18, max: 26),
                 ),
               ),
-              const SizedBox(width: 14),
+              SizedBox(width: Responsive.spacing(context, 14)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: .start,
@@ -456,10 +462,10 @@ class _ChangePasswordCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: Responsive.spacing(context, 8)),
               Icon(
                 Icons.arrow_forward_ios_rounded,
-                size: 16,
+                size: Responsive.icon(context, 16, min: 14, max: 18),
                 color: constants.neonBlue,
               ),
             ],

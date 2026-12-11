@@ -6,6 +6,7 @@ import 'package:resto_qr/Core/Utils/app_dialogs.dart';
 import 'package:resto_qr/Core/Utils/app_extensions.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/cached_image.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Feature/Menu/Dialogs/offer_control_menu.dart';
@@ -38,20 +39,20 @@ class OfferCard extends StatelessWidget {
           );
         },
         child: Padding(
-          padding: const .all(12),
+          padding: .all(Responsive.spacing(context, 12)),
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: .circular(10),
+                borderRadius: .circular(Responsive.radius(context, 10)),
                 child: CachedImage(
-                  width: 90,
-                  height: 90,
+                  width: Responsive.w(context, 82, min: 64, max: 96),
+                  height: Responsive.w(context, 82, min: 64, max: 96),
                   fit: .cover,
                   url: offer.imageUrl,
                 ),
               ),
 
-              const SizedBox(width: 16),
+              SizedBox(width: Responsive.spacing(context, 14)),
 
               Expanded(
                 child: Column(
@@ -107,36 +108,36 @@ class OfferCard extends StatelessWidget {
                     if (offer.startsAt != null)
                       expiryDateWidget(
                         context: context,
-                        date: offer.startsAt!,
-                        prefix: 'Starts',
+                        label:
+                            '${AppLocalization.of(context).startDate}: ${offer.startsAt!.toDateTimeShort()}',
                       ),
 
                     if (offer.startsAt != null && offer.endsAt != null)
                       const SizedBox(height: 4),
 
                     if (offer.endsAt != null)
-                      expiryDateWidget(context: context, date: offer.endsAt!),
+                      expiryDateWidget(
+                        context: context,
+                        label: AppLocalization.of(context).expires(
+                          offer.endsAt!.toDateTimeShort(),
+                        ),
+                      ),
 
                     const SizedBox(height: 4),
 
-                    GridView.builder(
-                      itemCount: offer.items.length,
-                      shrinkWrap: true,
-                      padding: .zero,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            mainAxisSpacing: 4,
-                            crossAxisSpacing: 12,
-                            childAspectRatio: 4.0,
-                          ),
-                      itemBuilder: (context, index) => Text(
-                        offer.items[index].name,
-                        style: AppText().caption(context),
-                        maxLines: 1,
-                        overflow: .ellipsis,
-                      ),
+                    Wrap(
+                      spacing: Responsive.spacing(context, 10),
+                      runSpacing: 4,
+                      children: offer.items
+                          .map(
+                            (item) => Text(
+                              item.name,
+                              style: AppText().caption(context),
+                              maxLines: 1,
+                              overflow: .ellipsis,
+                            ),
+                          )
+                          .toList(),
                     ),
                   ],
                 ),
@@ -144,6 +145,7 @@ class OfferCard extends StatelessWidget {
 
               Icon(
                 Icons.arrow_forward_ios_rounded,
+                size: Responsive.icon(context, 18),
                 color: AppConstants().neonBlue,
               ),
             ],
@@ -153,26 +155,27 @@ class OfferCard extends StatelessWidget {
     );
   }
 
-  Row expiryDateWidget({
+  Widget expiryDateWidget({
     required BuildContext context,
-    required DateTime date,
-    String prefix = 'Expires',
+    required String label,
   }) {
     return Row(
       children: [
-        const Icon(
+        Icon(
           Icons.timer_outlined,
-          size: 14,
+          size: Responsive.icon(context, 14),
           color: Colors.orange,
         ),
 
         const SizedBox(width: 4),
 
-        Text(
-          '$prefix: ${date.toDateTimeShort()}',
-          style: AppText()
-              .caption(context)
-              .copyWith(color: Colors.orange, fontSize: 12),
+        Expanded(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: .ellipsis,
+            style: AppText().regular12(context, Colors.orange),
+          ),
         ),
       ],
     );
