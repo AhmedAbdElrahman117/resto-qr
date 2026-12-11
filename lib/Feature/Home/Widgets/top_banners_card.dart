@@ -3,6 +3,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/universal_image.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
 
@@ -32,10 +33,13 @@ class TopBannersCard extends StatelessWidget {
       context: context,
     );
 
+    final cardWidth = width ?? Responsive.w(context, 264, min: 215, max: 310);
+    final cardRadius = Responsive.radius(context, 16);
+
     return Container(
-      width: width ?? 272,
+      width: cardWidth,
       decoration: BoxDecoration(
-        borderRadius: .circular(16),
+        borderRadius: .circular(cardRadius),
         border: .all(
           color: theme.borderColor(context),
           width: 1.5,
@@ -43,7 +47,7 @@ class TopBannersCard extends StatelessWidget {
         color: theme.fillColor(context),
       ),
       child: ClipRRect(
-        borderRadius: .circular(14.5),
+        borderRadius: .circular(cardRadius - 1.5),
         child: Stack(
           fit: .expand,
           children: [

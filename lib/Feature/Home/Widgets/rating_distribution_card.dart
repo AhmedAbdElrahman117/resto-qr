@@ -3,6 +3,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Home/Widgets/rating_stars_row.dart';
@@ -37,8 +38,8 @@ class RatingDistributionCard extends StatelessWidget {
     );
 
     return CustomContainer(
-      padding: const .all(20),
-      borderRadius: 16,
+      padding: .all(Responsive.spacing(context, 18)),
+      borderRadius: Responsive.radius(context, 16),
       child: Column(
         crossAxisAlignment: .start,
         mainAxisSize: .min,
@@ -61,8 +62,8 @@ class RatingDistributionCard extends StatelessWidget {
           const SizedBox(height: 8),
           RatingStarsRow(
             rating: summary.averageRating,
-            size: 20,
-            spacing: 4,
+            size: Responsive.icon(context, 20, min: 16, max: 24),
+            spacing: Responsive.spacing(context, 4),
           ),
           const SizedBox(height: 8),
           Text(

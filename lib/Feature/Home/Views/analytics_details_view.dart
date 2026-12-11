@@ -7,6 +7,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Core/Widgets/empty_state_widget.dart';
 import 'package:resto_qr/Core/Widgets/universal_image.dart';
@@ -119,7 +120,11 @@ class AnalyticsDetailsView extends StatelessWidget {
                 const SliverToBoxAdapter(child: SizedBox(height: 16)),
 
                 SliverPadding(
-                  padding: const .symmetric(horizontal: 16),
+                  padding: .symmetric(
+                    horizontal: Responsive.horizontalPadding(
+                      MediaQuery.sizeOf(context).width,
+                    ),
+                  ),
                   sliver: SliverToBoxAdapter(
                     child:
                         BlocBuilder<AnalyticsDetailsCubit, AnalyticsDetailsState>(
@@ -188,13 +193,19 @@ class _PeriodSelectorBar extends StatelessWidget {
       mainAxisSize: .min,
       children: [
         SizedBox(
-          height: 38,
+          height: Responsive.w(context, 38, min: 34, max: 44),
           child: ListView.separated(
             scrollDirection: .horizontal,
             physics: const BouncingScrollPhysics(),
-            padding: const .symmetric(horizontal: 16),
+            padding: .symmetric(
+              horizontal: Responsive.horizontalPadding(
+                MediaQuery.sizeOf(context).width,
+              ),
+            ),
             itemCount: items.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            separatorBuilder: (_, _) => SizedBox(
+              width: Responsive.spacing(context, 8),
+            ),
             itemBuilder: (context, index) {
               final (period, label, icon) = items[index];
               final isSelected = selectedPeriod == period;
@@ -671,13 +682,17 @@ class _DetailMetricCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 36,
-                height: 36,
+                width: Responsive.w(context, 36, min: 30, max: 42),
+                height: Responsive.w(context, 36, min: 30, max: 42),
                 decoration: BoxDecoration(
                   color: data.color.withValues(alpha: isDark ? 0.18 : 0.12),
-                  borderRadius: .circular(10),
+                  borderRadius: .circular(Responsive.radius(context, 10)),
                 ),
-                child: Icon(data.icon, color: data.color, size: 19),
+                child: Icon(
+                  data.icon,
+                  color: data.color,
+                  size: Responsive.icon(context, 19),
+                ),
               ),
               const Spacer(),
               if (growth != null)
@@ -759,13 +774,17 @@ class _EventBreakdownRow extends StatelessWidget {
         Row(
           children: [
             Container(
-              width: 30,
-              height: 30,
+              width: Responsive.w(context, 30, min: 26, max: 34),
+              height: Responsive.w(context, 30, min: 26, max: 34),
               decoration: BoxDecoration(
                 color: data.color.withValues(alpha: isDark ? 0.18 : 0.12),
-                borderRadius: .circular(8),
+                borderRadius: .circular(Responsive.radius(context, 8)),
               ),
-              child: Icon(data.icon, color: data.color, size: 16),
+              child: Icon(
+                data.icon,
+                color: data.color,
+                size: Responsive.icon(context, 16),
+              ),
             ),
             const SizedBox(width: 10),
             Expanded(

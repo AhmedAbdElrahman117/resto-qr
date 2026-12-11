@@ -5,6 +5,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/empty_state_widget.dart';
 import 'package:resto_qr/Core/Widgets/sliver_sized_box.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
@@ -64,6 +65,7 @@ class _CustomerReviewsViewState extends State<CustomerReviewsView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
@@ -87,63 +89,65 @@ class _CustomerReviewsViewState extends State<CustomerReviewsView> {
           ],
         ),
       ),
-      body: CustomScrollView(
-        controller: _scrollController,
-        physics: const BouncingScrollPhysics(
-          parent: AlwaysScrollableScrollPhysics(),
-        ),
-        slivers: [
-          const SliverSizedBox(height: 16),
-
-          SliverPadding(
-            padding: const .symmetric(horizontal: 16),
-            sliver: SliverToBoxAdapter(
-              child:
-                  BlocBuilder<CustomerReviewsCubit, CustomerReviewsState>(
-                    buildWhen: (prev, curr) =>
-                        prev.summary != curr.summary ||
-                        prev.isSummaryLoading != curr.isSummaryLoading,
-                    builder: (context, state) {
-                      return Skeletonizer(
-                        enabled: state.isSummaryLoading,
-                        child: RatingDistributionCard(
-                          summary: state.isSummaryLoading
-                              ? const RatingSummaryModel.empty()
-                              : state.summary,
-                        ),
-                      );
-                    },
-                  ),
-            ),
+      body: ResponsiveConstrainedBody(
+        maxWidth: 760,
+        child: CustomScrollView(
+          controller: _scrollController,
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
           ),
+          slivers: [
+            SliverSizedBox(height: Responsive.h(context, 16, min: 12, max: 20)),
 
-          const SliverSizedBox(height: 18),
-
-          SliverToBoxAdapter(
-            child: BlocBuilder<CustomerReviewsCubit, CustomerReviewsState>(
-              buildWhen: (prev, curr) =>
-                  prev.selectedStar != curr.selectedStar ||
-                  prev.isSummaryLoading != curr.isSummaryLoading,
-              builder: (context, state) {
-                return Skeletonizer(
-                  enabled: state.isSummaryLoading,
-                  child: _StarFilterPills(
-                    selectedStar: state.selectedStar,
-                    onSelected: state.isSummaryLoading
-                        ? (_) {}
-                        : (star) => context
-                            .read<CustomerReviewsCubit>()
-                            .selectStarFilter(star),
-                  ),
-                );
-              },
+            SliverPadding(
+              padding: .symmetric(horizontal: hPad),
+              sliver: SliverToBoxAdapter(
+                child:
+                    BlocBuilder<CustomerReviewsCubit, CustomerReviewsState>(
+                      buildWhen: (prev, curr) =>
+                          prev.summary != curr.summary ||
+                          prev.isSummaryLoading != curr.isSummaryLoading,
+                      builder: (context, state) {
+                        return Skeletonizer(
+                          enabled: state.isSummaryLoading,
+                          child: RatingDistributionCard(
+                            summary: state.isSummaryLoading
+                                ? const RatingSummaryModel.empty()
+                                : state.summary,
+                          ),
+                        );
+                      },
+                    ),
+              ),
             ),
-          ),
 
-          const SliverSizedBox(height: 16),
+            SliverSizedBox(height: Responsive.h(context, 16, min: 12, max: 20)),
 
-          SliverPadding(
-            padding: const .symmetric(horizontal: 16),
+            SliverToBoxAdapter(
+              child: BlocBuilder<CustomerReviewsCubit, CustomerReviewsState>(
+                buildWhen: (prev, curr) =>
+                    prev.selectedStar != curr.selectedStar ||
+                    prev.isSummaryLoading != curr.isSummaryLoading,
+                builder: (context, state) {
+                  return Skeletonizer(
+                    enabled: state.isSummaryLoading,
+                    child: _StarFilterPills(
+                      selectedStar: state.selectedStar,
+                      onSelected: state.isSummaryLoading
+                          ? (_) {}
+                          : (star) => context
+                              .read<CustomerReviewsCubit>()
+                              .selectStarFilter(star),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            SliverSizedBox(height: Responsive.h(context, 16, min: 12, max: 20)),
+
+            SliverPadding(
+              padding: .symmetric(horizontal: hPad),
             sliver: BlocBuilder<CustomerReviewsCubit, CustomerReviewsState>(
               buildWhen: (prev, curr) =>
                   prev.reviews != curr.reviews ||
@@ -224,7 +228,8 @@ class _CustomerReviewsViewState extends State<CustomerReviewsView> {
               },
             ),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -246,15 +251,18 @@ class _StarFilterPills extends StatelessWidget {
     final l10n = AppLocalization.of(context);
     final theme = AppTheme();
     final neonBlue = AppConstants().neonBlue;
+    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
 
     return SizedBox(
-      height: 38,
+      height: Responsive.w(context, 38, min: 34, max: 44),
       child: ListView.separated(
         scrollDirection: .horizontal,
         physics: const BouncingScrollPhysics(),
-        padding: const .symmetric(horizontal: 16),
+        padding: .symmetric(horizontal: hPad),
         itemCount: _options.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => SizedBox(
+          width: Responsive.spacing(context, 8),
+        ),
         itemBuilder: (context, index) {
           final star = _options[index];
           final isSelected = selectedStar == star;
@@ -265,7 +273,10 @@ class _StarFilterPills extends StatelessWidget {
             borderRadius: .circular(20),
             child: AnimatedContainer(
               duration: const .new(milliseconds: 180),
-              padding: const .symmetric(horizontal: 16, vertical: 8),
+              padding: .symmetric(
+                horizontal: Responsive.spacing(context, 14),
+                vertical: Responsive.spacing(context, 7),
+              ),
               decoration: BoxDecoration(
                 color: isSelected ? neonBlue : theme.fillColor(context),
                 borderRadius: .circular(20),

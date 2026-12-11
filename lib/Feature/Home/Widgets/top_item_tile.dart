@@ -3,6 +3,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Core/Widgets/universal_image.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
@@ -66,9 +67,11 @@ class TopItemTile extends StatelessWidget {
     final hasDiscount =
         item.discountPercent != null && item.discountPercent!.trim().isNotEmpty;
 
+    final thumbSize = Responsive.w(context, 54, min: 44, max: 64);
+
     return CustomContainer(
-      padding: const .all(12),
-      borderRadius: 16,
+      padding: .all(Responsive.spacing(context, 12)),
+      borderRadius: Responsive.radius(context, 16),
       child: Row(
         children: [
           Stack(
@@ -76,24 +79,24 @@ class TopItemTile extends StatelessWidget {
             children: [
               Skeleton.leaf(
                 child: ClipRRect(
-                  borderRadius: .circular(12),
+                  borderRadius: .circular(Responsive.radius(context, 12)),
                   child: Container(
-                    width: 56,
-                    height: 56,
+                    width: thumbSize,
+                    height: thumbSize,
                     color: constants.neonBlue.withValues(
                       alpha: isDark ? 0.16 : 0.1,
                     ),
                     child: imageUrl != null
                         ? UniversalImage(
                             source: imageUrl,
-                            width: 56,
-                            height: 56,
+                            width: thumbSize,
+                            height: thumbSize,
                             fit: BoxFit.cover,
                           )
                         : Icon(
                             Icons.restaurant_menu_rounded,
                             color: constants.neonBlue,
-                            size: 24,
+                            size: Responsive.icon(context, 24),
                           ),
                   ),
                 ),

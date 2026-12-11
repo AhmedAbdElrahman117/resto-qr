@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/counter_widget.dart';
 import 'package:resto_qr/Core/Widgets/empty_state_widget.dart';
@@ -18,21 +19,24 @@ class TopItemsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
     return Scaffold(
-      body: CustomScrollView(
-        physics: const BouncingScrollPhysics(),
-        slivers: [
-          SliverAppBar(
-            title: Text(l10n.topItems),
-            centerTitle: true,
-            floating: true,
-            snap: true,
-          ),
+      body: ResponsiveConstrainedBody(
+        maxWidth: 760,
+        child: CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            SliverAppBar(
+              title: Text(l10n.topItems),
+              centerTitle: true,
+              floating: true,
+              snap: true,
+            ),
 
-          const SliverSizedBox(height: 16),
+            SliverSizedBox(height: Responsive.h(context, 16, min: 12, max: 20)),
 
-          SliverPadding(
-            padding: const .symmetric(horizontal: 16),
+            SliverPadding(
+              padding: .symmetric(horizontal: hPad),
             sliver: SliverMainAxisGroup(
               slivers: [
                 SliverToBoxAdapter(
@@ -116,12 +120,11 @@ class TopItemsView extends StatelessWidget {
                   },
                 ),
 
-                const SliverSizedBox(height: 32),
-              ],
-            ),
-          ),
-        ],
+            const SliverSizedBox(height: 32),
+          ],
+        ),
       ),
+    ),
     );
   }
 }

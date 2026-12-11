@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Home/Widgets/rating_stars_row.dart';
@@ -39,8 +40,8 @@ class ReviewCard extends StatelessWidget {
     final phoneText = review.userPhone?.trim() ?? '';
 
     return CustomContainer(
-      padding: const .all(16),
-      borderRadius: 16,
+      padding: .all(Responsive.spacing(context, 15)),
+      borderRadius: Responsive.radius(context, 16),
       child: Column(
         crossAxisAlignment: .start,
         mainAxisSize: .min,
@@ -48,14 +49,14 @@ class ReviewCard extends StatelessWidget {
           Row(
             children: [
               CircleAvatar(
-                radius: 20,
+                radius: Responsive.w(context, 20, min: 17, max: 24),
                 backgroundColor: avatarBg,
                 child: Text(
                   review.initialsFor(context),
                   style: AppText().semiBold14(context, avatarFg),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: Responsive.spacing(context, 12)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: .start,
@@ -82,7 +83,7 @@ class ReviewCard extends StatelessWidget {
               const SizedBox(width: 8),
               RatingStarsRow(
                 rating: review.rating.toDouble(),
-                size: 16,
+                size: Responsive.icon(context, 16, min: 13, max: 19),
               ),
             ],
           ),

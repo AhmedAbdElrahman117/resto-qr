@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 import 'package:resto_qr/Feature/Home/Widgets/rating_stars_row.dart';
@@ -31,25 +32,27 @@ class RatingSummaryCard extends StatelessWidget {
       context: context,
     );
 
+    final starBoxSize = Responsive.w(context, 54, min: 44, max: 62);
+
     return CustomContainer(
-      padding: const .all(16),
-      borderRadius: 16,
+      padding: .all(Responsive.spacing(context, 15)),
+      borderRadius: Responsive.radius(context, 16),
       child: Row(
         children: [
           Container(
-            width: 56,
-            height: 56,
+            width: starBoxSize,
+            height: starBoxSize,
             decoration: BoxDecoration(
               color: _starGold.withValues(alpha: isDark ? 0.16 : 0.12),
-              borderRadius: .circular(14),
+              borderRadius: .circular(Responsive.radius(context, 14)),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.star_rounded,
               color: _starGold,
-              size: 30,
+              size: Responsive.icon(context, 28),
             ),
           ),
-          const SizedBox(width: 14),
+          SizedBox(width: Responsive.spacing(context, 12)),
           Expanded(
             child: Column(
               crossAxisAlignment: .start,
@@ -86,7 +89,7 @@ class RatingSummaryCard extends StatelessWidget {
           const SizedBox(width: 8),
           RatingStarsRow(
             rating: summary.averageRating,
-            size: 18,
+            size: Responsive.icon(context, 17, min: 14, max: 20),
           ),
         ],
       ),

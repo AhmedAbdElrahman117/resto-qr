@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/sliver_sized_box.dart';
 import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_cubit.dart';
@@ -36,6 +37,10 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final sectionGap = Responsive.h(context, 28, min: 20, max: 34);
+    final bannersHeight = Responsive.w(context, 156, min: 132, max: 184);
+
     return Scaffold(
       body: SafeArea(
         left: false,
@@ -48,16 +53,21 @@ class HomePage extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               slivers: [
                 SliverPadding(
-                  padding: const .fromLTRB(16, 20, 16, 0),
+                  padding: .fromLTRB(
+                    hPad,
+                    Responsive.h(context, 18, min: 12, max: 22),
+                    hPad,
+                    0,
+                  ),
                   sliver: SliverToBoxAdapter(
                     child: HomeAppBar(),
                   ),
                 ),
 
-                const SliverSizedBox(height: 28),
+                SliverSizedBox(height: sectionGap),
 
                 SliverPadding(
-                  padding: const .symmetric(horizontal: 16),
+                  padding: .symmetric(horizontal: hPad),
                   sliver: SliverMainAxisGroup(
                     slivers: [
                       SliverToBoxAdapter(
@@ -244,13 +254,14 @@ class HomePage extends StatelessWidget {
                         ),
                         loadingBuilder: (context, state) => SliverToBoxAdapter(
                           child: SizedBox(
-                            height: 156,
+                            height: bannersHeight,
                             child: ListView.separated(
                               scrollDirection: .horizontal,
                               physics: const BouncingScrollPhysics(),
                               itemCount: 4,
-                              separatorBuilder: (context, index) =>
-                                  const SizedBox(width: 14),
+                              separatorBuilder: (context, index) => SizedBox(
+                                width: Responsive.spacing(context, 14),
+                              ),
                               itemBuilder: (context, index) {
                                 return Skeletonizer(
                                   enabled: true,
@@ -268,13 +279,14 @@ class HomePage extends StatelessWidget {
 
                           return SliverToBoxAdapter(
                             child: SizedBox(
-                              height: 156,
+                              height: bannersHeight,
                               child: ListView.separated(
                                 scrollDirection: .horizontal,
                                 physics: const BouncingScrollPhysics(),
                                 itemCount: data.length,
-                                separatorBuilder: (context, index) =>
-                                    const SizedBox(width: 14),
+                                separatorBuilder: (context, index) => SizedBox(
+                                  width: Responsive.spacing(context, 14),
+                                ),
                                 itemBuilder: (context, index) {
                                   return TopBannersCard(
                                     banner: data[index],

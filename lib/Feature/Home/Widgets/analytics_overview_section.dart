@@ -5,6 +5,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 import 'package:resto_qr/Feature/Home/Models/analytics_model.dart';
@@ -110,7 +111,7 @@ class _AnalyticsBriefContent extends StatelessWidget {
         final isTablet =
             constraints.maxWidth >= AnalyticsOverviewSection._tabletBreakpoint;
         final columns = isTablet ? 4 : 2;
-        const spacing = 12.0;
+        final spacing = Responsive.spacing(context, 12);
         final tileWidth =
             (constraints.maxWidth - (spacing * (columns - 1))) / columns;
 
@@ -283,21 +284,26 @@ class _HomeKpiCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = AppTheme().isDark(context);
+    final iconBoxSize = Responsive.w(context, 38, min: 32, max: 44);
     return CustomContainer(
-      padding: const .all(14),
-      borderRadius: 16,
+      padding: .all(Responsive.spacing(context, 14)),
+      borderRadius: Responsive.radius(context, 16),
       child: Column(
         crossAxisAlignment: .start,
         mainAxisSize: .min,
         children: [
           Container(
-            width: 38,
-            height: 38,
+            width: iconBoxSize,
+            height: iconBoxSize,
             decoration: BoxDecoration(
               color: item.color.withValues(alpha: isDark ? 0.18 : 0.12),
-              borderRadius: .circular(10),
+              borderRadius: .circular(Responsive.radius(context, 10)),
             ),
-            child: Icon(item.icon, color: item.color, size: 20),
+            child: Icon(
+              item.icon,
+              color: item.color,
+              size: Responsive.icon(context, 20),
+            ),
           ),
           const SizedBox(height: 12),
           Text(
@@ -373,8 +379,8 @@ class _VerticalSeparator extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 1,
-      height: 54,
-      margin: const .symmetric(horizontal: 8),
+      height: Responsive.h(context, 52, min: 42, max: 60),
+      margin: .symmetric(horizontal: Responsive.spacing(context, 8)),
       color: AppTheme().borderColor(context),
     );
   }
