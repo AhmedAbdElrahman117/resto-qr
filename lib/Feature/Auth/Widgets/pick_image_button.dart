@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Services/pick_image.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_icon.dart';
 import 'package:resto_qr/Core/Widgets/universal_image.dart';
 
@@ -169,12 +170,14 @@ class _PickImageButtonState extends State<PickImageButton> {
   }
 
   Widget _buildMainContainer(FormFieldState<List<XFile>> field) {
+    final vPad = Responsive.h(context, 30, min: 20, max: 40);
+    final hPad = Responsive.spacing(context, 16);
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 40),
+      padding: .symmetric(horizontal: hPad, vertical: vPad),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(Responsive.radius(context, 12)),
         border: Border.all(
           color: field.hasError
               ? AppConstants().errorRed
@@ -185,14 +188,16 @@ class _PickImageButtonState extends State<PickImageButton> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           _buildImagePreview(field),
-          const SizedBox(height: 20),
+          SizedBox(height: Responsive.h(context, 16, min: 12, max: 22)),
           Text(
             widget.title,
+            textAlign: .center,
             style: AppText().bold20(context),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: Responsive.h(context, 6, min: 4, max: 8)),
           Text(
             AppLocalization.of(context).supportedImageFormats,
+            textAlign: .center,
             style: AppText().caption(context),
           ),
         ],
@@ -243,6 +248,7 @@ class _PickImageButtonState extends State<PickImageButton> {
   }
 
   Widget _buildStackedAvatar(int index, FormFieldState<List<XFile>> field) {
+    final avatarSize = Responsive.w(context, 68, min: 50, max: 84);
     return Align(
       widthFactor: 0.7,
       child: Stack(
@@ -259,8 +265,8 @@ class _PickImageButtonState extends State<PickImageButton> {
             child: ClipOval(
               child: UniversalImage(
                 source: images[index].path,
-                height: 80,
-                width: 80,
+                height: avatarSize,
+                width: avatarSize,
               ),
             ),
           ),
@@ -275,11 +281,12 @@ class _PickImageButtonState extends State<PickImageButton> {
   }
 
   Widget _buildRemainingCountBubble(int remainingCount) {
+    final bubbleSize = Responsive.w(context, 68, min: 50, max: 84);
     return Align(
       widthFactor: 0.5,
       child: Container(
-        height: 80,
-        width: 80,
+        height: bubbleSize,
+        width: bubbleSize,
         decoration: BoxDecoration(
           color: const Color(0xFF334155),
           shape: BoxShape.circle,
@@ -303,15 +310,16 @@ class _PickImageButtonState extends State<PickImageButton> {
       return const CustomIcon(icon: Icons.camera_alt);
     }
 
+    final previewSize = Responsive.w(context, 112, min: 86, max: 136);
     return Stack(
       clipBehavior: Clip.none,
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(Responsive.radius(context, 12)),
           child: UniversalImage(
             source: images.first.path,
-            height: 120,
-            width: 120,
+            height: previewSize,
+            width: previewSize,
           ),
         ),
         Positioned(
@@ -327,12 +335,16 @@ class _PickImageButtonState extends State<PickImageButton> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(8),
+        padding: .all(Responsive.w(context, 6, min: 4, max: 8)),
         decoration: const BoxDecoration(
           color: Colors.red,
           shape: BoxShape.circle,
         ),
-        child: const Icon(Icons.close, color: Colors.white, size: 16),
+        child: Icon(
+          Icons.close,
+          color: Colors.white,
+          size: Responsive.icon(context, 15),
+        ),
       ),
     );
   }

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Utils/toast.dart';
 import 'package:resto_qr/Core/Widgets/full_width_button.dart';
 import 'package:resto_qr/Core/Widgets/loading_view.dart';
@@ -44,37 +45,48 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
               appBar: AppBar(
                 leading: BackButton(),
               ),
-              body: Form(
-                key: _formKey,
-                child: Center(
-                  child: SingleChildScrollView(
-                    padding: .all(20),
-                    child: Column(
-                      children: [
-                        Text(
-                          l10n.forgotPasswordTitle,
-                          style: AppText().bold28(context),
-                          textAlign: .start,
-                        ),
-                        SizedBox(height: 12),
-                        Text(
-                          l10n.forgotPasswordDescription,
-                          style: AppText().regular16(context),
-                          textAlign: .center,
-                        ),
-                        SizedBox(height: 36),
-                        EmailTextField(
-                          controller: emailController,
-                          onChanged: (value) {
-                            isEmpty.value = value.trim().isEmpty;
-                          },
-                          onFieldSubmitted: () {
-                            check();
-                          },
-                        ),
-                        SizedBox(height: 52),
-                        verifyEmail(),
-                      ],
+              body: SafeArea(
+                child: Form(
+                  key: _formKey,
+                  child: ResponsiveConstrainedBody(
+                    maxWidth: 520,
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: Responsive.screenPadding(context, vertical: 20),
+                      child: Column(
+                        mainAxisSize: .min,
+                        children: [
+                          Text(
+                            l10n.forgotPasswordTitle,
+                            style: AppText().bold28(context),
+                            textAlign: .center,
+                          ),
+                          SizedBox(
+                            height: Responsive.h(context, 12, min: 8, max: 16),
+                          ),
+                          Text(
+                            l10n.forgotPasswordDescription,
+                            style: AppText().regular16(context),
+                            textAlign: .center,
+                          ),
+                          SizedBox(
+                            height: Responsive.h(context, 32, min: 20, max: 40),
+                          ),
+                          EmailTextField(
+                            controller: emailController,
+                            onChanged: (value) {
+                              isEmpty.value = value.trim().isEmpty;
+                            },
+                            onFieldSubmitted: () {
+                              check();
+                            },
+                          ),
+                          SizedBox(
+                            height: Responsive.h(context, 44, min: 28, max: 56),
+                          ),
+                          verifyEmail(),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -153,6 +165,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
   void dispose() {
     isEmpty.dispose();
     emailController.dispose();
+    cubit.close();
     super.dispose();
   }
 }

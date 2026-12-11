@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 
 class PhoneTextField extends StatelessWidget {
   const PhoneTextField({
@@ -65,9 +66,14 @@ class PhoneTextField extends StatelessWidget {
   }
 
   PickerDialogStyle dialogDecoration(BuildContext context) {
+    final pad = Responsive.spacing(context, 16);
     return PickerDialogStyle(
-      padding: .all(16),
-      searchFieldPadding: .only(top: 20, left: 16, right: 16),
+      padding: .all(pad),
+      searchFieldPadding: .only(
+        top: Responsive.spacing(context, 18),
+        left: pad,
+        right: pad,
+      ),
       searchFieldCursorColor: AppConstants().neonBlue,
       backgroundColor: AppTheme().primaryBackground(context),
       countryCodeStyle: AppText().caption(context),
@@ -78,49 +84,59 @@ class PhoneTextField extends StatelessWidget {
 
   InputDecoration fieldDecoration(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final radius = Responsive.radius(context, 8);
+    final hintStyle = AppText().regular14(
+      context,
+      AppTheme().secondaryText(context),
+    );
     return InputDecoration(
       filled: true,
       fillColor: AppTheme().fillColor(context),
       border: OutlineInputBorder(
-        borderRadius: .circular(8),
+        borderRadius: .circular(radius),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: .circular(8),
+        borderRadius: .circular(radius),
         borderSide: BorderSide(color: AppConstants().errorRed),
       ),
       disabledBorder: OutlineInputBorder(
-        borderRadius: .circular(8),
+        borderRadius: .circular(radius),
       ),
       labelText: l10n.phoneNumber,
-      prefixIcon: Icon(Icons.phone),
-      prefixIconColor: Color(0xFF64748B),
+      prefixIcon: Icon(Icons.phone, size: Responsive.icon(context, 20)),
+      prefixIconColor: const Color(0xFF64748B),
       hintText: l10n.enterYourPhoneNumber,
-      hintStyle: AppText().caption(context).copyWith(fontSize: 16),
-      labelStyle: AppText().caption(context).copyWith(fontSize: 16),
+      hintStyle: hintStyle,
+      labelStyle: hintStyle,
     );
   }
 
   InputDecoration searchCountryDecoration(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final radius = Responsive.radius(context, 8);
+    final hintStyle = AppText().regular14(
+      context,
+      AppTheme().secondaryText(context),
+    );
     return InputDecoration(
       filled: true,
       fillColor: AppTheme().fillColor(context),
       border: OutlineInputBorder(
-        borderRadius: .circular(8),
+        borderRadius: .circular(radius),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: .circular(8),
+        borderRadius: .circular(radius),
         borderSide: BorderSide(color: AppConstants().errorRed),
       ),
       disabledBorder: OutlineInputBorder(
-        borderRadius: .circular(8),
+        borderRadius: .circular(radius),
       ),
       labelText: l10n.searchCountry,
-      prefixIcon: Icon(Icons.search),
-      prefixIconColor: Color(0xFF64748B),
+      prefixIcon: Icon(Icons.search, size: Responsive.icon(context, 20)),
+      prefixIconColor: const Color(0xFF64748B),
       hintText: l10n.enterCountryNameOrCode,
-      hintStyle: AppText().caption(context).copyWith(fontSize: 16),
-      labelStyle: AppText().caption(context).copyWith(fontSize: 16),
+      hintStyle: hintStyle,
+      labelStyle: hintStyle,
     );
   }
 }

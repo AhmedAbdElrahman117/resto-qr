@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 
 class SocialMediaButton extends StatelessWidget {
   const SocialMediaButton({
@@ -21,17 +22,22 @@ class SocialMediaButton extends StatelessWidget {
       onPressed: onPressed,
       label: Text(
         label,
+        maxLines: 1,
+        overflow: .ellipsis,
         style: AppText().semiBold14(context),
       ),
       icon: SvgPicture.asset(
         image,
-        width: 36,
+        width: Responsive.w(context, 28, min: 22, max: 36),
       ),
       style: ElevatedButton.styleFrom(
         backgroundColor: AppTheme().fillColor(context),
-        padding: EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+        padding: .symmetric(
+          horizontal: Responsive.spacing(context, 22),
+          vertical: Responsive.spacing(context, 12),
+        ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(8),
+          borderRadius: .circular(Responsive.radius(context, 8)),
           side: BorderSide(color: AppTheme().borderColor(context)),
         ),
       ),

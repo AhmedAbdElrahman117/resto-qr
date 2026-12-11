@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 
 class PasswordConstraintCard extends StatelessWidget {
   const PasswordConstraintCard({
@@ -47,14 +48,17 @@ class PasswordConstraintCard extends StatelessWidget {
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: .symmetric(
+        horizontal: Responsive.spacing(context, 14),
+        vertical: Responsive.spacing(context, 11),
+      ),
       decoration: BoxDecoration(
         color: _bgColor(c),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(Responsive.radius(context, 12)),
         border: Border.all(color: _borderColor(c, context)),
       ),
       child: Row(
-        spacing: 12,
+        spacing: Responsive.spacing(context, 12),
         children: [
           // ── icon ────────────────────────────────────────────────────────────
           AnimatedSwitcher(
@@ -67,7 +71,7 @@ class PasswordConstraintCard extends StatelessWidget {
               _icon,
               key: ValueKey(constraint),
               color: _iconColor(c),
-              size: 20,
+              size: Responsive.icon(context, 20),
             ),
           ),
 

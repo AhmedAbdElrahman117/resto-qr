@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Utils/toast.dart';
 import 'package:resto_qr/Core/Widgets/custom_icon.dart';
 import 'package:resto_qr/Core/Widgets/loading_view.dart';
@@ -45,46 +46,92 @@ class _OtpVerificationViewState extends State<OtpVerificationView> {
               children: [
                 Scaffold(
                   appBar: AppBar(),
-                  body: Center(
-                    child: SingleChildScrollView(
-                      padding: .all(20),
-                      child: Column(
-                        mainAxisAlignment: .center,
-                        children: [
-                          CustomIcon(icon: Icons.email),
-                          SizedBox(height: 20),
-                          Text(
-                            l10n.enterVerificationCode,
-                            style: AppText().bold24(context),
-                          ),
-                          SizedBox(height: 12),
-                          introText(context),
-                          SizedBox(height: 40),
-                          OtpTextField(
-                            controller: otpController,
-                            onCompleted: (value) async {
-                              if (value.trim().isNotEmpty) {
-                                context.read<OtpCubit>().verifyOTP(code: value);
-                              }
-                            },
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return l10n.otpRequired;
-                              }
-                              return null;
-                            },
-                          ),
-                          SizedBox(height: 32),
-                          OtpTimer(seconds: timer),
-                          SizedBox(height: 20),
-                          ResendCodeButton(
-                            seconds: timer,
-                            onTap: () async {
-                              timer.checkTriesCount();
-                              context.read<OtpCubit>().sendOTP();
-                            },
-                          ),
-                        ],
+                  body: SafeArea(
+                    child: ResponsiveConstrainedBody(
+                      maxWidth: 520,
+                      child: SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        padding: Responsive.screenPadding(
+                          context,
+                          vertical: 20,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: .center,
+                          mainAxisSize: .min,
+                          children: [
+                            CustomIcon(icon: Icons.email),
+                            SizedBox(
+                              height: Responsive.h(
+                                context,
+                                18,
+                                min: 12,
+                                max: 24,
+                              ),
+                            ),
+                            Text(
+                              l10n.enterVerificationCode,
+                              textAlign: .center,
+                              style: AppText().bold24(context),
+                            ),
+                            SizedBox(
+                              height: Responsive.h(
+                                context,
+                                10,
+                                min: 8,
+                                max: 14,
+                              ),
+                            ),
+                            introText(context),
+                            SizedBox(
+                              height: Responsive.h(
+                                context,
+                                32,
+                                min: 20,
+                                max: 42,
+                              ),
+                            ),
+                            OtpTextField(
+                              controller: otpController,
+                              onCompleted: (value) async {
+                                if (value.trim().isNotEmpty) {
+                                  context.read<OtpCubit>().verifyOTP(
+                                    code: value,
+                                  );
+                                }
+                              },
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return l10n.otpRequired;
+                                }
+                                return null;
+                              },
+                            ),
+                            SizedBox(
+                              height: Responsive.h(
+                                context,
+                                28,
+                                min: 18,
+                                max: 36,
+                              ),
+                            ),
+                            OtpTimer(seconds: timer),
+                            SizedBox(
+                              height: Responsive.h(
+                                context,
+                                16,
+                                min: 10,
+                                max: 22,
+                              ),
+                            ),
+                            ResendCodeButton(
+                              seconds: timer,
+                              onTap: () async {
+                                timer.checkTriesCount();
+                                context.read<OtpCubit>().sendOTP();
+                              },
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -118,7 +165,7 @@ class _OtpVerificationViewState extends State<OtpVerificationView> {
       otpController.clear();
       widget.onError?.call(state.message);
       Toast().showError(
-        title: AppLocalization.of(context).loginFailed,
+        title: AppLocalization.of(context).error,
         description: state.message,
       );
     }
@@ -142,6 +189,7 @@ class _OtpVerificationViewState extends State<OtpVerificationView> {
 
   @override
   void dispose() {
+    otpController.dispose();
     timer.dispose();
     super.dispose();
   }

@@ -5,6 +5,7 @@ import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_text_field.dart';
 import 'package:resto_qr/Feature/Auth/Helper/business_info_helper.dart';
 import 'package:resto_qr/Feature/Auth/Widgets/pick_image_button.dart';
@@ -23,10 +24,18 @@ class SignUpBusinessInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final fieldGap = Responsive.h(context, 16, min: 12, max: 20);
     return Form(
       key: businessInfoHelper.businessInfo,
       child: SingleChildScrollView(
-        padding: const .fromLTRB(20, 24, 20, 40),
+        physics: const BouncingScrollPhysics(),
+        padding: .fromLTRB(
+          hPad,
+          Responsive.h(context, 20, min: 12, max: 24),
+          hPad,
+          Responsive.h(context, 32, min: 20, max: 40),
+        ),
         child: Column(
           crossAxisAlignment: .start,
           children: [
@@ -34,29 +43,29 @@ class SignUpBusinessInfo extends StatelessWidget {
               l10n.businessInfo,
               style: AppText().bold24(context),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: Responsive.h(context, 6, min: 4, max: 10)),
             Text(
               l10n.addRestaurantDetails,
               style: AppText().regular14(context),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: Responsive.h(context, 20, min: 14, max: 26)),
             PickImageButton(
               title: l10n.uploadRestaurantLogo,
               onImageSelected: (imagePath) {
                 businessInfoHelper.image = imagePath;
               },
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: Responsive.h(context, 20, min: 14, max: 26)),
             nameTextField(),
-            const SizedBox(height: 16),
+            SizedBox(height: fieldGap),
             locationTextField(context),
-            const SizedBox(height: 16),
+            SizedBox(height: fieldGap),
             addressTextField(),
-            const SizedBox(height: 16),
+            SizedBox(height: fieldGap),
             _BusinessHoursSection(
               businessInfoHelper: businessInfoHelper,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: fieldGap),
             descriptionTextField(),
           ],
         ),
@@ -173,48 +182,59 @@ class _BusinessHoursSection extends StatelessWidget {
           l10n.openingHours,
           style: AppText().semiBold14(context),
         ),
-        const SizedBox(height: 10),
-        Row(
-          crossAxisAlignment: .start,
-          children: [
-            Expanded(
-              child: _TimePickerField(
-                notifier: businessInfoHelper.openTime,
-                label: l10n.openTime,
-                placeholder: l10n.selectOpenTime,
-                icon: Icons.wb_sunny_outlined,
-                defaultInitialTime: const TimeOfDay(hour: 9, minute: 0),
-                validator: (value) {
-                  if (value == null) {
-                    return l10n.openTimeRequired;
-                  }
-                  return null;
-                },
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _TimePickerField(
-                notifier: businessInfoHelper.closeTime,
-                label: l10n.closeTime,
-                placeholder: l10n.selectCloseTime,
-                icon: Icons.nights_stay_outlined,
-                defaultInitialTime: const TimeOfDay(hour: 23, minute: 0),
-                validator: (value) {
-                  if (value == null) {
-                    return l10n.closeTimeRequired;
-                  }
-                  final open = businessInfoHelper.openTime.value;
-                  if (open != null &&
-                      open.hour == value.hour &&
-                      open.minute == value.minute) {
-                    return l10n.closeTimeSameAsOpen;
-                  }
-                  return null;
-                },
-              ),
-            ),
-          ],
+        SizedBox(height: Responsive.h(context, 10, min: 8, max: 14)),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final openPicker = _TimePickerField(
+              notifier: businessInfoHelper.openTime,
+              label: l10n.openTime,
+              placeholder: l10n.selectOpenTime,
+              icon: Icons.wb_sunny_outlined,
+              defaultInitialTime: const TimeOfDay(hour: 9, minute: 0),
+              validator: (value) {
+                if (value == null) {
+                  return l10n.openTimeRequired;
+                }
+                return null;
+              },
+            );
+
+            final closePicker = _TimePickerField(
+              notifier: businessInfoHelper.closeTime,
+              label: l10n.closeTime,
+              placeholder: l10n.selectCloseTime,
+              icon: Icons.nights_stay_outlined,
+              defaultInitialTime: const TimeOfDay(hour: 23, minute: 0),
+              validator: (value) {
+                if (value == null) {
+                  return l10n.closeTimeRequired;
+                }
+                final open = businessInfoHelper.openTime.value;
+                if (open != null &&
+                    open.hour == value.hour &&
+                    open.minute == value.minute) {
+                  return l10n.closeTimeSameAsOpen;
+                }
+                return null;
+              },
+            );
+
+            if (constraints.maxWidth < 310) {
+              return Column(
+                spacing: Responsive.spacing(context, 10),
+                children: [openPicker, closePicker],
+              );
+            }
+
+            return Row(
+              crossAxisAlignment: .start,
+              children: [
+                Expanded(child: openPicker),
+                SizedBox(width: Responsive.spacing(context, 12)),
+                Expanded(child: closePicker),
+              ],
+            );
+          },
         ),
       ],
     );
@@ -278,12 +298,15 @@ class _TimePickerField extends StatelessWidget {
               children: [
                 InkWell(
                   onTap: () => _pickTime(context, field),
-                  borderRadius: .circular(8),
+                  borderRadius: .circular(Responsive.radius(context, 8)),
                   child: Container(
-                    padding: const .symmetric(horizontal: 12, vertical: 12),
+                    padding: .symmetric(
+                      horizontal: Responsive.spacing(context, 12),
+                      vertical: Responsive.spacing(context, 12),
+                    ),
                     decoration: BoxDecoration(
                       color: theme.fillColor(context),
-                      borderRadius: .circular(8),
+                      borderRadius: .circular(Responsive.radius(context, 8)),
                       border: .all(
                         color: hasError
                             ? constants.errorRed
@@ -296,12 +319,12 @@ class _TimePickerField extends StatelessWidget {
                       children: [
                         Icon(
                           icon,
-                          size: 20,
+                          size: Responsive.icon(context, 20),
                           color: isSelected
                               ? constants.neonBlue
                               : theme.iconColor(context),
                         ),
-                        const SizedBox(width: 10),
+                        SizedBox(width: Responsive.spacing(context, 10)),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: .start,
@@ -311,9 +334,10 @@ class _TimePickerField extends StatelessWidget {
                                 label,
                                 maxLines: 1,
                                 overflow: .ellipsis,
-                                style: AppText()
-                                    .caption(context)
-                                    .copyWith(fontSize: 12),
+                                style: AppText().regular12(
+                                  context,
+                                  theme.secondaryText(context),
+                                ),
                               ),
                               const SizedBox(height: 2),
                               Text(
@@ -343,15 +367,12 @@ class _TimePickerField extends StatelessWidget {
                 if (hasError) ...[
                   const SizedBox(height: 6),
                   Padding(
-                    padding: const .symmetric(horizontal: 12),
+                    padding: .symmetric(
+                      horizontal: Responsive.spacing(context, 12),
+                    ),
                     child: Text(
                       field.errorText!,
-                      style: AppText()
-                          .caption(context)
-                          .copyWith(
-                            color: constants.errorRed,
-                            fontSize: 12,
-                          ),
+                      style: AppText().regular12(context, constants.errorRed),
                     ),
                   ),
                 ],

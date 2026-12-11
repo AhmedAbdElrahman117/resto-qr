@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_text_field.dart';
 import 'package:resto_qr/Feature/Auth/Helper/account_info_helper.dart';
 import 'package:resto_qr/Feature/Auth/Widgets/confirm_password_text_field.dart';
@@ -20,11 +21,19 @@ class SignUpAccountInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final fieldGap = Responsive.h(context, 12, min: 10, max: 16);
     accountInfoHelper.constraintController.applyLocalizedTitles(context);
     return Form(
       key: accountInfoHelper.accountInfo,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 24, 20, 40),
+        physics: const BouncingScrollPhysics(),
+        padding: .fromLTRB(
+          hPad,
+          Responsive.h(context, 20, min: 12, max: 24),
+          hPad,
+          Responsive.h(context, 32, min: 20, max: 40),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -32,27 +41,27 @@ class SignUpAccountInfo extends StatelessWidget {
               l10n.accountInfo,
               style: AppText().bold24(context),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: Responsive.h(context, 6, min: 4, max: 10)),
             Text(
               l10n.createLoginCredentials,
               style: AppText().regular14(context),
             ),
-            const SizedBox(height: 36),
+            SizedBox(height: Responsive.h(context, 28, min: 18, max: 36)),
 
             userNameField(context),
-            const SizedBox(height: 12),
+            SizedBox(height: fieldGap),
             EmailTextField(
               controller: accountInfoHelper.emailController,
               focusNode: accountInfoHelper.emailFocus,
               nextFocus: accountInfoHelper.phoneFocus,
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: fieldGap),
             PhoneTextField(
               controller: accountInfoHelper.phoneController,
               focusNode: accountInfoHelper.phoneFocus,
               nextFocus: accountInfoHelper.passwordFocus,
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: fieldGap),
             PasswordTextField(
               controller: accountInfoHelper.passwordController,
               focusNode: accountInfoHelper.passwordFocus,
@@ -63,14 +72,14 @@ class SignUpAccountInfo extends StatelessWidget {
               validator: (value) => accountInfoHelper.constraintController
                   .validatePassword(context, value),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: fieldGap),
             ConfirmPasswordTextField(
               controller: accountInfoHelper.confirmPasswordController,
               passwordController: accountInfoHelper.passwordController,
               focusNode: accountInfoHelper.confirmPasswordFocus,
             ),
-            const SizedBox(height: 16),
-            passwordConstraints(),
+            SizedBox(height: Responsive.h(context, 16, min: 12, max: 20)),
+            passwordConstraints(context),
           ],
         ),
       ),
@@ -95,12 +104,12 @@ class SignUpAccountInfo extends StatelessWidget {
     );
   }
 
-  Widget passwordConstraints() {
+  Widget passwordConstraints(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: Column(
         crossAxisAlignment: .start,
-        spacing: 16,
+        spacing: Responsive.spacing(context, 12),
         children: accountInfoHelper.constraintController.constraints!
             .map(
               (e) => ValueListenableBuilder(

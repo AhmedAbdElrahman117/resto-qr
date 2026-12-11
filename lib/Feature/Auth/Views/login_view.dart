@@ -8,6 +8,7 @@ import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Utils/toast.dart';
 import 'package:resto_qr/Core/Widgets/full_width_button.dart';
 import 'package:resto_qr/Core/Widgets/loading_view.dart';
@@ -97,155 +98,319 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
                 ),
               ),
               child: SafeArea(
-                child: CustomScrollView(
-                  physics: const ClampingScrollPhysics(),
-                  slivers: [
-                    SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: Column(
-                        mainAxisAlignment: .spaceBetween,
-                        children: [
-                          Expanded(
-                            child:
-                                Padding(
-                                      padding: const .fromLTRB(24, 32, 24, 28),
-                                      child: Column(
-                                        mainAxisAlignment: .center,
-                                        children: [
-                                          LogoBox(
-                                            padding: 22,
-                                            radius: 18,
-                                            child: SvgPicture.asset(
-                                              Assets.imagesLoginLogo,
-                                              width: 40,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 22),
-                                          Text(
-                                            'RestoQR',
-                                            style: AppText().bold26(context),
-                                          ),
-                                          const SizedBox(height: 8),
-                                          Text(
-                                            l10n.restQrTagline,
-                                            style: AppText().regular14(context),
-                                          ),
-                                        ],
-                                      ),
-                                    )
-                                    .animate(
-                                      controller: _logoController,
-                                      autoPlay: false,
-                                    )
-                                    .fadeIn(
-                                      delay: const Duration(milliseconds: 250),
-                                      duration: _logoController.duration,
-                                    ),
-                          ),
-                          Align(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 560),
-                              child: Material(
-                                elevation: 24,
-                                color: AppTheme().sheetColor(context),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: const .only(
-                                    topLeft: .circular(28),
-                                    topRight: .circular(28),
-                                  ),
-                                  side: .new(
-                                    color: AppTheme().borderColor(context),
-                                    width: 1.5,
-                                  ),
-                                ),
-                                child: Padding(
-                                  padding: const .fromLTRB(24, 14, 24, 30),
-                                  child: Form(
-                                    key: _formKey,
-                                    child: Column(
-                                      mainAxisSize: .min,
-                                      children: [
-                                        Container(
-                                          width: 42,
-                                          height: 4,
-                                          decoration: BoxDecoration(
-                                            color: AppTheme().borderColor(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final horizontalPad = Responsive.horizontalPadding(
+                      constraints.maxWidth,
+                    );
+                    final isShort = Responsive.isShortHeight(
+                      constraints.maxHeight,
+                    );
+                    final logoWidth = Responsive.w(
+                      context,
+                      isShort ? 34 : 40,
+                      min: 30,
+                      max: 48,
+                    );
+                    final logoPadding = Responsive.w(
+                      context,
+                      isShort ? 16 : 20,
+                      min: 14,
+                      max: 24,
+                    );
+                    final sheetRadius = Responsive.radius(context, 28);
+
+                    return CustomScrollView(
+                      physics: const ClampingScrollPhysics(),
+                      slivers: [
+                        SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: Column(
+                            mainAxisAlignment: .spaceBetween,
+                            children: [
+                              Expanded(
+                                child:
+                                    Padding(
+                                          padding: .fromLTRB(
+                                            horizontalPad,
+                                            Responsive.h(
                                               context,
+                                              24,
+                                              min: 14,
+                                              max: 34,
                                             ),
-                                            borderRadius: .circular(4),
-                                          ),
-                                        ),
-                                        const SizedBox(height: 24),
-                                        Align(
-                                          alignment: .centerLeft,
-                                          child: Text(
-                                            l10n.welcomeBack,
-                                            style: AppText().bold24(context),
-                                          ),
-                                        ),
-                                        const SizedBox(height: 6),
-                                        Align(
-                                          alignment: .centerLeft,
-                                          child: Text(
-                                            l10n.signInToContinue,
-                                            style: AppText().regular14(context),
-                                          ),
-                                        ),
-                                        const SizedBox(height: 28),
-                                        EmailTextField(
-                                          controller: emailController,
-                                          focusNode: emailFocus,
-                                          nextFocus: passwordFocus,
-                                        ),
-                                        const SizedBox(height: 20),
-                                        PasswordTextField(
-                                          controller: passwordController,
-                                          focusNode: passwordFocus,
-                                          onFieldSubmitted: login,
-                                        ),
-                                        const SizedBox(height: 16),
-                                        const Align(
-                                          alignment: .centerRight,
-                                          child: ForgotPasswordButton(),
-                                        ),
-                                        const SizedBox(height: 24),
-                                        FullWidthButton(
-                                          labelText: l10n.login,
-                                          icon: Icons.login_rounded,
-                                          onPressed: login,
-                                        ),
-                                        const SizedBox(height: 28),
-                                        const CreateAccountButton(),
-                                        const SizedBox(height: 14),
-                                        Row(
-                                          mainAxisAlignment: .center,
-                                          children: [
-                                            Icon(
-                                              Icons.verified_user_outlined,
-                                              size: 16,
-                                              color:
-                                                  AppConstants().successColor,
+                                            horizontalPad,
+                                            Responsive.h(
+                                              context,
+                                              20,
+                                              min: 12,
+                                              max: 28,
                                             ),
-                                            const SizedBox(width: 6),
-                                            Text(
-                                              l10n.secureAccountAccess,
-                                              style: AppText().smallTag(
-                                                context,
+                                          ),
+                                          child: Column(
+                                            mainAxisAlignment: .center,
+                                            children: [
+                                              LogoBox(
+                                                padding: logoPadding,
+                                                radius: Responsive.radius(
+                                                  context,
+                                                  18,
+                                                ),
+                                                child: SvgPicture.asset(
+                                                  Assets.imagesLoginLogo,
+                                                  width: logoWidth,
+                                                ),
                                               ),
+                                              SizedBox(
+                                                height: Responsive.h(
+                                                  context,
+                                                  18,
+                                                  min: 10,
+                                                  max: 22,
+                                                ),
+                                              ),
+                                              Text(
+                                                'RestoQR',
+                                                style: AppText().bold26(
+                                                  context,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                height: Responsive.h(
+                                                  context,
+                                                  6,
+                                                  min: 4,
+                                                  max: 10,
+                                                ),
+                                              ),
+                                              Text(
+                                                l10n.restQrTagline,
+                                                textAlign: .center,
+                                                style: AppText().regular14(
+                                                  context,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        )
+                                        .animate(
+                                          controller: _logoController,
+                                          autoPlay: false,
+                                        )
+                                        .fadeIn(
+                                          delay: const Duration(
+                                            milliseconds: 250,
+                                          ),
+                                          duration: _logoController.duration,
+                                        ),
+                              ),
+                              Align(
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 560,
+                                  ),
+                                  child: Material(
+                                    elevation: 24,
+                                    color: AppTheme().sheetColor(context),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: .only(
+                                        topLeft: .circular(sheetRadius),
+                                        topRight: .circular(sheetRadius),
+                                      ),
+                                      side: .new(
+                                        color: AppTheme().borderColor(context),
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    child: Padding(
+                                      padding: .fromLTRB(
+                                        horizontalPad + 4,
+                                        Responsive.h(
+                                          context,
+                                          14,
+                                          min: 10,
+                                          max: 18,
+                                        ),
+                                        horizontalPad + 4,
+                                        Responsive.h(
+                                          context,
+                                          26,
+                                          min: 18,
+                                          max: 32,
+                                        ),
+                                      ),
+                                      child: Form(
+                                        key: _formKey,
+                                        child: Column(
+                                          mainAxisSize: .min,
+                                          children: [
+                                            Container(
+                                              width: Responsive.w(
+                                                context,
+                                                42,
+                                                min: 34,
+                                                max: 50,
+                                              ),
+                                              height: 4,
+                                              decoration: BoxDecoration(
+                                                color: AppTheme().borderColor(
+                                                  context,
+                                                ),
+                                                borderRadius: .circular(4),
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              height: Responsive.h(
+                                                context,
+                                                20,
+                                                min: 14,
+                                                max: 24,
+                                              ),
+                                            ),
+                                            Align(
+                                              alignment:
+                                                  AlignmentDirectional
+                                                      .centerStart,
+                                              child: Text(
+                                                l10n.welcomeBack,
+                                                style: AppText().bold24(
+                                                  context,
+                                                ),
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              height: Responsive.h(
+                                                context,
+                                                6,
+                                                min: 4,
+                                                max: 8,
+                                              ),
+                                            ),
+                                            Align(
+                                              alignment:
+                                                  AlignmentDirectional
+                                                      .centerStart,
+                                              child: Text(
+                                                l10n.signInToContinue,
+                                                style: AppText().regular14(
+                                                  context,
+                                                ),
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              height: Responsive.h(
+                                                context,
+                                                24,
+                                                min: 16,
+                                                max: 28,
+                                              ),
+                                            ),
+                                            EmailTextField(
+                                              controller: emailController,
+                                              focusNode: emailFocus,
+                                              nextFocus: passwordFocus,
+                                            ),
+                                            SizedBox(
+                                              height: Responsive.h(
+                                                context,
+                                                16,
+                                                min: 12,
+                                                max: 20,
+                                              ),
+                                            ),
+                                            PasswordTextField(
+                                              controller: passwordController,
+                                              focusNode: passwordFocus,
+                                              onFieldSubmitted: login,
+                                            ),
+                                            SizedBox(
+                                              height: Responsive.h(
+                                                context,
+                                                12,
+                                                min: 8,
+                                                max: 16,
+                                              ),
+                                            ),
+                                            const Align(
+                                              alignment:
+                                                  AlignmentDirectional
+                                                      .centerEnd,
+                                              child: ForgotPasswordButton(),
+                                            ),
+                                            SizedBox(
+                                              height: Responsive.h(
+                                                context,
+                                                20,
+                                                min: 14,
+                                                max: 24,
+                                              ),
+                                            ),
+                                            FullWidthButton(
+                                              labelText: l10n.login,
+                                              icon: Icons.login_rounded,
+                                              onPressed: login,
+                                            ),
+                                            SizedBox(
+                                              height: Responsive.h(
+                                                context,
+                                                22,
+                                                min: 16,
+                                                max: 28,
+                                              ),
+                                            ),
+                                            const CreateAccountButton(),
+                                            SizedBox(
+                                              height: Responsive.h(
+                                                context,
+                                                12,
+                                                min: 8,
+                                                max: 16,
+                                              ),
+                                            ),
+                                            Row(
+                                              mainAxisAlignment: .center,
+                                              mainAxisSize: .min,
+                                              children: [
+                                                Icon(
+                                                  Icons.verified_user_outlined,
+                                                  size: Responsive.icon(
+                                                    context,
+                                                    16,
+                                                  ),
+                                                  color: AppConstants()
+                                                      .successColor,
+                                                ),
+                                                SizedBox(
+                                                  width: Responsive.spacing(
+                                                    context,
+                                                    6,
+                                                  ),
+                                                ),
+                                                Flexible(
+                                                  child: Text(
+                                                    l10n.secureAccountAccess,
+                                                    maxLines: 1,
+                                                    overflow: .ellipsis,
+                                                    style: AppText().smallTag(
+                                                      context,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ],
                                         ),
-                                      ],
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
+                            ],
                           ),
-                        ],
-                      ),
-                    ),
-                  ],
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Utils/toast.dart';
 import 'package:resto_qr/Core/Widgets/full_width_button.dart';
 import 'package:resto_qr/Core/Widgets/loading_view.dart';
@@ -77,55 +78,70 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
       children: [
         Scaffold(
           appBar: AppBar(),
-          body: Form(
-            key: _formKey,
-            child: Center(
-              child: SingleChildScrollView(
-                padding: .all(20),
-                child: Column(
-                  children: [
-                    Text(
-                      l10n.changePassword,
-                      style: AppText().bold28(context),
-                      textAlign: .start,
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      l10n.changePasswordDescription,
-                      style: AppText().regular16(context),
-                      textAlign: .center,
-                    ),
-                    const SizedBox(height: 36),
-                    PasswordTextField(
-                      controller: passwordController,
-                      focusNode: passwordFocus,
-                      nextFocus: confirmPasswordFocus,
-                      onChanged: (value) {
-                        constraintController.checkPassword(value);
-                      },
-                      validator: (value) => constraintController
-                          .validatePassword(context, value),
-                    ),
-                    const SizedBox(height: 28),
-                    ConfirmPasswordTextField(
-                      controller: confirmPasswordController,
-                      passwordController: passwordController,
-                      focusNode: confirmPasswordFocus,
-                      onFieldSubmitted: () {
-                        change();
-                      },
-                    ),
-                    const SizedBox(height: 32),
-                    passwordConstraints(),
-                    const SizedBox(height: 40),
-                    FullWidthButton(
-                      icon: Icons.arrow_forward,
-                      labelText: l10n.change,
-                      onPressed: () {
-                        change();
-                      },
-                    ),
-                  ],
+          body: SafeArea(
+            child: Form(
+              key: _formKey,
+              child: ResponsiveConstrainedBody(
+                maxWidth: 520,
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: Responsive.screenPadding(context, vertical: 20),
+                  child: Column(
+                    mainAxisSize: .min,
+                    children: [
+                      Text(
+                        l10n.changePassword,
+                        style: AppText().bold28(context),
+                        textAlign: .center,
+                      ),
+                      SizedBox(
+                        height: Responsive.h(context, 12, min: 8, max: 16),
+                      ),
+                      Text(
+                        l10n.changePasswordDescription,
+                        style: AppText().regular16(context),
+                        textAlign: .center,
+                      ),
+                      SizedBox(
+                        height: Responsive.h(context, 32, min: 20, max: 40),
+                      ),
+                      PasswordTextField(
+                        controller: passwordController,
+                        focusNode: passwordFocus,
+                        nextFocus: confirmPasswordFocus,
+                        onChanged: (value) {
+                          constraintController.checkPassword(value);
+                        },
+                        validator: (value) => constraintController
+                            .validatePassword(context, value),
+                      ),
+                      SizedBox(
+                        height: Responsive.h(context, 22, min: 14, max: 28),
+                      ),
+                      ConfirmPasswordTextField(
+                        controller: confirmPasswordController,
+                        passwordController: passwordController,
+                        focusNode: confirmPasswordFocus,
+                        onFieldSubmitted: () {
+                          change();
+                        },
+                      ),
+                      SizedBox(
+                        height: Responsive.h(context, 24, min: 16, max: 32),
+                      ),
+                      passwordConstraints(),
+                      SizedBox(
+                        height: Responsive.h(context, 32, min: 22, max: 42),
+                      ),
+                      FullWidthButton(
+                        icon: Icons.arrow_forward,
+                        labelText: l10n.change,
+                        onPressed: () {
+                          change();
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -180,7 +196,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
       width: double.infinity,
       child: Column(
         crossAxisAlignment: .start,
-        spacing: 16,
+        spacing: Responsive.spacing(context, 12),
         children: constraintController.constraints!
             .map(
               (e) => ValueListenableBuilder(

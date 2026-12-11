@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/full_width_button.dart';
 
 class SuccessView extends StatelessWidget {
@@ -25,40 +26,72 @@ class SuccessView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: .center,
-      children: [
-        AspectRatio(
-          aspectRatio: 1.25 / 1,
-          child: checkImageType(),
-        ),
-        SizedBox(height: 40),
-        Text(
-          title,
-          style: AppText().bold32(context),
-          textAlign: .center,
-        ),
-        SizedBox(height: 12),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(
-            message,
-            style: AppText().regular18(context),
-            textAlign: .center,
-          ),
-        ),
-        SizedBox(height: 52),
-        if (showButton)
-          FullWidthButton(
-            icon: buttonIcon,
-            labelText: buttonTitle,
-            onPressed: onButtonPressed,
-          ),
-      ],
+    return SafeArea(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final hPad = Responsive.horizontalPadding(constraints.maxWidth);
+          final imageMaxWidth = Responsive.w(context, 250, min: 170, max: 320);
+          final imageMaxHeight = (constraints.maxHeight * 0.36).clamp(
+            130.0,
+            280.0,
+          );
+
+          return SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: ResponsiveConstrainedBody(
+                maxWidth: 520,
+                padding: .symmetric(horizontal: hPad, vertical: 20),
+                child: Column(
+                  mainAxisAlignment: .center,
+                  mainAxisSize: .min,
+                  children: [
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: imageMaxWidth,
+                        maxHeight: imageMaxHeight,
+                      ),
+                      child: checkImageType(),
+                    ),
+                    SizedBox(
+                      height: Responsive.h(context, 32, min: 20, max: 44),
+                    ),
+                    Text(
+                      title,
+                      style: AppText().bold28(context),
+                      textAlign: .center,
+                    ),
+                    SizedBox(
+                      height: Responsive.h(context, 12, min: 8, max: 16),
+                    ),
+                    Text(
+                      message,
+                      style: AppText().regular16(context).copyWith(height: 1.45),
+                      textAlign: .center,
+                    ),
+                    SizedBox(
+                      height: Responsive.h(context, 40, min: 24, max: 54),
+                    ),
+                    if (showButton)
+                      FullWidthButton(
+                        icon: buttonIcon,
+                        labelText: buttonTitle,
+                        onPressed: onButtonPressed,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 
   Widget checkImageType() {
-    return image.endsWith('svg') ? SvgPicture.asset(image) : Image.asset(image);
+    return image.endsWith('svg')
+        ? SvgPicture.asset(image, fit: BoxFit.contain)
+        : Image.asset(image, fit: BoxFit.contain);
   }
 }

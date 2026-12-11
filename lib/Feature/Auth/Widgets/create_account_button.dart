@@ -17,6 +17,7 @@ class CreateAccountButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
     return RichText(
+      textAlign: .center,
       text: TextSpan(
         text: l10n.newToRestoQr,
         style: AppText().regular14(context),

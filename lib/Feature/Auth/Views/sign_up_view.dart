@@ -8,6 +8,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Utils/toast.dart';
 import 'package:resto_qr/Core/Widgets/full_width_button.dart';
 import 'package:resto_qr/Core/Widgets/loading_view.dart';
@@ -62,35 +63,45 @@ class _SignUpViewState extends State<SignUpView> {
               ),
               centerTitle: true,
             ),
-            body: Column(
-              children: [
-                const SizedBox(height: 16),
-                _stepIndicator(context),
-                const SizedBox(height: 8),
-                Expanded(
-                  child: PageView(
-                    physics: const NeverScrollableScrollPhysics(),
-                    controller: pageController,
-                    onPageChanged: (value) {
-                      currentPage.value = value;
-                    },
-                    children: [
-                      SignUpAccountInfo(
-                        accountInfoHelper: infoHelper,
-                      ),
-                      SignUpBusinessInfo(
-                        businessInfoHelper: businessHelper,
-                      ),
-                    ],
+            body: ResponsiveConstrainedBody(
+              maxWidth: 600,
+              child: Column(
+                children: [
+                  SizedBox(height: Responsive.h(context, 14, min: 8, max: 18)),
+                  _stepIndicator(context),
+                  SizedBox(height: Responsive.h(context, 8, min: 4, max: 12)),
+                  Expanded(
+                    child: PageView(
+                      physics: const NeverScrollableScrollPhysics(),
+                      controller: pageController,
+                      onPageChanged: (value) {
+                        currentPage.value = value;
+                      },
+                      children: [
+                        SignUpAccountInfo(
+                          accountInfoHelper: infoHelper,
+                        ),
+                        SignUpBusinessInfo(
+                          businessInfoHelper: businessHelper,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 20),
-                SafeArea(
-                  top: false,
-                  child: switchPageButton(context),
-                ),
-                const SizedBox(height: 16),
-              ],
+                  SizedBox(height: Responsive.h(context, 14, min: 10, max: 20)),
+                  SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: .symmetric(
+                        horizontal: Responsive.horizontalPadding(
+                          MediaQuery.sizeOf(context).width,
+                        ),
+                      ),
+                      child: switchPageButton(context),
+                    ),
+                  ),
+                  SizedBox(height: Responsive.h(context, 14, min: 8, max: 18)),
+                ],
+              ),
             ),
           ),
 
@@ -105,11 +116,12 @@ class _SignUpViewState extends State<SignUpView> {
 
   Widget _stepIndicator(BuildContext context) {
     final l10n = AppLocalization.of(context);
+    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
     return ValueListenableBuilder<int>(
       valueListenable: currentPage,
       builder: (_, page, _) {
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: .symmetric(horizontal: hPad),
           child: Row(
             children: [
               _stepPill(
@@ -120,11 +132,14 @@ class _SignUpViewState extends State<SignUpView> {
                 done: page > 0,
               ),
               Expanded(
-                child: Divider(
-                  color: page >= 1
-                      ? AppConstants().neonBlue
-                      : AppTheme().borderColor(context),
-                  thickness: 2,
+                child: Padding(
+                  padding: .symmetric(horizontal: Responsive.spacing(context, 8)),
+                  child: Divider(
+                    color: page >= 1
+                        ? AppConstants().neonBlue
+                        : AppTheme().borderColor(context),
+                    thickness: 2,
+                  ),
                 ),
               ),
               _stepPill(
@@ -151,12 +166,13 @@ class _SignUpViewState extends State<SignUpView> {
     final color = active
         ? AppConstants().neonBlue
         : AppTheme().secondaryText(context);
+    final circleSize = Responsive.w(context, 24, min: 20, max: 28);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 24,
-          height: 24,
+          width: circleSize,
+          height: circleSize,
           decoration: BoxDecoration(
             color: active
                 ? AppConstants().neonBlue
@@ -170,24 +186,23 @@ class _SignUpViewState extends State<SignUpView> {
           ),
           child: Center(
             child: done
-                ? const Icon(
+                ? Icon(
                     Icons.check_rounded,
                     color: Colors.white,
-                    size: 14,
+                    size: Responsive.icon(context, 14),
                   )
                 : Text(
                     '${index + 1}',
-                    style: TextStyle(
-                      color: active
+                    style: AppText().regular12(
+                      context,
+                      active
                           ? Colors.white
                           : AppTheme().secondaryText(context),
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    ).copyWith(fontWeight: .bold),
                   ),
           ),
         ),
-        const SizedBox(width: 6),
+        SizedBox(width: Responsive.spacing(context, 6)),
         Text(
           label,
           style: AppText().semiBold14(context).copyWith(color: color),
