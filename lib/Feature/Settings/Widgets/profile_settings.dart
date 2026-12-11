@@ -158,7 +158,7 @@ class _ProfileSettingsState extends State<ProfileSettings> {
     final l10n = AppLocalization.of(context);
     final user = context.read<LoginCubit>().state.user;
 
-    final hPad = Responsive.horizontalPadding(context);
+    final hPad = Responsive.horizontalPaddingOf(context);
 
     return LoadingScaffold<ProfileCubit, ProfileStates>(
       body: BlocListener<ProfileCubit, ProfileStates>(

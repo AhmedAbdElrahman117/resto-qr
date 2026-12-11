@@ -545,5 +545,13 @@
     "passwordChangeFailed": "Unable to update your password right now. Please try again.",
     "signUpFailed": "Unable to create your account right now. Please try again.",
     "categoryLiveStatusDescription": "Category is now live on your menu",
-    "categoryHiddenStatusDescription": "Category is now hidden from your menu"
+    "categoryHiddenStatusDescription": "Category is now hidden from your menu",
+    "selectYourRestaurant": "Select your restaurant",
+    "select": "Select",
+    "currentLocation": "Current Location",
+    "appCrashTitle": "We're sorry, something went wrong",
+    "appCrashDescription": "We are having trouble displaying this page. Our engineering team has been notified and is working on it.",
+    "restartApp": "Restart App",
+    "appUnderMaintenance": "App Under Maintenance",
+    "appUnderMaintenanceDescription": "We are currently upgrading the app to bring you a faster and smoother experience. Thanks for your patience—we will be back up and running very soon!"
 }

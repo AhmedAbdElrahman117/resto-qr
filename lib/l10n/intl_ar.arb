@@ -545,5 +545,13 @@
     "passwordChangeFailed": "تعذر تحديث كلمة المرور حاليًا. يرجى المحاولة مرة أخرى.",
     "signUpFailed": "تعذر إنشاء حسابك حاليًا. يرجى المحاولة مرة أخرى.",
     "categoryLiveStatusDescription": "القسم أصبح مرئيًا الآن في قائمتك",
-    "categoryHiddenStatusDescription": "القسم أصبح مخفيًا الآن من قائمتك"
+    "categoryHiddenStatusDescription": "القسم أصبح مخفيًا الآن من قائمتك",
+    "selectYourRestaurant": "اختر مطعمك",
+    "select": "اختيار",
+    "currentLocation": "الموقع الحالي",
+    "appCrashTitle": "عذرًا، حدث خطأ ما",
+    "appCrashDescription": "نواجه مشكلة في عرض هذه الصفحة. تم إبلاغ فريقنا الهندسي وهو يعمل على حلها.",
+    "restartApp": "إعادة تشغيل التطبيق",
+    "appUnderMaintenance": "التطبيق قيد الصيانة",
+    "appUnderMaintenanceDescription": "نقوم حاليًا بتحديث التطبيق لنقدم لك تجربة أسرع وأكثر سلاسة. شكرًا لصبرك — سنعود للعمل قريبًا جدًا!"
 }

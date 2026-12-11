@@ -164,7 +164,7 @@ class BannerManagementPage extends StatelessWidget {
         ),
       );
     }
-    final hPad = Responsive.horizontalPadding(context);
+    final hPad = Responsive.horizontalPaddingOf(context);
     return ResponsiveConstrainedBody(
       maxWidth: 760,
       child: ListView.separated(

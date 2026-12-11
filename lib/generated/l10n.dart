@@ -4644,6 +4644,76 @@ class S {
       args: [],
     );
   }
+
+  /// `Select your restaurant`
+  String get selectYourRestaurant {
+    return Intl.message(
+      'Select your restaurant',
+      name: 'selectYourRestaurant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select`
+  String get select {
+    return Intl.message('Select', name: 'select', desc: '', args: []);
+  }
+
+  /// `Current Location`
+  String get currentLocation {
+    return Intl.message(
+      'Current Location',
+      name: 'currentLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We're sorry, something went wrong`
+  String get appCrashTitle {
+    return Intl.message(
+      'We\'re sorry, something went wrong',
+      name: 'appCrashTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We are having trouble displaying this page. Our engineering team has been notified and is working on it.`
+  String get appCrashDescription {
+    return Intl.message(
+      'We are having trouble displaying this page. Our engineering team has been notified and is working on it.',
+      name: 'appCrashDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restart App`
+  String get restartApp {
+    return Intl.message('Restart App', name: 'restartApp', desc: '', args: []);
+  }
+
+  /// `App Under Maintenance`
+  String get appUnderMaintenance {
+    return Intl.message(
+      'App Under Maintenance',
+      name: 'appUnderMaintenance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We are currently upgrading the app to bring you a faster and smoother experience. Thanks for your patience—we will be back up and running very soon!`
+  String get appUnderMaintenanceDescription {
+    return Intl.message(
+      'We are currently upgrading the app to bring you a faster and smoother experience. Thanks for your patience—we will be back up and running very soon!',
+      name: 'appUnderMaintenanceDescription',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

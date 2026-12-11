@@ -154,6 +154,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Vue rapide des visites du menu, interactions et compteurs du catalogue",
     ),
     "anonymousCustomer": MessageLookupByLibrary.simpleMessage("Client"),
+    "appCrashDescription": MessageLookupByLibrary.simpleMessage(
+      "Nous rencontrons des difficultés pour afficher cette page. Notre équipe technique a été informée et travaille dessus.",
+    ),
+    "appCrashTitle": MessageLookupByLibrary.simpleMessage(
+      "Désolé, une erreur s\'est produite",
+    ),
+    "appUnderMaintenance": MessageLookupByLibrary.simpleMessage(
+      "Application en maintenance",
+    ),
+    "appUnderMaintenanceDescription": MessageLookupByLibrary.simpleMessage(
+      "Nous mettons actuellement l\'application à jour pour vous offrir une expérience plus rapide et plus fluide. Merci pour votre patience — nous serons très bientôt de retour !",
+    ),
     "applyDiscount": MessageLookupByLibrary.simpleMessage(
       "Appliquer une remise",
     ),
@@ -354,6 +366,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "createAnAccount": MessageLookupByLibrary.simpleMessage(" Créer un compte"),
     "createLoginCredentials": MessageLookupByLibrary.simpleMessage(
       "Créez vos identifiants de connexion pour gérer le menu de votre restaurant.",
+    ),
+    "currentLocation": MessageLookupByLibrary.simpleMessage(
+      "Position actuelle",
     ),
     "currentPrice": m5,
     "currentSelection": MessageLookupByLibrary.simpleMessage(
@@ -1013,6 +1028,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "restQrTagline": MessageLookupByLibrary.simpleMessage(
       "Votre restaurant, à un scan de distance.",
     ),
+    "restartApp": MessageLookupByLibrary.simpleMessage(
+      "Redémarrer l\'application",
+    ),
     "restaurantAddress": MessageLookupByLibrary.simpleMessage(
       "Adresse du restaurant",
     ),
@@ -1066,6 +1084,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "securityPlatformUpdates": MessageLookupByLibrary.simpleMessage(
       "Mises à jour de sécurité et de la plateforme",
     ),
+    "select": MessageLookupByLibrary.simpleMessage("Sélectionner"),
     "selectCloseTime": MessageLookupByLibrary.simpleMessage(
       "Choisir la fermeture",
     ),
@@ -1089,6 +1108,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "selectRestaurantLocation": MessageLookupByLibrary.simpleMessage(
       "Appuyez pour sélectionner l\'emplacement de votre restaurant",
+    ),
+    "selectYourRestaurant": MessageLookupByLibrary.simpleMessage(
+      "Sélectionnez votre restaurant",
     ),
     "serverFunctionNotFound": MessageLookupByLibrary.simpleMessage(
       "La fonction serveur demandée est introuvable.",

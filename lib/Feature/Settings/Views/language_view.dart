@@ -34,7 +34,7 @@ class _LanguageViewState extends State<LanguageView> {
       (cubit) => cubit.state.languageCode,
     );
 
-    final hPad = Responsive.horizontalPadding(context);
+    final hPad = Responsive.horizontalPaddingOf(context);
 
     return Scaffold(
       body: ResponsiveConstrainedBody(

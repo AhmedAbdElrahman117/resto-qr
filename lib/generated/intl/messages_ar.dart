@@ -140,6 +140,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "ملخص مباشر لزيارات القائمة وتفاعلات العملاء وإحصاءات الكتالوج",
     ),
     "anonymousCustomer": MessageLookupByLibrary.simpleMessage("عميل"),
+    "appCrashDescription": MessageLookupByLibrary.simpleMessage(
+      "نواجه مشكلة في عرض هذه الصفحة. تم إبلاغ فريقنا الهندسي وهو يعمل على حلها.",
+    ),
+    "appCrashTitle": MessageLookupByLibrary.simpleMessage("عذرًا، حدث خطأ ما"),
+    "appUnderMaintenance": MessageLookupByLibrary.simpleMessage(
+      "التطبيق قيد الصيانة",
+    ),
+    "appUnderMaintenanceDescription": MessageLookupByLibrary.simpleMessage(
+      "نقوم حاليًا بتحديث التطبيق لنقدم لك تجربة أسرع وأكثر سلاسة. شكرًا لصبرك — سنعود للعمل قريبًا جدًا!",
+    ),
     "applyDiscount": MessageLookupByLibrary.simpleMessage("تطبيق الخصم"),
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage(
       "8 أحرف على الأقل",
@@ -313,6 +323,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "createLoginCredentials": MessageLookupByLibrary.simpleMessage(
       "أنشئ بيانات تسجيل الدخول لإدارة قائمة مطعمك.",
     ),
+    "currentLocation": MessageLookupByLibrary.simpleMessage("الموقع الحالي"),
     "currentPrice": m5,
     "currentSelection": MessageLookupByLibrary.simpleMessage("الاختيار الحالي"),
     "customPeriod": MessageLookupByLibrary.simpleMessage("فترة مخصصة"),
@@ -943,6 +954,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restQrTagline": MessageLookupByLibrary.simpleMessage(
       "مطعمك، على بُعد عملية مسح واحدة.",
     ),
+    "restartApp": MessageLookupByLibrary.simpleMessage("إعادة تشغيل التطبيق"),
     "restaurantAddress": MessageLookupByLibrary.simpleMessage("عنوان المطعم"),
     "restaurantAddressRequired": MessageLookupByLibrary.simpleMessage(
       "عنوان المطعم مطلوب",
@@ -984,6 +996,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "securityPlatformUpdates": MessageLookupByLibrary.simpleMessage(
       "تحديثات الأمان والمنصة",
     ),
+    "select": MessageLookupByLibrary.simpleMessage("اختيار"),
     "selectCloseTime": MessageLookupByLibrary.simpleMessage("اختر وقت الإغلاق"),
     "selectDateRange": MessageLookupByLibrary.simpleMessage(
       "اختر الفترة الزمنية",
@@ -1002,6 +1015,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectRestaurantLocation": MessageLookupByLibrary.simpleMessage(
       "اضغط لاختيار موقع مطعمك",
     ),
+    "selectYourRestaurant": MessageLookupByLibrary.simpleMessage("اختر مطعمك"),
     "serverFunctionNotFound": MessageLookupByLibrary.simpleMessage(
       "تعذر العثور على وظيفة الخادم المطلوبة.",
     ),

@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Models/user_model.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_container.dart';
 
 class ProfileInfo extends StatelessWidget {
@@ -13,24 +14,32 @@ class ProfileInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final avatarRadius = Responsive.w(context, 28, min: 22, max: 34);
     return CustomContainer(
-      padding: const .all(12),
+      padding: .all(Responsive.w(context, 12, min: 8, max: 16)),
       child: ListTile(
+        contentPadding: .symmetric(
+          horizontal: Responsive.w(context, 8, min: 4, max: 12),
+        ),
         leading: CircleAvatar(
           backgroundImage: info.restaurantLogoURL != null
               ? CachedNetworkImageProvider(
                   info.restaurantLogoURL!,
                 )
               : const AssetImage(Assets.imagesNoImageAvailable),
-          maxRadius: 28,
+          maxRadius: avatarRadius,
           backgroundColor: AppConstants().neonBlue,
         ),
         title: Text(
           info.userName,
+          maxLines: 1,
+          overflow: .ellipsis,
           style: AppText().bold18(context),
         ),
         subtitle: Text(
           info.restaurantName,
+          maxLines: 1,
+          overflow: .ellipsis,
           style: AppText()
               .caption(context)
               .copyWith(color: AppConstants().neonBlue),

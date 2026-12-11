@@ -545,5 +545,13 @@
     "passwordChangeFailed": "Ihr Passwort konnte derzeit nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
     "signUpFailed": "Ihr Konto konnte derzeit nicht erstellt werden. Bitte versuchen Sie es erneut.",
     "categoryLiveStatusDescription": "Kategorie ist jetzt in Ihrer Speisekarte sichtbar",
-    "categoryHiddenStatusDescription": "Kategorie ist jetzt in Ihrer Speisekarte ausgeblendet"
+    "categoryHiddenStatusDescription": "Kategorie ist jetzt in Ihrer Speisekarte ausgeblendet",
+    "selectYourRestaurant": "Wählen Sie Ihr Restaurant",
+    "select": "Auswählen",
+    "currentLocation": "Aktueller Standort",
+    "appCrashTitle": "Entschuldigung, etwas ist schiefgelaufen",
+    "appCrashDescription": "Beim Anzeigen dieser Seite ist ein Problem aufgetreten. Unser Entwicklerteam wurde benachrichtigt und arbeitet daran.",
+    "restartApp": "App neu starten",
+    "appUnderMaintenance": "App in Wartung",
+    "appUnderMaintenanceDescription": "Wir aktualisieren die App derzeit, um Ihnen ein schnelleres und reibungsloseres Erlebnis zu bieten. Vielen Dank für Ihre Geduld — wir sind sehr bald wieder da!"
 }

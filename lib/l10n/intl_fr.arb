@@ -545,5 +545,13 @@
     "passwordChangeFailed": "Impossible de mettre à jour votre mot de passe pour le moment. Veuillez réessayer.",
     "signUpFailed": "Impossible de créer votre compte pour le moment. Veuillez réessayer.",
     "categoryLiveStatusDescription": "La catégorie est maintenant visible sur votre menu",
-    "categoryHiddenStatusDescription": "La catégorie est maintenant masquée de votre menu"
+    "categoryHiddenStatusDescription": "La catégorie est maintenant masquée de votre menu",
+    "selectYourRestaurant": "Sélectionnez votre restaurant",
+    "select": "Sélectionner",
+    "currentLocation": "Position actuelle",
+    "appCrashTitle": "Désolé, une erreur s'est produite",
+    "appCrashDescription": "Nous rencontrons des difficultés pour afficher cette page. Notre équipe technique a été informée et travaille dessus.",
+    "restartApp": "Redémarrer l'application",
+    "appUnderMaintenance": "Application en maintenance",
+    "appUnderMaintenanceDescription": "Nous mettons actuellement l'application à jour pour vous offrir une expérience plus rapide et plus fluide. Merci pour votre patience — nous serons très bientôt de retour !"
 }

@@ -126,6 +126,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "菜单访问、顾客互动与商品目录数量的实时汇总",
     ),
     "anonymousCustomer": MessageLookupByLibrary.simpleMessage("顾客"),
+    "appCrashDescription": MessageLookupByLibrary.simpleMessage(
+      "我们在显示此页面时遇到了问题。我们的工程团队已收到通知，正在处理中。",
+    ),
+    "appCrashTitle": MessageLookupByLibrary.simpleMessage("抱歉，出现了一些问题"),
+    "appUnderMaintenance": MessageLookupByLibrary.simpleMessage("应用维护中"),
+    "appUnderMaintenanceDescription": MessageLookupByLibrary.simpleMessage(
+      "我们正在升级应用，以为您带来更快、更流畅的体验。感谢您的耐心等待——我们将很快恢复服务！",
+    ),
     "applyDiscount": MessageLookupByLibrary.simpleMessage("应用折扣"),
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage("至少8个字符"),
     "atLeastOneLowercase": MessageLookupByLibrary.simpleMessage(
@@ -267,6 +275,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "createLoginCredentials": MessageLookupByLibrary.simpleMessage(
       "创建登录凭据，以管理您的餐厅菜单。",
     ),
+    "currentLocation": MessageLookupByLibrary.simpleMessage("当前位置"),
     "currentPrice": m5,
     "currentSelection": MessageLookupByLibrary.simpleMessage("当前选择"),
     "customPeriod": MessageLookupByLibrary.simpleMessage("自定义"),
@@ -705,6 +714,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "resendCode": MessageLookupByLibrary.simpleMessage("重新发送验证码"),
     "resendCodeIn": MessageLookupByLibrary.simpleMessage("重新发送验证码倒计时："),
     "restQrTagline": MessageLookupByLibrary.simpleMessage("您的餐厅，一扫即达。"),
+    "restartApp": MessageLookupByLibrary.simpleMessage("重启应用"),
     "restaurantAddress": MessageLookupByLibrary.simpleMessage("餐厅地址"),
     "restaurantAddressRequired": MessageLookupByLibrary.simpleMessage(
       "餐厅地址为必填项",
@@ -734,6 +744,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "searchCountry": MessageLookupByLibrary.simpleMessage("搜索国家"),
     "secureAccountAccess": MessageLookupByLibrary.simpleMessage("安全访问账户"),
     "securityPlatformUpdates": MessageLookupByLibrary.simpleMessage("安全与平台更新"),
+    "select": MessageLookupByLibrary.simpleMessage("选择"),
     "selectCloseTime": MessageLookupByLibrary.simpleMessage("选择结束时间"),
     "selectDateRange": MessageLookupByLibrary.simpleMessage("选择日期范围"),
     "selectDateTime": MessageLookupByLibrary.simpleMessage("选择日期和时间"),
@@ -744,6 +755,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectRestaurantLocation": MessageLookupByLibrary.simpleMessage(
       "点击选择您的餐厅位置",
     ),
+    "selectYourRestaurant": MessageLookupByLibrary.simpleMessage("选择您的餐厅"),
     "serverFunctionNotFound": MessageLookupByLibrary.simpleMessage(
       "找不到请求的服务器函数。",
     ),

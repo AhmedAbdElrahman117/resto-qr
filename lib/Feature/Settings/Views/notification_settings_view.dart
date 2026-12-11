@@ -14,7 +14,7 @@ class NotificationSettingsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(context);
+    final hPad = Responsive.horizontalPaddingOf(context);
     return Scaffold(
       body: ResponsiveConstrainedBody(
         maxWidth: 720,

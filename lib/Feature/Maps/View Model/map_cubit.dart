@@ -1,10 +1,12 @@
 import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:resto_qr/Core/Cubit/safe_cubit.dart';
+import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
 import 'package:resto_qr/Core/Utils/location.dart';
 import 'package:resto_qr/Feature/Maps/Repo/map_repo.dart';
@@ -124,7 +126,14 @@ class MapCubit extends Cubit<MapState> with SafeCubit {
               ),
             );
           },
-          onError: (e) => safeEmit(MapLocationError(message: e.message)),
+          onError: (e, stack) => safeEmit(
+            MapLocationError(
+              message: ExceptionHandler.handle(
+                error: e,
+                stackTrace: stack,
+              ).message,
+            ),
+          ),
         );
       },
     );

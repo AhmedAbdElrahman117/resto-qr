@@ -81,7 +81,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
       ),
     ];
 
-    final hPad = Responsive.horizontalPadding(context);
+    final hPad = Responsive.horizontalPaddingOf(context);
 
     return BlocListener<WebsiteCubit, WebsiteState>(
       listener: _listener,

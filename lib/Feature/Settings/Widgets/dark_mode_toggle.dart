@@ -4,6 +4,7 @@ import 'package:resto_qr/Core/Cubit/app_cubit.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/custom_switch_tile.dart';
 
 class DarkModeToggle extends StatelessWidget {
@@ -17,14 +18,15 @@ class DarkModeToggle extends StatelessWidget {
       color: AppConstants().neonBlue,
       backgroundColor: AppTheme().fillColor(context),
       secondry: Container(
-        padding: .all(12),
+        padding: .all(Responsive.w(context, 11, min: 8, max: 14)),
         decoration: BoxDecoration(
           color: AppConstants().neonBlue.withValues(alpha: 0.15),
-          borderRadius: .circular(12),
+          borderRadius: .circular(Responsive.radius(context, 12)),
         ),
         child: Icon(
           Icons.dark_mode,
           color: AppConstants().neonBlue,
+          size: Responsive.icon(context, 22, min: 18, max: 26),
         ),
       ),
       subtitle: l10n.darkModeDescription,

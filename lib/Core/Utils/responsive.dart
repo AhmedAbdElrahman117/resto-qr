@@ -80,6 +80,9 @@ abstract final class Responsive {
     return 24.0;
   }
 
+  static double horizontalPaddingOf(BuildContext context) =>
+      horizontalPadding(sizeOf(context).width);
+
   static EdgeInsets screenPadding(
     BuildContext context, {
     double vertical = 0,

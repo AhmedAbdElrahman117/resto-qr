@@ -71,7 +71,7 @@ class _QrCodePageState extends State<QrCodePage> {
         .restaurantName
         .trim();
 
-    final hPad = Responsive.horizontalPadding(context);
+    final hPad = Responsive.horizontalPaddingOf(context);
 
     return BlocListener<QrCodeCubit, QrCodeState>(
       listener: _listener,

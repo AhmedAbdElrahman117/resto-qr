@@ -53,7 +53,7 @@ class _FontStylePreviewState extends State<FontStylePreview> {
           physics: const BouncingScrollPhysics(),
           padding: .symmetric(
             vertical: Responsive.spacing(context, 24),
-            horizontal: Responsive.horizontalPadding(context),
+            horizontal: Responsive.horizontalPaddingOf(context),
           ),
           children: [
             Text(l10n.preview, style: AppText().semiBold16(context)),

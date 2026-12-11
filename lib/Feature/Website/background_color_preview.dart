@@ -48,7 +48,7 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
           physics: const BouncingScrollPhysics(),
           padding: .symmetric(
             vertical: Responsive.spacing(context, 24),
-            horizontal: Responsive.horizontalPadding(context),
+            horizontal: Responsive.horizontalPaddingOf(context),
           ),
           child: Column(
             crossAxisAlignment: .start,

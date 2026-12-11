@@ -545,5 +545,13 @@
     "passwordChangeFailed": "暂时无法更新您的密码，请重试。",
     "signUpFailed": "暂时无法创建您的账户，请重试。",
     "categoryLiveStatusDescription": "该分类已在菜单中公开显示",
-    "categoryHiddenStatusDescription": "该分类已从菜单中隐藏"
+    "categoryHiddenStatusDescription": "该分类已从菜单中隐藏",
+    "selectYourRestaurant": "选择您的餐厅",
+    "select": "选择",
+    "currentLocation": "当前位置",
+    "appCrashTitle": "抱歉，出现了一些问题",
+    "appCrashDescription": "我们在显示此页面时遇到了问题。我们的工程团队已收到通知，正在处理中。",
+    "restartApp": "重启应用",
+    "appUnderMaintenance": "应用维护中",
+    "appUnderMaintenanceDescription": "我们正在升级应用，以为您带来更快、更流畅的体验。感谢您的耐心等待——我们将很快恢复服务！"
 }

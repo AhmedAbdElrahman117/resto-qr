@@ -545,5 +545,13 @@
     "passwordChangeFailed": "現在パスワードを更新できません。もう一度お試しください。",
     "signUpFailed": "現在アカウントを作成できません。もう一度お試しください。",
     "categoryLiveStatusDescription": "カテゴリがメニューに公開されました",
-    "categoryHiddenStatusDescription": "カテゴリがメニューから非表示になりました"
+    "categoryHiddenStatusDescription": "カテゴリがメニューから非表示になりました",
+    "selectYourRestaurant": "レストランを選択してください",
+    "select": "選択",
+    "currentLocation": "現在地",
+    "appCrashTitle": "申し訳ありません、問題が発生しました",
+    "appCrashDescription": "このページの表示中に問題が発生しました。エンジニアリングチームに通知され、対応中です。",
+    "restartApp": "アプリを再起動",
+    "appUnderMaintenance": "メンテナンス中",
+    "appUnderMaintenanceDescription": "より高速で快適な体験をお届けするため、アプリをアップグレードしています。ご不便をおかけしますが、まもなく再開いたします！"
 }

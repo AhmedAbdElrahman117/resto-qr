@@ -3,6 +3,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Feature/Settings/Models/language_model.dart';
 
 class LanguageOptionTile extends StatelessWidget {
@@ -17,8 +18,13 @@ class LanguageOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final flagSize = Responsive.w(context, 38, min: 30, max: 44);
     return RadioListTile(
       value: language.code,
+      contentPadding: .symmetric(
+        horizontal: Responsive.w(context, 12, min: 8, max: 16),
+        vertical: Responsive.w(context, 4, min: 2, max: 6),
+      ),
       title: Text(language.name, style: AppText().bold16(context)),
       subtitle: Text(
         isSelected()
@@ -30,13 +36,13 @@ class LanguageOptionTile extends StatelessWidget {
               color: isSelected() ? AppConstants().neonBlue : null,
             ),
       ),
-      secondary: Image.asset(language.flag, width: 40, height: 40),
+      secondary: Image.asset(language.flag, width: flagSize, height: flagSize),
       tileColor: AppTheme().fillColor(context),
       selected: isSelected(),
       selectedTileColor: AppConstants().neonBlue.withValues(alpha: 0.1),
       activeColor: AppConstants().neonBlue,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: .circular(Responsive.radius(context, 12)),
         side: BorderSide(
           color: isSelected()
               ? AppConstants().neonBlue

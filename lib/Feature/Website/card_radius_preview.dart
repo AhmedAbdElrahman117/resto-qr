@@ -59,7 +59,7 @@ class _CardRadiusPreviewState extends State<CardRadiusPreview> {
           physics: const BouncingScrollPhysics(),
           padding: .symmetric(
             vertical: Responsive.spacing(context, 24),
-            horizontal: Responsive.horizontalPadding(context),
+            horizontal: Responsive.horizontalPaddingOf(context),
           ),
           child: Column(
             crossAxisAlignment: .start,

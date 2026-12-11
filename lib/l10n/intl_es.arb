@@ -545,5 +545,13 @@
     "passwordChangeFailed": "No se pudo actualizar tu contraseña en este momento. Inténtalo de nuevo.",
     "signUpFailed": "No se pudo crear tu cuenta en este momento. Inténtalo de nuevo.",
     "categoryLiveStatusDescription": "La categoría ahora está visible en tu menú",
-    "categoryHiddenStatusDescription": "La categoría ahora está oculta de tu menú"
+    "categoryHiddenStatusDescription": "La categoría ahora está oculta de tu menú",
+    "selectYourRestaurant": "Selecciona tu restaurante",
+    "select": "Seleccionar",
+    "currentLocation": "Ubicación actual",
+    "appCrashTitle": "Lo sentimos, algo salió mal",
+    "appCrashDescription": "Tenemos problemas para mostrar esta página. Nuestro equipo de ingeniería ha sido notificado y está trabajando en ello.",
+    "restartApp": "Reiniciar aplicación",
+    "appUnderMaintenance": "Aplicación en mantenimiento",
+    "appUnderMaintenanceDescription": "Actualmente estamos actualizando la aplicación para ofrecerte una experiencia más rápida y fluida. ¡Gracias por tu paciencia, volveremos muy pronto!"
 }

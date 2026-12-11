@@ -21,7 +21,7 @@ class ShareOptionsSheet extends StatelessWidget {
         maxWidth: 560,
         child: Padding(
           padding: .symmetric(
-            horizontal: Responsive.horizontalPadding(context),
+            horizontal: Responsive.horizontalPaddingOf(context),
           ),
           child: Column(
             spacing: Responsive.spacing(context, 4),

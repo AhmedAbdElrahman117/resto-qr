@@ -130,6 +130,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "メニュー閲覧数・イベント・カタログ数のライブ概要",
     ),
     "anonymousCustomer": MessageLookupByLibrary.simpleMessage("お客様"),
+    "appCrashDescription": MessageLookupByLibrary.simpleMessage(
+      "このページの表示中に問題が発生しました。エンジニアリングチームに通知され、対応中です。",
+    ),
+    "appCrashTitle": MessageLookupByLibrary.simpleMessage("申し訳ありません、問題が発生しました"),
+    "appUnderMaintenance": MessageLookupByLibrary.simpleMessage("メンテナンス中"),
+    "appUnderMaintenanceDescription": MessageLookupByLibrary.simpleMessage(
+      "より高速で快適な体験をお届けするため、アプリをアップグレードしています。ご不便をおかけしますが、まもなく再開いたします！",
+    ),
     "applyDiscount": MessageLookupByLibrary.simpleMessage("割引を適用"),
     "atLeastEightCharacters": MessageLookupByLibrary.simpleMessage("8文字以上"),
     "atLeastOneLowercase": MessageLookupByLibrary.simpleMessage(
@@ -273,6 +281,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "createLoginCredentials": MessageLookupByLibrary.simpleMessage(
       "レストランのメニューを管理するためのログイン情報を作成してください。",
     ),
+    "currentLocation": MessageLookupByLibrary.simpleMessage("現在地"),
     "currentPrice": m5,
     "currentSelection": MessageLookupByLibrary.simpleMessage("現在の選択"),
     "customPeriod": MessageLookupByLibrary.simpleMessage("期間指定"),
@@ -797,6 +806,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restQrTagline": MessageLookupByLibrary.simpleMessage(
       "あなたのレストランが、ワンスキャンで身近に。",
     ),
+    "restartApp": MessageLookupByLibrary.simpleMessage("アプリを再起動"),
     "restaurantAddress": MessageLookupByLibrary.simpleMessage("レストランの住所"),
     "restaurantAddressRequired": MessageLookupByLibrary.simpleMessage(
       "レストランの住所は必須です",
@@ -834,6 +844,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "securityPlatformUpdates": MessageLookupByLibrary.simpleMessage(
       "セキュリティとプラットフォームのアップデート",
     ),
+    "select": MessageLookupByLibrary.simpleMessage("選択"),
     "selectCloseTime": MessageLookupByLibrary.simpleMessage("閉店時間を選択"),
     "selectDateRange": MessageLookupByLibrary.simpleMessage("期間を選択"),
     "selectDateTime": MessageLookupByLibrary.simpleMessage("日時を選択"),
@@ -843,6 +854,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectOpenTime": MessageLookupByLibrary.simpleMessage("開店時間を選択"),
     "selectRestaurantLocation": MessageLookupByLibrary.simpleMessage(
       "タップしてレストランの位置を選択してください",
+    ),
+    "selectYourRestaurant": MessageLookupByLibrary.simpleMessage(
+      "レストランを選択してください",
     ),
     "serverFunctionNotFound": MessageLookupByLibrary.simpleMessage(
       "要求されたサーバー関数が見つかりませんでした。",

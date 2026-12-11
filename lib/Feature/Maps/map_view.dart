@@ -7,10 +7,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:resto_qr/Core/Cubit/app_cubit.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/location.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/empty_state_widget.dart';
 import 'package:resto_qr/Core/Widgets/loading_widget.dart';
@@ -136,7 +138,7 @@ class _MapViewState extends State<MapView> {
               return const Center(child: LoadingWidget());
             } else if (state is MapInitalizationError) {
               return EmptyStateWidget(
-                title: 'Error',
+                title: AppLocalization.of(context).error,
                 message: state.message,
               );
             }
@@ -171,31 +173,39 @@ class _MapViewState extends State<MapView> {
 
                 Align(
                   alignment: .bottomCenter,
-                  child: Container(
-                    width: .infinity,
-                    padding: const .symmetric(vertical: 24, horizontal: 20),
-                    decoration: BoxDecoration(
-                      borderRadius: const .only(
-                        topLeft: .circular(16),
-                        topRight: .circular(16),
+                  child: ResponsiveConstrainedBody(
+                    maxWidth: 640,
+                    child: Container(
+                      width: .infinity,
+                      padding: .symmetric(
+                        vertical: Responsive.w(context, 22, min: 16, max: 26),
+                        horizontal: Responsive.horizontalPaddingOf(context),
                       ),
-                      color: AppTheme().primaryBackground(context),
-                    ),
-                    child: ValueListenableBuilder<PlaceModel?>(
-                      valueListenable: selectedPlace,
-                      builder: (context, value, child) => AnimatedSize(
-                        duration: const Duration(milliseconds: 150),
-                        child: value != null
-                            ? LocationDetails(
-                                place: value,
-                                onSelect: () {
-                                  Navigation().pop(context, value);
-                                },
-                              )
-                            : Text(
-                                'Select your restaurant',
-                                style: AppText().bold24(context),
-                              ),
+                      decoration: BoxDecoration(
+                        borderRadius: .only(
+                          topLeft: .circular(Responsive.radius(context, 16)),
+                          topRight: .circular(Responsive.radius(context, 16)),
+                        ),
+                        color: AppTheme().primaryBackground(context),
+                      ),
+                      child: ValueListenableBuilder<PlaceModel?>(
+                        valueListenable: selectedPlace,
+                        builder: (context, value, child) => AnimatedSize(
+                          duration: const Duration(milliseconds: 150),
+                          child: value != null
+                              ? LocationDetails(
+                                  place: value,
+                                  onSelect: () {
+                                    Navigation().pop(context, value);
+                                  },
+                                )
+                              : Text(
+                                  AppLocalization.of(
+                                    context,
+                                  ).selectYourRestaurant,
+                                  style: AppText().bold24(context),
+                                ),
+                        ),
                       ),
                     ),
                   ),
