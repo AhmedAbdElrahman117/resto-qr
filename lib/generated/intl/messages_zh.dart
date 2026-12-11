@@ -210,6 +210,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "保持名称简短且具有描述性，例如：披萨、沙拉",
     ),
     "categoryFailed": MessageLookupByLibrary.simpleMessage("分类操作失败"),
+    "categoryHiddenStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "该分类已从菜单中隐藏",
+    ),
     "categoryImage": MessageLookupByLibrary.simpleMessage("分类图片"),
     "categoryImageDescription": MessageLookupByLibrary.simpleMessage(
       "高质量的照片有助于顾客识别此分类",
@@ -218,6 +221,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "分类可以帮助顾客浏览菜单。建议分类名称保持简短，并使用高质量的照片。",
     ),
     "categoryItems": MessageLookupByLibrary.simpleMessage("分类商品"),
+    "categoryLiveStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "该分类已在菜单中公开显示",
+    ),
     "categoryName": MessageLookupByLibrary.simpleMessage("分类名称"),
     "categoryNameHint": MessageLookupByLibrary.simpleMessage("例如：披萨、意面等"),
     "categoryToggled": MessageLookupByLibrary.simpleMessage("分类状态已切换"),
@@ -410,6 +416,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "hidden": MessageLookupByLibrary.simpleMessage("已隐藏"),
     "home": MessageLookupByLibrary.simpleMessage("首页"),
     "hoursAgo": m12,
+    "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
+      "处理所选图片失败，请尝试其他照片。",
+    ),
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "图片必须小于5 MB",
     ),
@@ -578,10 +587,17 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orderNow": MessageLookupByLibrary.simpleMessage("立即点餐"),
     "otpRequired": MessageLookupByLibrary.simpleMessage("OTP为必填项"),
+    "otpSendFailed": MessageLookupByLibrary.simpleMessage("发送验证码失败，请重试。"),
     "otpSent": MessageLookupByLibrary.simpleMessage("OTP已发送"),
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage("OTP已发送至您的电子邮箱"),
+    "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "验证码无效或已过期，请重试。",
+    ),
     "outOfFive": m20,
     "password": MessageLookupByLibrary.simpleMessage("密码"),
+    "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
+      "暂时无法更新您的密码，请重试。",
+    ),
     "passwordChanged": MessageLookupByLibrary.simpleMessage("密码已修改"),
     "passwordChangedDescription": MessageLookupByLibrary.simpleMessage(
       "恭喜您，账户密码已修改。现在您可以使用新密码访问账户了",
@@ -751,7 +767,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "signInToContinue": MessageLookupByLibrary.simpleMessage("登录后继续管理您的餐厅。"),
     "signOut": MessageLookupByLibrary.simpleMessage("退出登录"),
     "signOutConfirmation": MessageLookupByLibrary.simpleMessage("确定要退出登录吗？"),
-    "signUpFailed": MessageLookupByLibrary.simpleMessage("注册失败"),
+    "signUpFailed": MessageLookupByLibrary.simpleMessage("暂时无法创建您的账户，请重试。"),
     "signoutDescription": MessageLookupByLibrary.simpleMessage(
       "您需要重新登录才能访问您的控制面板。",
     ),

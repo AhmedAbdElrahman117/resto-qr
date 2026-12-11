@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Cubit/safe_cubit.dart';
+import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
 import 'package:resto_qr/Feature/Menu/Repo/items_repo.dart';
 import 'package:resto_qr/Feature/Menu/View%20Model/Item%20Cubit/item_states.dart';
@@ -32,8 +33,15 @@ class ItemCubit extends Cubit<ItemStates> with SafeCubit {
           safeEmit(ItemsLoaded(items: items));
         }
       },
-      onError: (error) {
-        safeEmit(ItemsError(message: error.toString()));
+      onError: (error, stackTrace) {
+        safeEmit(
+          ItemsError(
+            message: ExceptionHandler.handle(
+              error: error,
+              stackTrace: stackTrace,
+            ).message,
+          ),
+        );
       },
     );
 

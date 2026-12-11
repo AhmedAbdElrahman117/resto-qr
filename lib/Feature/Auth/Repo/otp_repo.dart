@@ -1,5 +1,6 @@
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/supabase_function.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/either.dart';
 
 class OtpRepo {
@@ -24,7 +25,7 @@ class OtpRepo {
         return right(unit);
       } else {
         return left(
-          UnknownException(errorDetails: res.toString()),
+          UnknownException(errorDetails: AppLocalization.current.otpSendFailed),
         );
       }
     } catch (e, stackTrace) {
@@ -32,7 +33,6 @@ class OtpRepo {
         ExceptionHandler.handle(
           error: e,
           stackTrace: stackTrace,
-          errorDetails: e.toString(),
         ),
       );
     }
@@ -54,7 +54,9 @@ class OtpRepo {
         return right(unit);
       } else {
         return left(
-          UnknownException(errorDetails: res.toString()),
+          UnknownException(
+            errorDetails: AppLocalization.current.otpVerificationFailed,
+          ),
         );
       }
     } catch (e, stackTrace) {
@@ -62,7 +64,6 @@ class OtpRepo {
         ExceptionHandler.handle(
           error: e,
           stackTrace: stackTrace,
-          errorDetails: e.toString(),
         ),
       );
     }

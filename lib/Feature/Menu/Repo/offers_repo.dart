@@ -7,6 +7,7 @@ import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/image_service.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
 import 'package:resto_qr/Core/Services/supabase_rpc.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/either.dart';
 import 'package:resto_qr/Core/Utils/image_compress.dart';
 import 'package:resto_qr/Core/Utils/stream_wrapper.dart';
@@ -157,7 +158,7 @@ class OffersRepo {
 
       return left(
         UnknownException(
-          errorDetails: 'Image upload failed due to compression issues',
+          errorDetails: AppLocalization.current.imageCompressionFailed,
         ),
       );
     } catch (e, stackTrace) {
@@ -197,7 +198,9 @@ class OffersRepo {
           offer = offer.copyWith(imageUrl: imageUrl);
         } else {
           return left(
-            UnknownException(errorDetails: 'Image compression failed'),
+            UnknownException(
+              errorDetails: AppLocalization.current.imageCompressionFailed,
+            ),
           );
         }
       }

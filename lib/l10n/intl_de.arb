@@ -538,5 +538,12 @@
     "usernameRequired": "Bitte geben Sie Ihren Benutzernamen ein",
     "atLeastOneUppercase": "Mindestens ein Großbuchstabe (A-Z)",
     "atLeastOneLowercase": "Mindestens ein Kleinbuchstabe (a-z)",
-    "passwordRequirementsNotMet": "Das Passwort muss alle unten stehenden Anforderungen erfüllen"
+    "passwordRequirementsNotMet": "Das Passwort muss alle unten stehenden Anforderungen erfüllen",
+    "imageCompressionFailed": "Das ausgewählte Bild konnte nicht verarbeitet werden. Bitte versuchen Sie ein anderes Foto.",
+    "otpSendFailed": "Bestätigungscode konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "otpVerificationFailed": "Ungültiger oder abgelaufener Bestätigungscode. Bitte versuchen Sie es erneut.",
+    "passwordChangeFailed": "Ihr Passwort konnte derzeit nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+    "signUpFailed": "Ihr Konto konnte derzeit nicht erstellt werden. Bitte versuchen Sie es erneut.",
+    "categoryLiveStatusDescription": "Kategorie ist jetzt in Ihrer Speisekarte sichtbar",
+    "categoryHiddenStatusDescription": "Kategorie ist jetzt in Ihrer Speisekarte ausgeblendet"
 }

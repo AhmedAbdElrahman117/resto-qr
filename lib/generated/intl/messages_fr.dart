@@ -276,6 +276,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "categoryFailed": MessageLookupByLibrary.simpleMessage(
       "Échec de la catégorie",
     ),
+    "categoryHiddenStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "La catégorie est maintenant masquée de votre menu",
+    ),
     "categoryImage": MessageLookupByLibrary.simpleMessage(
       "Image de la catégorie",
     ),
@@ -287,6 +290,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "categoryItems": MessageLookupByLibrary.simpleMessage(
       "Articles de la catégorie",
+    ),
+    "categoryLiveStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "La catégorie est maintenant visible sur votre menu",
     ),
     "categoryName": MessageLookupByLibrary.simpleMessage("Nom de la catégorie"),
     "categoryNameHint": MessageLookupByLibrary.simpleMessage(
@@ -580,6 +586,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "hidden": MessageLookupByLibrary.simpleMessage("Masquée"),
     "home": MessageLookupByLibrary.simpleMessage("Accueil"),
     "hoursAgo": m12,
+    "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
+      "Impossible de traiter l\'image sélectionnée. Veuillez essayer une autre photo.",
+    ),
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "L\'image doit faire moins de 5 Mo",
     ),
@@ -834,12 +843,21 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orderNow": MessageLookupByLibrary.simpleMessage("Commander maintenant"),
     "otpRequired": MessageLookupByLibrary.simpleMessage("Code OTP requis"),
+    "otpSendFailed": MessageLookupByLibrary.simpleMessage(
+      "Échec de l\'envoi du code de vérification. Veuillez réessayer.",
+    ),
     "otpSent": MessageLookupByLibrary.simpleMessage("Code OTP envoyé"),
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage(
       "Le code OTP a été envoyé à votre adresse e-mail",
     ),
+    "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "Code de vérification invalide ou expiré. Veuillez réessayer.",
+    ),
     "outOfFive": m20,
     "password": MessageLookupByLibrary.simpleMessage("Mot de passe"),
+    "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
+      "Impossible de mettre à jour votre mot de passe pour le moment. Veuillez réessayer.",
+    ),
     "passwordChanged": MessageLookupByLibrary.simpleMessage(
       "Mot de passe modifié",
     ),
@@ -1108,7 +1126,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Voulez-vous vraiment vous déconnecter ?",
     ),
     "signUpFailed": MessageLookupByLibrary.simpleMessage(
-      "Échec de l\'inscription",
+      "Impossible de créer votre compte pour le moment. Veuillez réessayer.",
     ),
     "signoutDescription": MessageLookupByLibrary.simpleMessage(
       "Vous devrez vous reconnecter pour accéder à votre tableau de bord.",

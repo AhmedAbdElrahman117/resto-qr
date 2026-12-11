@@ -538,5 +538,12 @@
     "usernameRequired": "Por favor ingresa tu nombre de usuario",
     "atLeastOneUppercase": "Al menos una letra mayúscula (A-Z)",
     "atLeastOneLowercase": "Al menos una letra minúscula (a-z)",
-    "passwordRequirementsNotMet": "La contraseña debe cumplir todos los requisitos siguientes"
+    "passwordRequirementsNotMet": "La contraseña debe cumplir todos los requisitos siguientes",
+    "imageCompressionFailed": "No se pudo procesar la imagen seleccionada. Intenta con otra foto.",
+    "otpSendFailed": "No se pudo enviar el código de verificación. Inténtalo de nuevo.",
+    "otpVerificationFailed": "Código de verificación inválido o expirado. Inténtalo de nuevo.",
+    "passwordChangeFailed": "No se pudo actualizar tu contraseña en este momento. Inténtalo de nuevo.",
+    "signUpFailed": "No se pudo crear tu cuenta en este momento. Inténtalo de nuevo.",
+    "categoryLiveStatusDescription": "La categoría ahora está visible en tu menú",
+    "categoryHiddenStatusDescription": "La categoría ahora está oculta de tu menú"
 }

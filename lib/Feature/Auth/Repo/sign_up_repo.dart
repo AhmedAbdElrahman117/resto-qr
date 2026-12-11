@@ -5,6 +5,7 @@ import 'package:resto_qr/Core/Services/image_service.dart';
 import 'package:resto_qr/Core/Services/supabase_auth.dart';
 import 'package:resto_qr/Core/Services/supabase_function.dart';
 import 'package:resto_qr/Core/Services/supabase_rpc.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/either.dart';
 
 class SignUpRepo {
@@ -65,7 +66,7 @@ class SignUpRepo {
 
       return left(
         UnknownException(
-          errorDetails: 'User creation failed without exception',
+          errorDetails: AppLocalization.current.signUpFailed,
         ),
       );
     } catch (e, stackTrace) {
@@ -78,7 +79,6 @@ class SignUpRepo {
           error: e,
           stackTrace: stackTrace,
           isRpc: true,
-          errorDetails: e.toString(),
         ),
       );
     }

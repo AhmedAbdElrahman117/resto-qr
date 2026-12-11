@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Cubit/safe_cubit.dart';
+import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Feature/Menu/Models/offer_model.dart';
 import 'package:resto_qr/Feature/Menu/Repo/items_repo.dart';
 import 'package:resto_qr/Feature/Menu/Repo/offers_repo.dart';
@@ -31,8 +32,15 @@ class OfferCubit extends Cubit<OfferStates> with SafeCubit {
           safeEmit(OffersLoaded(offers: items));
         }
       },
-      onError: (error) {
-        safeEmit(OffersError(message: error.toString()));
+      onError: (error, stackTrace) {
+        safeEmit(
+          OffersError(
+            message: ExceptionHandler.handle(
+              error: error,
+              stackTrace: stackTrace,
+            ).message,
+          ),
+        );
       },
     );
 

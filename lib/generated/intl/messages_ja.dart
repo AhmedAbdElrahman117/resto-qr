@@ -214,6 +214,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "例：ピザ、サラダのように、名前は短く分かりやすくしてください",
     ),
     "categoryFailed": MessageLookupByLibrary.simpleMessage("カテゴリーの処理に失敗しました"),
+    "categoryHiddenStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "カテゴリがメニューから非表示になりました",
+    ),
     "categoryImage": MessageLookupByLibrary.simpleMessage("カテゴリー画像"),
     "categoryImageDescription": MessageLookupByLibrary.simpleMessage(
       "高品質な写真は、お客様がこのカテゴリーを認識するのに役立ちます",
@@ -222,6 +225,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "カテゴリーはお客様がメニューを見やすくするのに役立ちます。カテゴリー名は短くし、高品質な写真を使用することをおすすめします。",
     ),
     "categoryItems": MessageLookupByLibrary.simpleMessage("カテゴリー内の商品"),
+    "categoryLiveStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "カテゴリがメニューに公開されました",
+    ),
     "categoryName": MessageLookupByLibrary.simpleMessage("カテゴリー名"),
     "categoryNameHint": MessageLookupByLibrary.simpleMessage("例：ピザ、パスタなど"),
     "categoryToggled": MessageLookupByLibrary.simpleMessage("カテゴリーの状態を変更しました"),
@@ -452,6 +458,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "hidden": MessageLookupByLibrary.simpleMessage("非表示"),
     "home": MessageLookupByLibrary.simpleMessage("ホーム"),
     "hoursAgo": m12,
+    "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
+      "選択した画像の処理に失敗しました。別の写真をお試しください。",
+    ),
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "画像は5MB未満である必要があります",
     ),
@@ -654,12 +663,21 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orderNow": MessageLookupByLibrary.simpleMessage("今すぐ注文"),
     "otpRequired": MessageLookupByLibrary.simpleMessage("OTPは必須です"),
+    "otpSendFailed": MessageLookupByLibrary.simpleMessage(
+      "認証コードの送信に失敗しました。もう一度お試しください。",
+    ),
     "otpSent": MessageLookupByLibrary.simpleMessage("OTPを送信しました"),
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage(
       "OTPをメールアドレスに送信しました",
     ),
+    "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "認証コードが無効または期限切れです。もう一度お試しください。",
+    ),
     "outOfFive": m20,
     "password": MessageLookupByLibrary.simpleMessage("パスワード"),
+    "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
+      "現在パスワードを更新できません。もう一度お試しください。",
+    ),
     "passwordChanged": MessageLookupByLibrary.simpleMessage("パスワードを変更しました"),
     "passwordChangedDescription": MessageLookupByLibrary.simpleMessage(
       "アカウントのパスワードが変更されました。新しいパスワードでアカウントにアクセスできます。",
@@ -859,7 +877,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "signOutConfirmation": MessageLookupByLibrary.simpleMessage(
       "サインアウトしてもよろしいですか？",
     ),
-    "signUpFailed": MessageLookupByLibrary.simpleMessage("登録に失敗しました"),
+    "signUpFailed": MessageLookupByLibrary.simpleMessage(
+      "現在アカウントを作成できません。もう一度お試しください。",
+    ),
     "signoutDescription": MessageLookupByLibrary.simpleMessage(
       "ダッシュボードにアクセスするには、再度ログインする必要があります。",
     ),

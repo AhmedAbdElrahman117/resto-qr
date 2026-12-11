@@ -6,6 +6,7 @@ import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/image_service.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
 import 'package:resto_qr/Core/Services/supabase_rpc.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/either.dart';
 import 'package:resto_qr/Core/Utils/image_compress.dart';
 import 'package:resto_qr/Core/Utils/stream_wrapper.dart';
@@ -168,7 +169,11 @@ class CategoryRepo {
         return right(unit);
       }
 
-      return left(UnknownException(errorDetails: 'Image compression failed'));
+      return left(
+        UnknownException(
+          errorDetails: AppLocalization.current.imageCompressionFailed,
+        ),
+      );
     } catch (e, stackTrace) {
       return left(
         ExceptionHandler.handle(
@@ -206,7 +211,9 @@ class CategoryRepo {
           category = category.copyWith(imageURL: imageUrl);
         } else {
           return left(
-            UnknownException(errorDetails: 'Image compression failed'),
+            UnknownException(
+              errorDetails: AppLocalization.current.imageCompressionFailed,
+            ),
           );
         }
       }

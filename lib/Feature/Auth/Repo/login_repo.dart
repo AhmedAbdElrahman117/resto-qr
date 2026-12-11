@@ -6,6 +6,7 @@ import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Models/user_model.dart';
 import 'package:resto_qr/Core/Services/supabase_auth.dart';
 import 'package:resto_qr/Core/Services/supabase_rpc.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/either.dart';
 
 class LoginRepo {
@@ -43,7 +44,9 @@ class LoginRepo {
         return right(loggedUser);
       }
 
-      return left(UnknownException(errorDetails: 'No Such User'));
+      return left(
+        UnknownException(errorDetails: AppLocalization.current.accountNotFound),
+      );
     } catch (e, stackTrace) {
       log(e.toString());
       return left(ExceptionHandler.handle(error: e, stackTrace: stackTrace));

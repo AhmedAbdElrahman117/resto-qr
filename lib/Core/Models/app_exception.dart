@@ -1,3 +1,4 @@
+import 'dart:async' as async;
 import 'dart:io';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -199,10 +200,13 @@ class ExceptionHandler {
     bool isRpc = false,
   }) {
     // log(stackTrace.toString());
+    if (error is AppException) {
+      return error;
+    }
     if (error is SocketException) {
       return NetworkException(error);
     }
-    if (error is TimeoutException) {
+    if (error is async.TimeoutException) {
       return TimeoutException(error);
     }
 

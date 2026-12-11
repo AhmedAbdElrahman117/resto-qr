@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Cubit/safe_cubit.dart';
+import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
 import 'package:resto_qr/Feature/Website/Banners/Repo/banner_repo.dart';
 import 'package:resto_qr/Feature/Website/Banners/View%20Model/banner_state.dart';
@@ -26,7 +27,14 @@ class BannerCubit extends Cubit<BannerState> with SafeCubit {
           ? safeEmit(BannerEmptyState())
           : safeEmit(BannerLoadedState(banners: banners)),
 
-      onError: (error) => safeEmit(BannerErrorState(message: error.toString())),
+      onError: (error, stackTrace) => safeEmit(
+        BannerErrorState(
+          message: ExceptionHandler.handle(
+            error: error,
+            stackTrace: stackTrace,
+          ).message,
+        ),
+      ),
     );
 
     final res = await _repo.getBanners(

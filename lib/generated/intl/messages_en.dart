@@ -240,6 +240,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Keep names short and descriptive, e.g. Pizza, Salads",
     ),
     "categoryFailed": MessageLookupByLibrary.simpleMessage("Category Failed"),
+    "categoryHiddenStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "Category is now hidden from your menu",
+    ),
     "categoryImage": MessageLookupByLibrary.simpleMessage("Category Image"),
     "categoryImageDescription": MessageLookupByLibrary.simpleMessage(
       "A high-quality photo helps customers recognise this category",
@@ -248,6 +251,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Categories help customers navigate your menu. We recommend keeping category names short and using high-quality photos.",
     ),
     "categoryItems": MessageLookupByLibrary.simpleMessage("Category Items"),
+    "categoryLiveStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "Category is now live on your menu",
+    ),
     "categoryName": MessageLookupByLibrary.simpleMessage("Category Name"),
     "categoryNameHint": MessageLookupByLibrary.simpleMessage(
       "e.g. Pizza, Pasta, etc.",
@@ -518,6 +524,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "hidden": MessageLookupByLibrary.simpleMessage("Hidden"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "hoursAgo": m12,
+    "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
+      "Failed to process the selected image. Please try another photo.",
+    ),
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "Image must be less than 5 MB",
     ),
@@ -754,12 +763,21 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orderNow": MessageLookupByLibrary.simpleMessage("Order Now"),
     "otpRequired": MessageLookupByLibrary.simpleMessage("OTP Required"),
+    "otpSendFailed": MessageLookupByLibrary.simpleMessage(
+      "Failed to send verification code. Please try again.",
+    ),
     "otpSent": MessageLookupByLibrary.simpleMessage("OTP Sent"),
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage(
       "OTP has been sent to your email",
     ),
+    "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "Invalid or expired verification code. Please try again.",
+    ),
     "outOfFive": m20,
     "password": MessageLookupByLibrary.simpleMessage("Password"),
+    "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
+      "Unable to update your password right now. Please try again.",
+    ),
     "passwordChanged": MessageLookupByLibrary.simpleMessage("Password Changed"),
     "passwordChangedDescription": MessageLookupByLibrary.simpleMessage(
       "Congratulations, your account password is changed. now you can access your account with your new password",
@@ -1001,7 +1019,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "signOutConfirmation": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to sign out?",
     ),
-    "signUpFailed": MessageLookupByLibrary.simpleMessage("SignUp Failed"),
+    "signUpFailed": MessageLookupByLibrary.simpleMessage(
+      "Unable to create your account right now. Please try again.",
+    ),
     "signoutDescription": MessageLookupByLibrary.simpleMessage(
       "You will need to log in again to access your dashboard.",
     ),

@@ -244,6 +244,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "اجعل الأسماء قصيرة وواضحة، مثل البيتزا والسلطات",
     ),
     "categoryFailed": MessageLookupByLibrary.simpleMessage("فشلت معالجة الفئة"),
+    "categoryHiddenStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "القسم أصبح مخفيًا الآن من قائمتك",
+    ),
     "categoryImage": MessageLookupByLibrary.simpleMessage("صورة الفئة"),
     "categoryImageDescription": MessageLookupByLibrary.simpleMessage(
       "تساعد الصورة عالية الجودة العملاء على التعرف على هذه الفئة",
@@ -252,6 +255,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "تساعد الفئات العملاء على التنقل في قائمتك. نوصي بإبقاء أسماء الفئات قصيرة واستخدام صور عالية الجودة.",
     ),
     "categoryItems": MessageLookupByLibrary.simpleMessage("أصناف الفئة"),
+    "categoryLiveStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "القسم أصبح مرئيًا الآن في قائمتك",
+    ),
     "categoryName": MessageLookupByLibrary.simpleMessage("اسم الفئة"),
     "categoryNameHint": MessageLookupByLibrary.simpleMessage(
       "مثال: بيتزا، معكرونة، إلخ.",
@@ -526,6 +532,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "hidden": MessageLookupByLibrary.simpleMessage("مخفي"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
     "hoursAgo": m12,
+    "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
+      "فشل معالجة الصورة المحددة. يرجى تجربة صورة أخرى.",
+    ),
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "يجب أن يكون حجم الصورة أقل من 5 ميجابايت",
     ),
@@ -772,12 +781,21 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orderNow": MessageLookupByLibrary.simpleMessage("اطلب الآن"),
     "otpRequired": MessageLookupByLibrary.simpleMessage("رمز التحقق مطلوب"),
+    "otpSendFailed": MessageLookupByLibrary.simpleMessage(
+      "فشل إرسال رمز التحقق. يرجى المحاولة مرة أخرى.",
+    ),
     "otpSent": MessageLookupByLibrary.simpleMessage("تم إرسال رمز التحقق"),
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage(
       "تم إرسال رمز التحقق إلى بريدك الإلكتروني",
     ),
+    "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "رمز التحقق غير صالح أو منتهي الصلاحية. يرجى المحاولة مرة أخرى.",
+    ),
     "outOfFive": m20,
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+    "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحديث كلمة المرور حاليًا. يرجى المحاولة مرة أخرى.",
+    ),
     "passwordChanged": MessageLookupByLibrary.simpleMessage(
       "تم تغيير كلمة المرور",
     ),
@@ -1019,7 +1037,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "signOutConfirmation": MessageLookupByLibrary.simpleMessage(
       "هل أنت متأكد من رغبتك في تسجيل الخروج؟",
     ),
-    "signUpFailed": MessageLookupByLibrary.simpleMessage("فشل إنشاء الحساب"),
+    "signUpFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذر إنشاء حسابك حاليًا. يرجى المحاولة مرة أخرى.",
+    ),
     "signoutDescription": MessageLookupByLibrary.simpleMessage(
       "سيكون عليك تسجيل الدخول مرة أخرى للوصول إلى لوحة التحكم الخاصة بك.",
     ),

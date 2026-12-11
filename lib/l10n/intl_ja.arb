@@ -538,5 +538,12 @@
     "usernameRequired": "ユーザー名を入力してください",
     "atLeastOneUppercase": "大文字（A-Z）を1文字以上",
     "atLeastOneLowercase": "小文字（a-z）を1文字以上",
-    "passwordRequirementsNotMet": "パスワードは以下のすべての条件を満たす必要があります"
+    "passwordRequirementsNotMet": "パスワードは以下のすべての条件を満たす必要があります",
+    "imageCompressionFailed": "選択した画像の処理に失敗しました。別の写真をお試しください。",
+    "otpSendFailed": "認証コードの送信に失敗しました。もう一度お試しください。",
+    "otpVerificationFailed": "認証コードが無効または期限切れです。もう一度お試しください。",
+    "passwordChangeFailed": "現在パスワードを更新できません。もう一度お試しください。",
+    "signUpFailed": "現在アカウントを作成できません。もう一度お試しください。",
+    "categoryLiveStatusDescription": "カテゴリがメニューに公開されました",
+    "categoryHiddenStatusDescription": "カテゴリがメニューから非表示になりました"
 }

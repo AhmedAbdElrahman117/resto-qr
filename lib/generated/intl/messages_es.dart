@@ -267,6 +267,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "categoryFailed": MessageLookupByLibrary.simpleMessage(
       "Error en la categoría",
     ),
+    "categoryHiddenStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "La categoría ahora está oculta de tu menú",
+    ),
     "categoryImage": MessageLookupByLibrary.simpleMessage(
       "Imagen de la categoría",
     ),
@@ -278,6 +281,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "categoryItems": MessageLookupByLibrary.simpleMessage(
       "Artículos de la categoría",
+    ),
+    "categoryLiveStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "La categoría ahora está visible en tu menú",
     ),
     "categoryName": MessageLookupByLibrary.simpleMessage(
       "Nombre de la categoría",
@@ -573,6 +579,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "hidden": MessageLookupByLibrary.simpleMessage("Oculto"),
     "home": MessageLookupByLibrary.simpleMessage("Inicio"),
     "hoursAgo": m12,
+    "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo procesar la imagen seleccionada. Intenta con otra foto.",
+    ),
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "La imagen debe ocupar menos de 5 MB",
     ),
@@ -833,12 +842,21 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orderNow": MessageLookupByLibrary.simpleMessage("Pedir ahora"),
     "otpRequired": MessageLookupByLibrary.simpleMessage("OTP obligatorio"),
+    "otpSendFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo enviar el código de verificación. Inténtalo de nuevo.",
+    ),
     "otpSent": MessageLookupByLibrary.simpleMessage("OTP enviado"),
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage(
       "Se ha enviado un OTP a tu correo electrónico",
     ),
+    "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "Código de verificación inválido o expirado. Inténtalo de nuevo.",
+    ),
     "outOfFive": m20,
     "password": MessageLookupByLibrary.simpleMessage("Contraseña"),
+    "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo actualizar tu contraseña en este momento. Inténtalo de nuevo.",
+    ),
     "passwordChanged": MessageLookupByLibrary.simpleMessage(
       "Contraseña cambiada",
     ),
@@ -1107,7 +1125,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "¿Seguro que quieres cerrar sesión?",
     ),
     "signUpFailed": MessageLookupByLibrary.simpleMessage(
-      "Error al registrarse",
+      "No se pudo crear tu cuenta en este momento. Inténtalo de nuevo.",
     ),
     "signoutDescription": MessageLookupByLibrary.simpleMessage(
       "Tendrás que iniciar sesión de nuevo para acceder a tu panel.",

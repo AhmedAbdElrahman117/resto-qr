@@ -535,10 +535,10 @@ class S {
     return Intl.message('Business', name: 'business', desc: '', args: []);
   }
 
-  /// `SignUp Failed`
+  /// `Unable to create your account right now. Please try again.`
   String get signUpFailed {
     return Intl.message(
-      'SignUp Failed',
+      'Unable to create your account right now. Please try again.',
       name: 'signUpFailed',
       desc: '',
       args: [],
@@ -4580,6 +4580,66 @@ class S {
     return Intl.message(
       'Password must meet all requirements below',
       name: 'passwordRequirementsNotMet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to process the selected image. Please try another photo.`
+  String get imageCompressionFailed {
+    return Intl.message(
+      'Failed to process the selected image. Please try another photo.',
+      name: 'imageCompressionFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to send verification code. Please try again.`
+  String get otpSendFailed {
+    return Intl.message(
+      'Failed to send verification code. Please try again.',
+      name: 'otpSendFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid or expired verification code. Please try again.`
+  String get otpVerificationFailed {
+    return Intl.message(
+      'Invalid or expired verification code. Please try again.',
+      name: 'otpVerificationFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unable to update your password right now. Please try again.`
+  String get passwordChangeFailed {
+    return Intl.message(
+      'Unable to update your password right now. Please try again.',
+      name: 'passwordChangeFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Category is now live on your menu`
+  String get categoryLiveStatusDescription {
+    return Intl.message(
+      'Category is now live on your menu',
+      name: 'categoryLiveStatusDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Category is now hidden from your menu`
+  String get categoryHiddenStatusDescription {
+    return Intl.message(
+      'Category is now hidden from your menu',
+      name: 'categoryHiddenStatusDescription',
       desc: '',
       args: [],
     );

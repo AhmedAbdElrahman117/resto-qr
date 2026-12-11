@@ -538,5 +538,12 @@
     "usernameRequired": "Please enter your username",
     "atLeastOneUppercase": "At least one uppercase letter (A-Z)",
     "atLeastOneLowercase": "At least one lowercase letter (a-z)",
-    "passwordRequirementsNotMet": "Password must meet all requirements below"
+    "passwordRequirementsNotMet": "Password must meet all requirements below",
+    "imageCompressionFailed": "Failed to process the selected image. Please try another photo.",
+    "otpSendFailed": "Failed to send verification code. Please try again.",
+    "otpVerificationFailed": "Invalid or expired verification code. Please try again.",
+    "passwordChangeFailed": "Unable to update your password right now. Please try again.",
+    "signUpFailed": "Unable to create your account right now. Please try again.",
+    "categoryLiveStatusDescription": "Category is now live on your menu",
+    "categoryHiddenStatusDescription": "Category is now hidden from your menu"
 }

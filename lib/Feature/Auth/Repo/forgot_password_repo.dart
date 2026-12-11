@@ -1,5 +1,6 @@
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/supabase_function.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/either.dart';
 
 class ForgotPasswordRepo {
@@ -48,7 +49,11 @@ class ForgotPasswordRepo {
       final data = res.data as Map<String, dynamic>;
 
       if (data.containsKey('error')) {
-        return left(UnknownException(errorDetails: data['error'].toString()));
+        return left(
+          UnknownException(
+            errorDetails: AppLocalization.current.passwordChangeFailed,
+          ),
+        );
       }
 
       return right(unit);

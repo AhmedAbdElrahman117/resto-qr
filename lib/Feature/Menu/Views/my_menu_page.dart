@@ -175,13 +175,15 @@ class MyMenuPage extends StatelessWidget {
         description: AppLocalization.of(context).categoryDeletedDescription,
       );
     } else if (state is CategoryToggled) {
-      String status = state.isLive ? 'is Live on' : 'is Hidden from';
+      final l10n = AppLocalization.of(context);
       Toast().showSuccess(
-        title: AppLocalization.of(context).categoryToggled,
-        description: 'Category $status menu',
+        title: l10n.categoryToggled,
+        description: state.isLive
+            ? l10n.categoryLiveStatusDescription
+            : l10n.categoryHiddenStatusDescription,
       );
     } else if (state is CategoryError) {
-      Toast().showSuccess(
+      Toast().showError(
         title: AppLocalization.of(context).categoryFailed,
         description: state.message,
       );

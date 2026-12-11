@@ -5,6 +5,7 @@ import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Models/user_model.dart';
 import 'package:resto_qr/Core/Services/image_service.dart';
 import 'package:resto_qr/Core/Services/supabase_rpc.dart';
+import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/either.dart';
 import 'package:resto_qr/Core/Utils/image_compress.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -44,7 +45,9 @@ class ProfileSettingsRepo {
               .timeout(const .new(seconds: 15));
         } else {
           return left(
-            UnknownException(errorDetails: 'Image compression failed'),
+            UnknownException(
+              errorDetails: AppLocalization.current.imageCompressionFailed,
+            ),
           );
         }
       }

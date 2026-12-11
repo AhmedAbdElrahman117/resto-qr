@@ -538,5 +538,12 @@
     "usernameRequired": "Veuillez saisir votre nom d'utilisateur",
     "atLeastOneUppercase": "Au moins une lettre majuscule (A-Z)",
     "atLeastOneLowercase": "Au moins une lettre minuscule (a-z)",
-    "passwordRequirementsNotMet": "Le mot de passe doit respecter toutes les exigences ci-dessous"
+    "passwordRequirementsNotMet": "Le mot de passe doit respecter toutes les exigences ci-dessous",
+    "imageCompressionFailed": "Impossible de traiter l'image sélectionnée. Veuillez essayer une autre photo.",
+    "otpSendFailed": "Échec de l'envoi du code de vérification. Veuillez réessayer.",
+    "otpVerificationFailed": "Code de vérification invalide ou expiré. Veuillez réessayer.",
+    "passwordChangeFailed": "Impossible de mettre à jour votre mot de passe pour le moment. Veuillez réessayer.",
+    "signUpFailed": "Impossible de créer votre compte pour le moment. Veuillez réessayer.",
+    "categoryLiveStatusDescription": "La catégorie est maintenant visible sur votre menu",
+    "categoryHiddenStatusDescription": "La catégorie est maintenant masquée de votre menu"
 }

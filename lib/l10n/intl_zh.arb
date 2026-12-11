@@ -538,5 +538,12 @@
     "usernameRequired": "请输入您的用户名",
     "atLeastOneUppercase": "至少包含一个大写字母 (A-Z)",
     "atLeastOneLowercase": "至少包含一个小写字母 (a-z)",
-    "passwordRequirementsNotMet": "密码必须满足以下所有要求"
+    "passwordRequirementsNotMet": "密码必须满足以下所有要求",
+    "imageCompressionFailed": "处理所选图片失败，请尝试其他照片。",
+    "otpSendFailed": "发送验证码失败，请重试。",
+    "otpVerificationFailed": "验证码无效或已过期，请重试。",
+    "passwordChangeFailed": "暂时无法更新您的密码，请重试。",
+    "signUpFailed": "暂时无法创建您的账户，请重试。",
+    "categoryLiveStatusDescription": "该分类已在菜单中公开显示",
+    "categoryHiddenStatusDescription": "该分类已从菜单中隐藏"
 }

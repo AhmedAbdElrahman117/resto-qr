@@ -51,66 +51,94 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          spacing: 40,
-          children: [
-            SplashLogo()
-                .animate(
-                  controller: logoFadeController,
-                  autoPlay: false,
-                  onComplete: (controller) {
-                    _typewriterKey.currentState?.start();
-                  },
-                )
-                .scaleXY(
-                  begin: 0.9,
-                  end: 1.0,
-                )
-                .fadeIn()
-                .animate(
-                  controller: shimmerController,
-                  autoPlay: false,
-                )
-                .shimmer(
-                  angle: 120,
-                  duration: const Duration(milliseconds: 1200),
-                  delay: const Duration(milliseconds: 400),
-                  color: AppConstants().neonBlue.withValues(alpha: 0.4),
-                ),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isShort = constraints.maxHeight < 600;
+            final logoSize = (constraints.maxWidth * 0.24).clamp(
+              isShort ? 56.0 : 68.0,
+              isShort ? 88.0 : 112.0,
+            );
+            final gap = isShort ? 24.0 : 40.0;
 
-            TypewriterText(
-              key: _typewriterKey,
-              text: 'RestoQR',
-              style: AppText().bold28(context, AppConstants().neonBlue),
-              duration: const Duration(milliseconds: 1200),
-              autoStart: false,
-              onComplete: () {
-                shimmerController.repeat();
-                loadingFadeController.forward();
-              },
-            ),
+            return SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Padding(
+                  padding: const .symmetric(horizontal: 24, vertical: 20),
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: .center,
+                      mainAxisSize: .min,
+                      spacing: gap,
+                      children: [
+                        SplashLogo(logoSize: logoSize)
+                            .animate(
+                              controller: logoFadeController,
+                              autoPlay: false,
+                              onComplete: (controller) {
+                                _typewriterKey.currentState?.start();
+                              },
+                            )
+                            .scaleXY(
+                              begin: 0.9,
+                              end: 1.0,
+                            )
+                            .fadeIn()
+                            .animate(
+                              controller: shimmerController,
+                              autoPlay: false,
+                            )
+                            .shimmer(
+                              angle: 120,
+                              duration: const Duration(milliseconds: 1200),
+                              delay: const Duration(milliseconds: 400),
+                              color: AppConstants().neonBlue.withValues(
+                                alpha: 0.4,
+                              ),
+                            ),
 
-            LoadingWidget()
-                .animate(
-                  controller: loadingFadeController,
-                  autoPlay: false,
-                  onComplete: (controller) async {
-                    await Future.delayed(
-                      const Duration(milliseconds: 500),
-                      () async {
-                        if (context.mounted) {
-                          checkRoute(context);
-                        }
-                      },
-                    );
-                  },
-                )
-                .fadeIn(
-                  duration: const Duration(milliseconds: 750),
+                        TypewriterText(
+                          key: _typewriterKey,
+                          text: 'RestoQR',
+                          style: AppText().bold28(
+                            context,
+                            AppConstants().neonBlue,
+                          ),
+                          duration: const Duration(milliseconds: 1200),
+                          autoStart: false,
+                          onComplete: () {
+                            shimmerController.repeat();
+                            loadingFadeController.forward();
+                          },
+                        ),
+
+                        LoadingWidget()
+                            .animate(
+                              controller: loadingFadeController,
+                              autoPlay: false,
+                              onComplete: (controller) async {
+                                await Future.delayed(
+                                  const Duration(milliseconds: 500),
+                                  () async {
+                                    if (context.mounted) {
+                                      checkRoute(context);
+                                    }
+                                  },
+                                );
+                              },
+                            )
+                            .fadeIn(
+                              duration: const Duration(milliseconds: 750),
+                            ),
+                      ],
+                    ),
+                  ),
                 ),
-          ],
+              ),
+            );
+          },
         ),
       ),
     );

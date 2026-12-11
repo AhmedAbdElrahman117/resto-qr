@@ -263,6 +263,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "categoryFailed": MessageLookupByLibrary.simpleMessage(
       "Kategorie fehlgeschlagen",
     ),
+    "categoryHiddenStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "Kategorie ist jetzt in Ihrer Speisekarte ausgeblendet",
+    ),
     "categoryImage": MessageLookupByLibrary.simpleMessage("Kategoriebild"),
     "categoryImageDescription": MessageLookupByLibrary.simpleMessage(
       "Ein hochwertiges Foto hilft Kunden, diese Kategorie zu erkennen",
@@ -272,6 +275,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "categoryItems": MessageLookupByLibrary.simpleMessage(
       "Artikel der Kategorie",
+    ),
+    "categoryLiveStatusDescription": MessageLookupByLibrary.simpleMessage(
+      "Kategorie ist jetzt in Ihrer Speisekarte sichtbar",
     ),
     "categoryName": MessageLookupByLibrary.simpleMessage("Kategoriename"),
     "categoryNameHint": MessageLookupByLibrary.simpleMessage(
@@ -569,6 +575,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "hidden": MessageLookupByLibrary.simpleMessage("Ausgeblendet"),
     "home": MessageLookupByLibrary.simpleMessage("Startseite"),
     "hoursAgo": m12,
+    "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
+      "Das ausgewählte Bild konnte nicht verarbeitet werden. Bitte versuchen Sie ein anderes Foto.",
+    ),
     "imageMustBeLessThanFiveMb": MessageLookupByLibrary.simpleMessage(
       "Das Bild muss kleiner als 5 MB sein",
     ),
@@ -821,12 +830,21 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orderNow": MessageLookupByLibrary.simpleMessage("Jetzt bestellen"),
     "otpRequired": MessageLookupByLibrary.simpleMessage("OTP erforderlich"),
+    "otpSendFailed": MessageLookupByLibrary.simpleMessage(
+      "Bestätigungscode konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    ),
     "otpSent": MessageLookupByLibrary.simpleMessage("OTP gesendet"),
     "otpSentToEmail": MessageLookupByLibrary.simpleMessage(
       "Ein OTP wurde an Ihre E-Mail-Adresse gesendet",
     ),
+    "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "Ungültiger oder abgelaufener Bestätigungscode. Bitte versuchen Sie es erneut.",
+    ),
     "outOfFive": m20,
     "password": MessageLookupByLibrary.simpleMessage("Passwort"),
+    "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
+      "Ihr Passwort konnte derzeit nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+    ),
     "passwordChanged": MessageLookupByLibrary.simpleMessage(
       "Passwort geändert",
     ),
@@ -1091,7 +1109,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Möchten Sie sich wirklich abmelden?",
     ),
     "signUpFailed": MessageLookupByLibrary.simpleMessage(
-      "Registrierung fehlgeschlagen",
+      "Ihr Konto konnte derzeit nicht erstellt werden. Bitte versuchen Sie es erneut.",
     ),
     "signoutDescription": MessageLookupByLibrary.simpleMessage(
       "Sie müssen sich erneut anmelden, um auf Ihr Dashboard zuzugreifen.",

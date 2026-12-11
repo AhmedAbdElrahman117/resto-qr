@@ -538,5 +538,12 @@
     "usernameRequired": "يرجى إدخال اسم المستخدم",
     "atLeastOneUppercase": "حرف كبير واحد على الأقل (A-Z)",
     "atLeastOneLowercase": "حرف صغير واحد على الأقل (a-z)",
-    "passwordRequirementsNotMet": "يجب أن تستوفي كلمة المرور جميع المتطلبات أدناه"
+    "passwordRequirementsNotMet": "يجب أن تستوفي كلمة المرور جميع المتطلبات أدناه",
+    "imageCompressionFailed": "فشل معالجة الصورة المحددة. يرجى تجربة صورة أخرى.",
+    "otpSendFailed": "فشل إرسال رمز التحقق. يرجى المحاولة مرة أخرى.",
+    "otpVerificationFailed": "رمز التحقق غير صالح أو منتهي الصلاحية. يرجى المحاولة مرة أخرى.",
+    "passwordChangeFailed": "تعذر تحديث كلمة المرور حاليًا. يرجى المحاولة مرة أخرى.",
+    "signUpFailed": "تعذر إنشاء حسابك حاليًا. يرجى المحاولة مرة أخرى.",
+    "categoryLiveStatusDescription": "القسم أصبح مرئيًا الآن في قائمتك",
+    "categoryHiddenStatusDescription": "القسم أصبح مخفيًا الآن من قائمتك"
 }
