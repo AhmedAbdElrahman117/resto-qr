@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 
 class SplashLogo extends StatelessWidget {
   const SplashLogo({
@@ -14,31 +15,34 @@ class SplashLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.sizeOf(context).width;
-    final resolvedLogoSize = logoSize ?? (screenWidth * 0.24).clamp(64.0, 112.0);
-    final resolvedPadding = (resolvedLogoSize * 0.22).clamp(14.0, 22.0);
+    final resolvedLogoSize =
+        logoSize ?? Responsive.w(context, 53, min: 44, max: 66);
+    final resolvedPadding = Responsive.w(context, 18, min: 14, max: 22);
+    final cornerRadius = Responsive.radius(context, 12);
+    final shadowBlur = Responsive.w(context, 14, min: 10, max: 18);
+    final shadowSpread = Responsive.w(context, 6, min: 4, max: 8);
 
     return Material(
       elevation: 12,
-      borderRadius: .circular(16),
+      borderRadius: .circular(cornerRadius),
       type: .canvas,
       child: Container(
         padding: .all(resolvedPadding),
         decoration: BoxDecoration(
           color: AppTheme().primaryBackground(context),
-          borderRadius: .circular(16),
+          borderRadius: .circular(cornerRadius),
           boxShadow: [
             BoxShadow(
               color: AppConstants().neonBlue.withValues(alpha: 0.7),
-              blurRadius: 14,
+              blurRadius: shadowBlur,
               offset: const Offset(0, 8),
-              spreadRadius: 6,
+              spreadRadius: shadowSpread,
             ),
             BoxShadow(
               color: AppConstants().neonBlue.withValues(alpha: 0.7),
-              blurRadius: 14,
+              blurRadius: shadowBlur,
               offset: const Offset(0, -8),
-              spreadRadius: 6,
+              spreadRadius: shadowSpread,
             ),
           ],
         ),

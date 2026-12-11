@@ -9,6 +9,7 @@ import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_dialogs.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/loading_widget.dart';
 import 'package:resto_qr/Core/Widgets/type_writer_text.dart';
 import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_cubit.dart';
@@ -54,19 +55,24 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final isShort = constraints.maxHeight < 600;
-            final logoSize = (constraints.maxWidth * 0.24).clamp(
-              isShort ? 56.0 : 68.0,
-              isShort ? 88.0 : 112.0,
+            final isShort = Responsive.isShortHeight(constraints.maxHeight);
+            final logoSize = Responsive.w(
+              context,
+              isShort ? 46 : 53,
+              min: isShort ? 40 : 44,
+              max: isShort ? 54 : 66,
             );
-            final gap = isShort ? 24.0 : 40.0;
+            final gap = Responsive.h(context, 38, min: 20, max: 46);
+            final horizontalPad = Responsive.horizontalPadding(
+              constraints.maxWidth,
+            );
 
             return SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Padding(
-                  padding: const .symmetric(horizontal: 24, vertical: 20),
+                  padding: .symmetric(horizontal: horizontalPad, vertical: 20),
                   child: Center(
                     child: Column(
                       mainAxisAlignment: .center,

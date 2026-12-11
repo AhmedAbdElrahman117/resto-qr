@@ -47,8 +47,7 @@ void main() async {
 
   await SentryFlutter.init(
     (options) {
-      options.dsn =
-          'https://b1984bd2e68483011d1f6c05af5e6a9f@o4511569129963520.ingest.de.sentry.io/4511569201659984';
+      options.dsn = 'https://b1984bd2e68483011d1f6c05af5e6a9f@o4511569129963520.ingest.de.sentry.io/4511569201659984';
     },
     appRunner: () => runApp(
       MultiBlocProvider(

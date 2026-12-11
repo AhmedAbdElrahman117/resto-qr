@@ -1,40 +1,97 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Window-size adaptive helpers following Flutter's responsive layout guidelines.
-///
-/// Breakpoints are based on available layout width (not device hardware):
-/// - Compact mobile: `< 360dp` (e.g. iPhone SE 1st gen, small Android phones)
-/// - Standard mobile: `360dp .. 599dp` (standard & large phones)
-/// - Expanded (tablet / foldable / landscape): `>= 600dp`
 abstract final class Responsive {
+  static const double baseWidth = 375.0;
+  static const double baseHeight = 812.0;
+
   static const double compactBreakpoint = 360.0;
   static const double expandedBreakpoint = 600.0;
+
+  static Size sizeOf(BuildContext context) => MediaQuery.sizeOf(context);
 
   static bool isCompactWidth(double width) => width < compactBreakpoint;
   static bool isExpandedWidth(double width) => width >= expandedBreakpoint;
 
   static bool isCompact(BuildContext context) =>
-      isCompactWidth(MediaQuery.sizeOf(context).width);
+      isCompactWidth(sizeOf(context).width);
 
   static bool isExpanded(BuildContext context) =>
-      isExpandedWidth(MediaQuery.sizeOf(context).width);
+      isExpandedWidth(sizeOf(context).width);
 
   static bool isShortHeight(double height) => height < 620.0;
 
-  /// Responsive horizontal screen padding for any width.
+  static double widthScale(
+    BuildContext context, {
+    double min = 0.82,
+    double max = 1.25,
+  }) {
+    final width = sizeOf(context).width;
+    return (width / baseWidth).clamp(min, max);
+  }
+
+  static double heightScale(
+    BuildContext context, {
+    double min = 0.74,
+    double max = 1.18,
+  }) {
+    final height = sizeOf(context).height;
+    return (height / baseHeight).clamp(min, max);
+  }
+
+  static double w(
+    BuildContext context,
+    double size, {
+    double? min,
+    double? max,
+  }) {
+    final scaled = size * widthScale(context);
+    return scaled.clamp(min ?? size * 0.82, max ?? size * 1.25);
+  }
+
+  static double h(
+    BuildContext context,
+    double size, {
+    double? min,
+    double? max,
+  }) {
+    final scaled = size * heightScale(context);
+    return scaled.clamp(min ?? size * 0.74, max ?? size * 1.18);
+  }
+
+  static double icon(
+    BuildContext context,
+    double size, {
+    double? min,
+    double? max,
+  }) => w(context, size, min: min ?? size * 0.85, max: max ?? size * 1.22);
+
+  static double radius(BuildContext context, double size) =>
+      w(context, size, min: size * 0.85, max: size * 1.18);
+
+  static double spacing(BuildContext context, double size) =>
+      w(context, size, min: size * 0.78, max: size * 1.25);
+
+  static double buttonHeight(BuildContext context, {double base = 50}) =>
+      w(context, base, min: 44, max: 54);
+
   static double horizontalPadding(double width) {
     if (width < compactBreakpoint) return 12.0;
     if (width < expandedBreakpoint) return 16.0;
     return 24.0;
   }
 
-  /// Responsive vertical spacing helper.
-  static double verticalGap(double height, {double compact = 16, double regular = 24}) {
-    return height < 640 ? compact : regular;
+  static EdgeInsets screenPadding(
+    BuildContext context, {
+    double vertical = 0,
+  }) {
+    final width = sizeOf(context).width;
+    return EdgeInsets.symmetric(
+      horizontal: horizontalPadding(width),
+      vertical: vertical == 0 ? 0 : h(context, vertical),
+    );
   }
 }
 
-/// Centers content on wide screens while keeping full fluid width on phones.
 class ResponsiveConstrainedBody extends StatelessWidget {
   const ResponsiveConstrainedBody({
     super.key,

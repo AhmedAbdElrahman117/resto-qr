@@ -1,8 +1,7 @@
-import 'dart:developer';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/page_indicator.dart';
 import 'package:resto_qr/Feature/Onboarding/Model/onboadring_page_model.dart';
 import 'package:resto_qr/Feature/Onboarding/Widgets/onboarding_page.dart';
@@ -17,9 +16,10 @@ class OnboardingView extends StatefulWidget {
 
 class _OnboardingViewState extends State<OnboardingView> {
   final PageController _pageController = PageController();
+  final ValueNotifier<bool> isLastPage = ValueNotifier(false);
 
-  List<OnboadringPageModel> get pages {
-    final l10n = AppLocalization.current;
+  List<OnboadringPageModel> _buildPages(BuildContext context) {
+    final l10n = AppLocalization.of(context);
     return [
       OnboadringPageModel(
         image: Assets.imagesOnboarding1,
@@ -49,52 +49,65 @@ class _OnboardingViewState extends State<OnboardingView> {
     ];
   }
 
-  final ValueNotifier<bool> isLastPage = ValueNotifier(false);
-
-  late int pageCount;
-
   @override
-  void initState() {
-    pageCount = pages.length;
-    super.initState();
+  void dispose() {
+    _pageController.dispose();
+    isLastPage.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final pages = _buildPages(context);
+    final pageCount = pages.length;
+
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          spacing: 28,
-          children: [
-            Expanded(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final horizontalPad = Responsive.horizontalPadding(
+              constraints.maxWidth,
+            );
+            final sectionGap = Responsive.h(context, 20, min: 12, max: 28);
+            final bottomPad = Responsive.h(context, 16, min: 10, max: 24);
+
+            return ResponsiveConstrainedBody(
+              maxWidth: 640,
               child: Padding(
-                padding: const .all(16),
-                child: PageView.builder(
-                  controller: _pageController,
-                  onPageChanged: (value) {
-                    isLastPage.value = value == pageCount - 1;
-                    log(isLastPage.value.toString());
-                  },
-                  itemCount: pageCount,
-                  itemBuilder: (context, index) =>
-                      OnboardingPage(page: pages[index]),
+                padding: .fromLTRB(
+                  horizontalPad,
+                  Responsive.h(context, 12, min: 8, max: 20),
+                  horizontalPad,
+                  bottomPad,
+                ),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: PageView.builder(
+                        controller: _pageController,
+                        onPageChanged: (value) {
+                          isLastPage.value = value == pageCount - 1;
+                        },
+                        itemCount: pageCount,
+                        itemBuilder: (context, index) =>
+                            OnboardingPage(page: pages[index]),
+                      ),
+                    ),
+                    SizedBox(height: sectionGap),
+                    PageIndicator(
+                      pageController: _pageController,
+                      pageCount: pageCount,
+                    ),
+                    SizedBox(height: sectionGap),
+                    PageSwitchButton(
+                      pageController: _pageController,
+                      isLastPage: isLastPage,
+                    ),
+                  ],
                 ),
               ),
-            ),
-
-            PageIndicator(
-              pageController: _pageController,
-              pageCount: pageCount,
-            ),
-
-            SizedBox(height: 4),
-
-            PageSwitchButton(
-              pageController: _pageController,
-              isLastPage: isLastPage,
-            ),
-            SizedBox(height: 12),
-          ],
+            );
+          },
         ),
       ),
     );
