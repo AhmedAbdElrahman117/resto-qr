@@ -32,7 +32,7 @@ class AnalyticsOverviewSection extends StatelessWidget {
       builder: (context, state) {
         if (state is StatsErrorState) {
           return CustomContainer(
-            padding: const .all(20),
+            padding: .all(Responsive.spacing(context, 12)),
             borderRadius: 16,
             child: Center(
               child: Text(
@@ -286,7 +286,7 @@ class _HomeKpiCard extends StatelessWidget {
     final isDark = AppTheme().isDark(context);
     final iconBoxSize = Responsive.w(context, 38, min: 32, max: 44);
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 14)),
+      padding: .all(Responsive.spacing(context, 12)),
       borderRadius: Responsive.radius(context, 16),
       child: Column(
         crossAxisAlignment: .start,

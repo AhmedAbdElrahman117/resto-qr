@@ -6,6 +6,7 @@ import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_dialogs.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/custom_dialog.dart';
 import 'package:resto_qr/Core/Widgets/custom_switch_tile.dart';
@@ -132,7 +133,10 @@ class OfferControlMenu extends StatelessWidget {
     bool isLoading = false,
   }) {
     return ListTile(
-      contentPadding: const .symmetric(horizontal: 24, vertical: 8),
+      contentPadding: .symmetric(
+        vertical: Responsive.w(context, 6, min: 4, max: 10),
+        horizontal: Responsive.w(context, 12, min: 10, max: 16),
+      ),
       leading: isLoading
           ? SizedBox(
               width: 24,

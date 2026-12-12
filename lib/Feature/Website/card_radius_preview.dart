@@ -76,7 +76,7 @@ class _CardRadiusPreviewState extends State<CardRadiusPreview> {
               SizedBox(height: Responsive.spacing(context, 12)),
 
               CustomContainer(
-                padding: .all(Responsive.w(context, 20, min: 14, max: 24)),
+                padding: .all(Responsive.spacing(context, 12)),
                 width: .infinity,
                 height: Responsive.w(context, 190, min: 150, max: 230),
               child: ListenableBuilder(

@@ -113,7 +113,7 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
   CustomContainer previewBox(Color color, BuildContext context) {
     return CustomContainer(
       color: color,
-      padding: .all(Responsive.w(context, 20, min: 14, max: 24)),
+      padding: .all(Responsive.spacing(context, 12)),
       width: .infinity,
       child: Skeletonizer(
         enabled: true,

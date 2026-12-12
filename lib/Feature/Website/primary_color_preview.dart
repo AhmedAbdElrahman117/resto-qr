@@ -63,7 +63,7 @@ class _PrimaryColorPreviewState extends State<PrimaryColorPreview> {
               SizedBox(height: Responsive.spacing(context, 12)),
 
               CustomContainer(
-                padding: .all(Responsive.w(context, 20, min: 14, max: 24)),
+                padding: .all(Responsive.spacing(context, 12)),
                 child: ValueListenableBuilder(
                   valueListenable: _primaryColor,
                   builder: (context, color, _) {

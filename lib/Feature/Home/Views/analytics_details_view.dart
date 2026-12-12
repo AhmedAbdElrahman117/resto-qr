@@ -543,7 +543,7 @@ class _AnalyticsBody extends StatelessWidget {
             const SizedBox(height: 14),
 
             CustomContainer(
-              padding: const .all(16),
+              padding: .all(Responsive.spacing(context, 12)),
               borderRadius: 16,
               child: Column(
                 spacing: 14,
@@ -673,7 +673,7 @@ class _DetailMetricCard extends StatelessWidget {
     final growth = data.growth;
 
     return CustomContainer(
-      padding: const .all(14),
+      padding: .all(Responsive.spacing(context, 12)),
       borderRadius: 16,
       child: Column(
         crossAxisAlignment: .start,
@@ -844,7 +844,7 @@ class _CatalogStatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = AppTheme().isDark(context);
     return CustomContainer(
-      padding: const .all(14),
+      padding: .all(Responsive.spacing(context, 12)),
       borderRadius: 16,
       child: Column(
         crossAxisAlignment: .start,

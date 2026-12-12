@@ -40,7 +40,7 @@ class ReviewCard extends StatelessWidget {
     final phoneText = review.userPhone?.trim() ?? '';
 
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 15)),
+      padding: .all(Responsive.spacing(context, 12)),
       borderRadius: Responsive.radius(context, 16),
       child: Column(
         crossAxisAlignment: .start,

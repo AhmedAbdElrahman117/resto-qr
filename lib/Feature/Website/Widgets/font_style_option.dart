@@ -24,8 +24,8 @@ class FontStyleOption extends StatelessWidget {
       activeColor: AppConstants().neonBlue,
       tileColor: AppTheme().fillColor(context),
       contentPadding: .symmetric(
-        horizontal: Responsive.w(context, 12, min: 8, max: 16),
-        vertical: Responsive.w(context, 4, min: 2, max: 6),
+        vertical: Responsive.w(context, 6, min: 4, max: 10),
+        horizontal: Responsive.w(context, 12, min: 10, max: 16),
       ),
       shape: RoundedRectangleBorder(
         borderRadius: .circular(Responsive.radius(context, 12)),

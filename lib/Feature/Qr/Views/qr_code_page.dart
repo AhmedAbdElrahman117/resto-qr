@@ -92,134 +92,136 @@ class _QrCodePageState extends State<QrCodePage> {
 
               SliverPadding(
                 padding: .symmetric(horizontal: hPad),
-              sliver: SliverMainAxisGroup(
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: _QrShowcaseCard(
-                      qrKey: _qrKey,
-                      menuUrl: menuUrl,
-                      restaurantName: restaurantName,
-                      copied: _copied,
-                      onCopyUrl: _copyMenuUrl,
+                sliver: SliverMainAxisGroup(
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: _QrShowcaseCard(
+                        qrKey: _qrKey,
+                        menuUrl: menuUrl,
+                        restaurantName: restaurantName,
+                        copied: _copied,
+                        onCopyUrl: _copyMenuUrl,
+                      ),
                     ),
-                  ),
 
-                  const SliverSizedBox(height: 24),
+                    const SliverSizedBox(height: 24),
 
-                  SliverToBoxAdapter(
-                    child: Text(
-                      l10n.actions,
-                      style: AppText().semiBold18(context),
+                    SliverToBoxAdapter(
+                      child: Text(
+                        l10n.actions,
+                        style: AppText().semiBold18(context),
+                      ),
                     ),
-                  ),
 
-                  const SliverSizedBox(height: 4),
+                    const SliverSizedBox(height: 4),
 
-                  SliverToBoxAdapter(
-                    child: Text(
-                      l10n.qrCodeActionsDescription,
-                      style: AppText().caption(context),
+                    SliverToBoxAdapter(
+                      child: Text(
+                        l10n.qrCodeActionsDescription,
+                        style: AppText().caption(context),
+                      ),
                     ),
-                  ),
 
-                  const SliverSizedBox(height: 16),
+                    const SliverSizedBox(height: 16),
 
-                  SliverToBoxAdapter(
-                    child: BlocWidget<QrCodeCubit, QrCodeState>(
-                      builder: (context, state) {
-                        final isLoading = state is QrCodeLoading;
-                        return Column(
-                          spacing: 12,
-                          children: [
-                            _PrimarySaveButton(
-                              label: l10n.saveToGallery,
-                              isLoading: isLoading,
-                              onPressed: isLoading
-                                  ? null
-                                  : () {
-                                      context
-                                          .read<QrCodeCubit>()
-                                          .saveQrCodeToGallery(qrKey: _qrKey);
-                                    },
-                            ),
-                            Row(
-                              spacing: 10,
-                              children: [
-                                Expanded(
-                                  child: _QuickActionTile(
-                                    label: l10n.open,
-                                    icon: Icons.open_in_new_rounded,
-                                    onTap: () {
-                                      context
-                                          .read<QrCodeCubit>()
-                                          .openQrCodeInBrowser(target: menuUrl);
-                                    },
-                                  ),
-                                ),
-                                Expanded(
-                                  child: _QuickActionTile(
-                                    label: l10n.share,
-                                    icon: Icons.share_rounded,
-                                    enabled: !isLoading,
-                                    onTap: isLoading
-                                        ? null
-                                        : () {
-                                            AppSheets().showSheet(
-                                              context: context,
-                                              child: ShareOptionsSheet(
-                                                onShareURL: () {
-                                                  context
-                                                      .read<QrCodeCubit>()
-                                                      .shareQrCodeURL();
-                                                },
-                                                onShareImage: () {
-                                                  context
-                                                      .read<QrCodeCubit>()
-                                                      .shareQrCodeImage(
-                                                        qrKey: _qrKey,
-                                                      );
-                                                },
-                                              ),
+                    SliverToBoxAdapter(
+                      child: BlocWidget<QrCodeCubit, QrCodeState>(
+                        builder: (context, state) {
+                          final isLoading = state is QrCodeLoading;
+                          return Column(
+                            spacing: 20,
+                            children: [
+                              _PrimarySaveButton(
+                                label: l10n.saveToGallery,
+                                isLoading: isLoading,
+                                onPressed: isLoading
+                                    ? null
+                                    : () {
+                                        context
+                                            .read<QrCodeCubit>()
+                                            .saveQrCodeToGallery(qrKey: _qrKey);
+                                      },
+                              ),
+                              Row(
+                                spacing: 10,
+                                children: [
+                                  Expanded(
+                                    child: _QuickActionTile(
+                                      label: l10n.open,
+                                      icon: Icons.open_in_new_rounded,
+                                      onTap: () {
+                                        context
+                                            .read<QrCodeCubit>()
+                                            .openQrCodeInBrowser(
+                                              target: menuUrl,
                                             );
-                                          },
+                                      },
+                                    ),
                                   ),
-                                ),
-                                Expanded(
-                                  child: _QuickActionTile(
-                                    label: l10n.print,
-                                    icon: Icons.print_rounded,
-                                    enabled: !isLoading,
-                                    onTap: isLoading
-                                        ? null
-                                        : () {
-                                            context
-                                                .read<QrCodeCubit>()
-                                                .printQrCode(qrKey: _qrKey);
-                                          },
+                                  Expanded(
+                                    child: _QuickActionTile(
+                                      label: l10n.share,
+                                      icon: Icons.share_rounded,
+                                      enabled: !isLoading,
+                                      onTap: isLoading
+                                          ? null
+                                          : () {
+                                              AppSheets().showSheet(
+                                                context: context,
+                                                child: ShareOptionsSheet(
+                                                  onShareURL: () {
+                                                    context
+                                                        .read<QrCodeCubit>()
+                                                        .shareQrCodeURL();
+                                                  },
+                                                  onShareImage: () {
+                                                    context
+                                                        .read<QrCodeCubit>()
+                                                        .shareQrCodeImage(
+                                                          qrKey: _qrKey,
+                                                        );
+                                                  },
+                                                ),
+                                              );
+                                            },
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        );
-                      },
+                                  Expanded(
+                                    child: _QuickActionTile(
+                                      label: l10n.print,
+                                      icon: Icons.print_rounded,
+                                      enabled: !isLoading,
+                                      onTap: isLoading
+                                          ? null
+                                          : () {
+                                              context
+                                                  .read<QrCodeCubit>()
+                                                  .printQrCode(qrKey: _qrKey);
+                                            },
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          );
+                        },
+                      ),
                     ),
-                  ),
 
-                  const SliverSizedBox(height: 20),
+                    const SliverSizedBox(height: 20),
 
-                  SliverToBoxAdapter(
-                    child: InfoBox(
-                      info: l10n.qrCodeInfo,
+                    SliverToBoxAdapter(
+                      child: InfoBox(
+                        info: l10n.qrCodeInfo,
+                      ),
                     ),
-                  ),
 
-                  SliverSizedBox(height: Responsive.spacing(context, 32)),
-                ],
+                    SliverSizedBox(height: Responsive.spacing(context, 32)),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
         ),
       ),
     );
@@ -278,7 +280,7 @@ class _QrShowcaseCard extends StatelessWidget {
     final constants = AppConstants();
     final isDark = theme.isDark(context);
 
-    final cardPad = Responsive.w(context, 20, min: 14, max: 24);
+    final cardPad = Responsive.spacing(context, 12);
     final headerIconBox = Responsive.w(context, 38, min: 32, max: 44);
     final qrFramePad = Responsive.w(context, 14, min: 10, max: 18);
 
@@ -539,8 +541,8 @@ class _QuickActionTile extends StatelessWidget {
           onTap: enabled ? onTap : null,
           child: Padding(
             padding: .symmetric(
-              vertical: Responsive.w(context, 14, min: 10, max: 16),
-              horizontal: Responsive.w(context, 8, min: 6, max: 12),
+              vertical: Responsive.w(context, 12, min: 8, max: 14),
+              horizontal: Responsive.w(context, 6, min: 4, max: 10),
             ),
             child: Column(
               mainAxisSize: .min,

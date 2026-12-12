@@ -566,6 +566,10 @@ class _AddOfferViewState extends State<AddOfferView>
   }) {
     return ListTile(
       tileColor: AppTheme().fillColor(context),
+      contentPadding: .symmetric(
+        vertical: Responsive.w(context, 6, min: 4, max: 10),
+        horizontal: Responsive.w(context, 12, min: 10, max: 16),
+      ),
       shape: RoundedRectangleBorder(
         borderRadius: .circular(12),
       ),

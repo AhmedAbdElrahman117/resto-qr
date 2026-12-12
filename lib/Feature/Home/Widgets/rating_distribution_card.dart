@@ -38,7 +38,7 @@ class RatingDistributionCard extends StatelessWidget {
     );
 
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 18)),
+      padding: .all(Responsive.spacing(context, 12)),
       borderRadius: Responsive.radius(context, 16),
       child: Column(
         crossAxisAlignment: .start,

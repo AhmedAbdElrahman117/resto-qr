@@ -33,7 +33,7 @@ class CompletedBannerCard extends StatelessWidget {
     final expiresAt = banner.expiresAt;
 
     final previewHeight = Responsive.w(context, 170, min: 140, max: 210);
-    final cardPad = Responsive.w(context, 14, min: 10, max: 18);
+    final cardPad = Responsive.spacing(context, 12);
 
     return Container(
       decoration: BoxDecoration(

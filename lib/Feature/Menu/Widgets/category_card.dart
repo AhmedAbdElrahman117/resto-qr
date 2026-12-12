@@ -81,7 +81,7 @@ class CategoryCard extends StatelessWidget {
                       ),
                     ),
               child: Padding(
-                padding: .all(Responsive.spacing(context, 14)),
+                padding: .all(Responsive.spacing(context, 12)),
                 child: Column(
                   children: [
                     _itemDetails(context),

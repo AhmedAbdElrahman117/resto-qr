@@ -33,8 +33,8 @@ class ComponentCard extends StatelessWidget {
       },
       tileColor: AppTheme().fillColor(context),
       contentPadding: .symmetric(
-        vertical: Responsive.w(context, 8, min: 6, max: 12),
-        horizontal: Responsive.w(context, 14, min: 10, max: 18),
+        vertical: Responsive.w(context, 6, min: 4, max: 10),
+        horizontal: Responsive.w(context, 12, min: 10, max: 16),
       ),
       shape: RoundedRectangleBorder(
         borderRadius: .circular(radius),

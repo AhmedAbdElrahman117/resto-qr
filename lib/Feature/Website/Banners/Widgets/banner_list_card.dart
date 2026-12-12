@@ -65,7 +65,7 @@ class _BannerListCardState extends State<BannerListCard> {
     final isExpired = expiresAt != null && expiresAt.isBefore(DateTime.now());
 
     final previewHeight = Responsive.w(context, 180, min: 145, max: 220);
-    final cardPad = Responsive.w(context, 14, min: 10, max: 18);
+    final cardPad = Responsive.spacing(context, 12);
 
     return Container(
       decoration: BoxDecoration(

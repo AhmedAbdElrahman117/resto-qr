@@ -136,7 +136,7 @@ class _AddBannerDialogState extends State<AddBannerDialog> {
           }
         },
         child: CustomDialog(
-          padding: .all(Responsive.w(context, 20, min: 14, max: 24)),
+          padding: .all(Responsive.spacing(context, 12)),
           child: Form(
             key: _formKey,
             child: SingleChildScrollView(

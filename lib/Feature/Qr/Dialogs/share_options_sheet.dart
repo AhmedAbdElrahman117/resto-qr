@@ -54,6 +54,10 @@ class ShareOptionsSheet extends StatelessWidget {
     VoidCallback? onTap,
   }) {
     return ListTile(
+      contentPadding: .symmetric(
+        vertical: Responsive.w(context, 6, min: 4, max: 10),
+        horizontal: Responsive.w(context, 12, min: 10, max: 16),
+      ),
       leading: Icon(icon, size: Responsive.icon(context, 22, min: 18, max: 26)),
       title: Text(title),
       trailing: Icon(

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 
 class CustomSwitchTile extends StatefulWidget {
   const CustomSwitchTile({
@@ -67,7 +68,12 @@ class _CustomSwitchTileState extends State<CustomSwitchTile> {
             ? Icon(Icons.visibility, color: widget.color)
             : widget.secondry,
         title: Text(widget.title, style: AppText().bold16(context)),
-        contentPadding: widget.contentPadding,
+        contentPadding:
+            widget.contentPadding ??
+            .symmetric(
+              vertical: Responsive.w(context, 6, min: 4, max: 10),
+              horizontal: Responsive.w(context, 12, min: 10, max: 16),
+            ),
         subtitle: widget.subtitle != null
             ? Text(
                 widget.subtitle!,

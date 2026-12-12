@@ -186,9 +186,7 @@ class _ProfileSettingsState extends State<ProfileSettings> {
                       // Branded Logo Header Card
                       SliverToBoxAdapter(
                         child: CustomContainer(
-                          padding: .all(
-                            Responsive.w(context, 20, min: 14, max: 24),
-                          ),
+                          padding: .all(Responsive.spacing(context, 12)),
                           borderRadius: Responsive.radius(context, 20),
                             child: Column(
                               children: [
@@ -247,7 +245,7 @@ class _ProfileSettingsState extends State<ProfileSettings> {
 
                         SliverToBoxAdapter(
                           child: CustomContainer(
-                            padding: const .all(16),
+                            padding: .all(Responsive.spacing(context, 12)),
                             borderRadius: 16,
                             child: Column(
                               spacing: 16,
@@ -426,7 +424,7 @@ class _ChangePasswordCard extends StatelessWidget {
         borderRadius: .circular(radius),
         onTap: onTap,
         child: Padding(
-          padding: .all(Responsive.w(context, 16, min: 12, max: 20)),
+          padding: .all(Responsive.spacing(context, 12)),
           child: Row(
             children: [
               Container(

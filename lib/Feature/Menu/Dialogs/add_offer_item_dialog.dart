@@ -6,6 +6,7 @@ import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
 import 'package:resto_qr/Core/Utils/assets.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
+import 'package:resto_qr/Core/Utils/responsive.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Core/Widgets/custom_dialog.dart';
 import 'package:resto_qr/Core/Widgets/empty_state_widget.dart';
@@ -242,6 +243,10 @@ class OfferItem extends StatelessWidget {
       builder: (context, value, child) {
         return CheckboxListTile(
           value: value.any((element) => element.id == item.id),
+          contentPadding: .symmetric(
+            vertical: Responsive.w(context, 6, min: 4, max: 10),
+            horizontal: Responsive.w(context, 12, min: 10, max: 16),
+          ),
           title: Text(
             item.name,
             style: AppText().regular16(context),

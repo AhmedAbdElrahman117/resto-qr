@@ -91,7 +91,7 @@ class TopItemTile extends StatelessWidget {
                             source: imageUrl,
                             width: thumbSize,
                             height: thumbSize,
-                            fit: BoxFit.cover,
+                            fit: .cover,
                           )
                         : Icon(
                             Icons.restaurant_menu_rounded,
@@ -105,7 +105,10 @@ class TopItemTile extends StatelessWidget {
                 top: -6,
                 start: -6,
                 child: Container(
-                  constraints: const BoxConstraints(minWidth: 22, minHeight: 22),
+                  constraints: const BoxConstraints(
+                    minWidth: 22,
+                    minHeight: 22,
+                  ),
                   padding: const .symmetric(horizontal: 5, vertical: 2),
                   decoration: BoxDecoration(
                     color: rankColor,
