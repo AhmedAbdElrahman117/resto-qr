@@ -69,11 +69,7 @@ class _CustomSwitchTileState extends State<CustomSwitchTile> {
             : widget.secondry,
         title: Text(widget.title, style: AppText().bold16(context)),
         contentPadding:
-            widget.contentPadding ??
-            .symmetric(
-              vertical: Responsive.w(context, 6, min: 4, max: 10),
-              horizontal: Responsive.w(context, 12, min: 10, max: 16),
-            ),
+            widget.contentPadding ?? Responsive.listTilePadding(context),
         subtitle: widget.subtitle != null
             ? Text(
                 widget.subtitle!,

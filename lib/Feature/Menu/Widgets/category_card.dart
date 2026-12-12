@@ -81,7 +81,7 @@ class CategoryCard extends StatelessWidget {
                       ),
                     ),
               child: Padding(
-                padding: .all(Responsive.spacing(context, 12)),
+                padding: Responsive.cardPadding(context),
                 child: Column(
                   children: [
                     _itemDetails(context),
@@ -119,11 +119,11 @@ class CategoryCard extends StatelessWidget {
           padding: .all(Responsive.spacing(context, 10)),
           decoration: BoxDecoration(
             color: AppConstants().neonBlue.withValues(alpha: 0.12),
-            borderRadius: .circular(Responsive.radius(context, 12)),
+            borderRadius: .circular(Responsive.tileRadius(context)),
           ),
           child: UniversalImage(source: category.imageURL ?? 'http'),
         ),
-        SizedBox(width: Responsive.spacing(context, 16)),
+        SizedBox(width: Responsive.gapLg(context)),
         Expanded(
           child: Column(
             spacing: 4,

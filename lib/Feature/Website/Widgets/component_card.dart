@@ -21,7 +21,7 @@ class ComponentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final iconBox = Responsive.w(context, 56, min: 44, max: 64);
-    final radius = Responsive.radius(context, 12);
+    final radius = Responsive.tileRadius(context);
 
     return ListTile(
       onTap: () {
@@ -32,10 +32,7 @@ class ComponentCard extends StatelessWidget {
         );
       },
       tileColor: AppTheme().fillColor(context),
-      contentPadding: .symmetric(
-        vertical: Responsive.w(context, 6, min: 4, max: 10),
-        horizontal: Responsive.w(context, 12, min: 10, max: 16),
-      ),
+      contentPadding: Responsive.listTilePadding(context),
       shape: RoundedRectangleBorder(
         borderRadius: .circular(radius),
         side: BorderSide(
@@ -47,7 +44,7 @@ class ComponentCard extends StatelessWidget {
         child: Container(
           width: iconBox,
           height: iconBox,
-          padding: .all(Responsive.w(context, 11, min: 8, max: 14)),
+          padding: Responsive.iconBoxPadding(context),
           decoration: BoxDecoration(
             color: AppConstants().neonBlue.withValues(alpha: 0.15),
             borderRadius: .circular(radius),
@@ -69,7 +66,7 @@ class ComponentCard extends StatelessWidget {
       trailing: Icon(
         Icons.arrow_forward_ios_rounded,
         color: AppConstants().neonBlue,
-        size: Responsive.icon(context, 18, min: 15, max: 22),
+        size: Responsive.trailingIcon(context),
       ),
     );
   }

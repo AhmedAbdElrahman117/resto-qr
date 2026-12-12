@@ -32,7 +32,7 @@ class AnalyticsOverviewSection extends StatelessWidget {
       builder: (context, state) {
         if (state is StatsErrorState) {
           return CustomContainer(
-            padding: .all(Responsive.spacing(context, 12)),
+            padding: Responsive.cardPadding(context),
             borderRadius: 16,
             child: Center(
               child: Text(
@@ -111,7 +111,7 @@ class _AnalyticsBriefContent extends StatelessWidget {
         final isTablet =
             constraints.maxWidth >= AnalyticsOverviewSection._tabletBreakpoint;
         final columns = isTablet ? 4 : 2;
-        final spacing = Responsive.spacing(context, 12);
+        final spacing = Responsive.gapMd(context);
         final tileWidth =
             (constraints.maxWidth - (spacing * (columns - 1))) / columns;
 
@@ -284,10 +284,10 @@ class _HomeKpiCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = AppTheme().isDark(context);
-    final iconBoxSize = Responsive.w(context, 38, min: 32, max: 44);
+    final iconBoxSize = Responsive.iconBoxSize(context);
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 12)),
-      borderRadius: Responsive.radius(context, 16),
+      padding: Responsive.cardPadding(context),
+      borderRadius: Responsive.cardRadius(context),
       child: Column(
         crossAxisAlignment: .start,
         mainAxisSize: .min,
@@ -302,7 +302,7 @@ class _HomeKpiCard extends StatelessWidget {
             child: Icon(
               item.icon,
               color: item.color,
-              size: Responsive.icon(context, 20),
+              size: Responsive.iconMd(context),
             ),
           ),
           const SizedBox(height: 12),
@@ -380,7 +380,7 @@ class _VerticalSeparator extends StatelessWidget {
     return Container(
       width: 1,
       height: Responsive.h(context, 52, min: 42, max: 60),
-      margin: .symmetric(horizontal: Responsive.spacing(context, 8)),
+      margin: .symmetric(horizontal: Responsive.gapSm(context)),
       color: AppTheme().borderColor(context),
     );
   }

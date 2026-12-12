@@ -18,7 +18,7 @@ class ResendCodeButton extends StatelessWidget {
       builder: (context, value, child) {
         return InkWell(
           onTap: value > 0 ? null : onTap,
-          borderRadius: .circular(Responsive.radius(context, 8)),
+          borderRadius: .circular(Responsive.smRadius(context)),
           child: Padding(
             padding: .all(Responsive.spacing(context, 10)),
             child: Text(

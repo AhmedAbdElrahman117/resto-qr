@@ -61,7 +61,7 @@ class _LanguageViewState extends State<LanguageView> {
                 padding: .symmetric(horizontal: hPad),
                 sliver: SliverMainAxisGroup(
                   slivers: [
-                    SliverSizedBox(height: Responsive.spacing(context, 16)),
+                    SliverSizedBox(height: Responsive.gapLg(context)),
 
                     SliverToBoxAdapter(
                       child: Text(
@@ -79,19 +79,19 @@ class _LanguageViewState extends State<LanguageView> {
                       ),
                     ),
 
-                    SliverSizedBox(height: Responsive.spacing(context, 16)),
+                    SliverSizedBox(height: Responsive.gapLg(context)),
 
                     SliverList.separated(
                       itemCount: _languages.length,
                       separatorBuilder: (_, _) =>
-                          SizedBox(height: Responsive.spacing(context, 12)),
+                          SizedBox(height: Responsive.gapMd(context)),
                       itemBuilder: (context, index) => LanguageOptionTile(
                         language: _languages[index],
                         groupValue: currentLanguage,
                       ),
                     ),
 
-                    SliverSizedBox(height: Responsive.spacing(context, 32)),
+                    SliverSizedBox(height: Responsive.pageBottomGap(context)),
                   ],
                 ),
               ),

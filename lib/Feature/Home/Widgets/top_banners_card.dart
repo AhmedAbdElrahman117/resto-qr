@@ -34,7 +34,7 @@ class TopBannersCard extends StatelessWidget {
     );
 
     final cardWidth = width ?? Responsive.w(context, 264, min: 215, max: 310);
-    final cardRadius = Responsive.radius(context, 16);
+    final cardRadius = Responsive.cardRadius(context);
 
     return Container(
       width: cardWidth,

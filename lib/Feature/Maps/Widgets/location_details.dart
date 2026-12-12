@@ -37,7 +37,7 @@ class LocationDetails extends StatelessWidget {
           ),
           icon: Icon(
             Icons.check,
-            size: Responsive.icon(context, 20, min: 17, max: 24),
+            size: Responsive.iconMd(context),
             color: AppTheme().primaryText(context),
           ),
           style: ElevatedButton.styleFrom(

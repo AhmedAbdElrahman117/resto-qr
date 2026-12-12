@@ -18,15 +18,15 @@ class DarkModeToggle extends StatelessWidget {
       color: AppConstants().neonBlue,
       backgroundColor: AppTheme().fillColor(context),
       secondry: Container(
-        padding: .all(Responsive.w(context, 11, min: 8, max: 14)),
+        padding: Responsive.iconBoxPadding(context),
         decoration: BoxDecoration(
           color: AppConstants().neonBlue.withValues(alpha: 0.15),
-          borderRadius: .circular(Responsive.radius(context, 12)),
+          borderRadius: .circular(Responsive.tileRadius(context)),
         ),
         child: Icon(
           Icons.dark_mode,
           color: AppConstants().neonBlue,
-          size: Responsive.icon(context, 22, min: 18, max: 26),
+          size: Responsive.iconLg(context),
         ),
       ),
       subtitle: l10n.darkModeDescription,

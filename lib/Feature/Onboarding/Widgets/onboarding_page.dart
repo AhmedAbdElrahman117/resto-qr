@@ -29,7 +29,7 @@ class OnboardingPage extends StatelessWidget {
               Expanded(
                 flex: 5,
                 child: Padding(
-                  padding: .all(Responsive.spacing(context, 12)),
+                  padding: Responsive.cardPadding(context),
                   child: SvgPicture.asset(
                     page.image,
                     fit: BoxFit.contain,

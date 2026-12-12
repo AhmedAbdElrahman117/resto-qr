@@ -58,7 +58,7 @@ class OtpTextField extends StatelessWidget {
       textStyle: AppText().bold22(context),
       margin: .symmetric(horizontal: hMargin),
       decoration: BoxDecoration(
-        borderRadius: .circular(Responsive.radius(context, 12)),
+        borderRadius: .circular(Responsive.tileRadius(context)),
         color: AppTheme().fillColor(context),
         border: Border.all(color: borderColor, width: 2),
         boxShadow: boxShadow,

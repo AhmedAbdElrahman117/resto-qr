@@ -84,7 +84,7 @@ class _AddOfferViewState extends State<AddOfferView>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final hPad = Responsive.horizontalPaddingOf(context);
     return LoadingScaffold<OfferCubit, OfferStates>(
       body: BlocListener<OfferCubit, OfferStates>(
         listener: (context, state) {
@@ -112,7 +112,7 @@ class _AddOfferViewState extends State<AddOfferView>
                 ),
 
                 SliverSizedBox(
-                  height: Responsive.h(context, 16, min: 12, max: 20),
+                  height: Responsive.vGap(context),
                 ),
 
                 SliverPadding(
@@ -286,10 +286,10 @@ class _AddOfferViewState extends State<AddOfferView>
                                 field.validate();
                               },
                               child: CustomContainer(
-                                borderRadius: Responsive.radius(context, 12),
+                                borderRadius: Responsive.tileRadius(context),
                                 padding: .symmetric(
-                                  horizontal: Responsive.spacing(context, 16),
-                                  vertical: Responsive.spacing(context, 12),
+                                  horizontal: Responsive.gapLg(context),
+                                  vertical: Responsive.gapMd(context),
                                 ),
                                 borderColor: field.hasError
                                     ? AppConstants().errorRed
@@ -304,7 +304,7 @@ class _AddOfferViewState extends State<AddOfferView>
                                           value == null
                                               ? Icons.add_rounded
                                               : Icons.edit_rounded,
-                                          size: Responsive.icon(context, 22),
+                                          size: Responsive.iconLg(context),
                                         ),
                                         Expanded(
                                           child: Text(
@@ -328,7 +328,7 @@ class _AddOfferViewState extends State<AddOfferView>
                               const SizedBox(height: 6),
                               Padding(
                                 padding: .symmetric(
-                                  horizontal: Responsive.spacing(context, 12),
+                                  horizontal: Responsive.gapMd(context),
                                 ),
                                 child: Text(
                                   field.errorText!,
@@ -566,10 +566,7 @@ class _AddOfferViewState extends State<AddOfferView>
   }) {
     return ListTile(
       tileColor: AppTheme().fillColor(context),
-      contentPadding: .symmetric(
-        vertical: Responsive.w(context, 6, min: 4, max: 10),
-        horizontal: Responsive.w(context, 12, min: 10, max: 16),
-      ),
+      contentPadding: Responsive.listTilePadding(context),
       shape: RoundedRectangleBorder(
         borderRadius: .circular(12),
       ),

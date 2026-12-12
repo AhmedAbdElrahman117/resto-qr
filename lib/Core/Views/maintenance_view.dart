@@ -16,14 +16,11 @@ class MaintenanceView extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: ResponsiveConstrainedBody(
-          maxWidth: 520,
+          maxWidth: Responsive.compactMaxWidth,
           child: Center(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding: .symmetric(
-                horizontal: Responsive.horizontalPaddingOf(context),
-                vertical: Responsive.spacing(context, 24),
-              ),
+              padding: Responsive.pagePadding(context, vertical: 24),
               child: Column(
                 mainAxisAlignment: .center,
                 crossAxisAlignment: .center,
@@ -36,7 +33,7 @@ class MaintenanceView extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(height: Responsive.spacing(context, 24)),
+                  SizedBox(height: Responsive.sectionGap(context)),
 
                   Text(
                     l10n?.appUnderMaintenance ?? 'App Under Maintenance',
@@ -44,7 +41,7 @@ class MaintenanceView extends StatelessWidget {
                     textAlign: .center,
                   ),
 
-                  SizedBox(height: Responsive.spacing(context, 16)),
+                  SizedBox(height: Responsive.gapLg(context)),
 
                   Text(
                     l10n?.appUnderMaintenanceDescription ??

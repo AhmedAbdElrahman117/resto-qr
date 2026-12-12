@@ -28,15 +28,15 @@ class NotificationToggle extends StatelessWidget {
       initialValue: initialValue,
       color: AppConstants().neonBlue,
       secondry: Container(
-        padding: .all(Responsive.w(context, 11, min: 8, max: 14)),
+        padding: Responsive.iconBoxPadding(context),
         decoration: BoxDecoration(
           color: AppConstants().neonBlue.withValues(alpha: 0.15),
-          borderRadius: .circular(Responsive.radius(context, 12)),
+          borderRadius: .circular(Responsive.tileRadius(context)),
         ),
         child: Icon(
           icon,
           color: AppConstants().neonBlue,
-          size: Responsive.icon(context, 22, min: 18, max: 26),
+          size: Responsive.iconLg(context),
         ),
       ),
       border: BorderSide(color: AppTheme().borderColor(context), width: 2),

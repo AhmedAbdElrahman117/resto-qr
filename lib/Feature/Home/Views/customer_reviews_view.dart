@@ -65,7 +65,7 @@ class _CustomerReviewsViewState extends State<CustomerReviewsView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final hPad = Responsive.horizontalPaddingOf(context);
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
@@ -97,7 +97,7 @@ class _CustomerReviewsViewState extends State<CustomerReviewsView> {
             parent: AlwaysScrollableScrollPhysics(),
           ),
           slivers: [
-            SliverSizedBox(height: Responsive.h(context, 16, min: 12, max: 20)),
+            SliverSizedBox(height: Responsive.vGap(context)),
 
             SliverPadding(
               padding: .symmetric(horizontal: hPad),
@@ -121,7 +121,7 @@ class _CustomerReviewsViewState extends State<CustomerReviewsView> {
               ),
             ),
 
-            SliverSizedBox(height: Responsive.h(context, 16, min: 12, max: 20)),
+            SliverSizedBox(height: Responsive.vGap(context)),
 
             SliverToBoxAdapter(
               child: BlocBuilder<CustomerReviewsCubit, CustomerReviewsState>(
@@ -144,7 +144,7 @@ class _CustomerReviewsViewState extends State<CustomerReviewsView> {
               ),
             ),
 
-            SliverSizedBox(height: Responsive.h(context, 16, min: 12, max: 20)),
+            SliverSizedBox(height: Responsive.vGap(context)),
 
             SliverPadding(
               padding: .symmetric(horizontal: hPad),
@@ -251,7 +251,7 @@ class _StarFilterPills extends StatelessWidget {
     final l10n = AppLocalization.of(context);
     final theme = AppTheme();
     final neonBlue = AppConstants().neonBlue;
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final hPad = Responsive.horizontalPaddingOf(context);
 
     return SizedBox(
       height: Responsive.w(context, 38, min: 34, max: 44),
@@ -261,7 +261,7 @@ class _StarFilterPills extends StatelessWidget {
         padding: .symmetric(horizontal: hPad),
         itemCount: _options.length,
         separatorBuilder: (_, _) => SizedBox(
-          width: Responsive.spacing(context, 8),
+          width: Responsive.gapSm(context),
         ),
         itemBuilder: (context, index) {
           final star = _options[index];

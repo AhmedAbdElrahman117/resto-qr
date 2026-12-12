@@ -65,12 +65,11 @@ class _BannerListCardState extends State<BannerListCard> {
     final isExpired = expiresAt != null && expiresAt.isBefore(DateTime.now());
 
     final previewHeight = Responsive.w(context, 180, min: 145, max: 220);
-    final cardPad = Responsive.spacing(context, 12);
 
     return Container(
       decoration: BoxDecoration(
         color: theme.fillColor(context),
-        borderRadius: .circular(Responsive.radius(context, 16)),
+        borderRadius: .circular(Responsive.cardRadius(context)),
         border: .all(
           color: theme.borderColor(context),
           width: 1.5,
@@ -146,7 +145,7 @@ class _BannerListCardState extends State<BannerListCard> {
 
           // Details + Action Bar
           Padding(
-            padding: .all(cardPad),
+            padding: Responsive.cardPadding(context),
             child: Column(
               crossAxisAlignment: .start,
               children: [

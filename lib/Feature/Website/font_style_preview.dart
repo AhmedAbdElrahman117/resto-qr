@@ -51,10 +51,7 @@ class _FontStylePreviewState extends State<FontStylePreview> {
         maxWidth: 680,
         child: ListView(
           physics: const BouncingScrollPhysics(),
-          padding: .symmetric(
-            vertical: Responsive.spacing(context, 24),
-            horizontal: Responsive.horizontalPaddingOf(context),
-          ),
+          padding: Responsive.pagePadding(context, vertical: 24),
           children: [
             Text(l10n.preview, style: AppText().semiBold16(context)),
 
@@ -65,10 +62,10 @@ class _FontStylePreviewState extends State<FontStylePreview> {
               style: AppText().caption(context),
             ),
 
-            SizedBox(height: Responsive.spacing(context, 12)),
+            SizedBox(height: Responsive.gapMd(context)),
 
             CustomContainer(
-              padding: .all(Responsive.spacing(context, 12)),
+              padding: Responsive.cardPadding(context),
             child: ValueListenableBuilder(
               valueListenable: _currentFont,
               builder: (context, value, _) {
@@ -135,7 +132,7 @@ class _FontStylePreviewState extends State<FontStylePreview> {
             },
           ),
 
-            SizedBox(height: Responsive.spacing(context, 32)),
+            SizedBox(height: Responsive.pageBottomGap(context)),
           ],
         ),
       ),

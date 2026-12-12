@@ -38,8 +38,8 @@ class RatingDistributionCard extends StatelessWidget {
     );
 
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 12)),
-      borderRadius: Responsive.radius(context, 16),
+      padding: Responsive.cardPadding(context),
+      borderRadius: Responsive.cardRadius(context),
       child: Column(
         crossAxisAlignment: .start,
         mainAxisSize: .min,
@@ -62,8 +62,8 @@ class RatingDistributionCard extends StatelessWidget {
           const SizedBox(height: 8),
           RatingStarsRow(
             rating: summary.averageRating,
-            size: Responsive.icon(context, 20, min: 16, max: 24),
-            spacing: Responsive.spacing(context, 4),
+            size: Responsive.iconMd(context),
+            spacing: Responsive.gapXs(context),
           ),
           const SizedBox(height: 8),
           Text(

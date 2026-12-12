@@ -38,7 +38,7 @@ class ItemCard extends StatelessWidget {
           );
         },
         child: Padding(
-          padding: .all(Responsive.spacing(context, 12)),
+          padding: Responsive.cardPadding(context),
           child: Row(
             children: [
               ClipRRect(
@@ -126,12 +126,12 @@ class ItemCard extends StatelessWidget {
   Widget discountWidget(BuildContext context) {
     return Wrap(
       crossAxisAlignment: .center,
-      spacing: Responsive.spacing(context, 8),
+      spacing: Responsive.gapSm(context),
       runSpacing: 4,
       children: [
         CustomContainer(
           padding: .symmetric(
-            horizontal: Responsive.spacing(context, 8),
+            horizontal: Responsive.gapSm(context),
             vertical: 3,
           ),
           color: AppConstants().neonBlue.withValues(alpha: 0.12),

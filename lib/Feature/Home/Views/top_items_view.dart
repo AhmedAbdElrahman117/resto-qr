@@ -19,7 +19,7 @@ class TopItemsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final hPad = Responsive.horizontalPaddingOf(context);
     return Scaffold(
       body: ResponsiveConstrainedBody(
         maxWidth: 760,
@@ -33,7 +33,7 @@ class TopItemsView extends StatelessWidget {
               snap: true,
             ),
 
-            SliverSizedBox(height: Responsive.h(context, 16, min: 12, max: 20)),
+            SliverSizedBox(height: Responsive.vGap(context)),
 
             SliverPadding(
               padding: .symmetric(horizontal: hPad),

@@ -35,8 +35,8 @@ class RatingSummaryCard extends StatelessWidget {
     final starBoxSize = Responsive.w(context, 54, min: 44, max: 62);
 
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 12)),
-      borderRadius: Responsive.radius(context, 16),
+      padding: Responsive.cardPadding(context),
+      borderRadius: Responsive.cardRadius(context),
       child: Row(
         children: [
           Container(
@@ -52,7 +52,7 @@ class RatingSummaryCard extends StatelessWidget {
               size: Responsive.icon(context, 28),
             ),
           ),
-          SizedBox(width: Responsive.spacing(context, 12)),
+          SizedBox(width: Responsive.gapMd(context)),
           Expanded(
             child: Column(
               crossAxisAlignment: .start,

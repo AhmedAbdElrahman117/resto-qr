@@ -183,8 +183,8 @@ class _MapViewState extends State<MapView> {
                       ),
                       decoration: BoxDecoration(
                         borderRadius: .only(
-                          topLeft: .circular(Responsive.radius(context, 16)),
-                          topRight: .circular(Responsive.radius(context, 16)),
+                          topLeft: .circular(Responsive.cardRadius(context)),
+                          topRight: .circular(Responsive.cardRadius(context)),
                         ),
                         color: AppTheme().primaryBackground(context),
                       ),

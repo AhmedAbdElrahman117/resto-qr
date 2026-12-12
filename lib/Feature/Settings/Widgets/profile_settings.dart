@@ -181,12 +181,12 @@ class _ProfileSettingsState extends State<ProfileSettings> {
                   padding: .symmetric(horizontal: hPad),
                   sliver: SliverMainAxisGroup(
                     slivers: [
-                      SliverSizedBox(height: Responsive.spacing(context, 16)),
+                      SliverSizedBox(height: Responsive.gapLg(context)),
 
                       // Branded Logo Header Card
                       SliverToBoxAdapter(
                         child: CustomContainer(
-                          padding: .all(Responsive.spacing(context, 12)),
+                          padding: Responsive.cardPadding(context),
                           borderRadius: Responsive.radius(context, 20),
                             child: Column(
                               children: [
@@ -245,7 +245,7 @@ class _ProfileSettingsState extends State<ProfileSettings> {
 
                         SliverToBoxAdapter(
                           child: CustomContainer(
-                            padding: .all(Responsive.spacing(context, 12)),
+                            padding: Responsive.cardPadding(context),
                             borderRadius: 16,
                             child: Column(
                               spacing: 16,
@@ -408,8 +408,8 @@ class _ChangePasswordCard extends StatelessWidget {
     final constants = AppConstants();
     final isDark = theme.isDark(context);
 
-    final iconBox = Responsive.w(context, 44, min: 36, max: 50);
-    final radius = Responsive.radius(context, 16);
+    final iconBox = Responsive.iconBoxSize(context, size: 44);
+    final radius = Responsive.cardRadius(context);
 
     return Material(
       color: theme.fillColor(context),
@@ -424,7 +424,7 @@ class _ChangePasswordCard extends StatelessWidget {
         borderRadius: .circular(radius),
         onTap: onTap,
         child: Padding(
-          padding: .all(Responsive.spacing(context, 12)),
+          padding: Responsive.cardPadding(context),
           child: Row(
             children: [
               Container(
@@ -434,12 +434,12 @@ class _ChangePasswordCard extends StatelessWidget {
                   color: constants.neonBlue.withValues(
                     alpha: isDark ? 0.18 : 0.12,
                   ),
-                  borderRadius: .circular(Responsive.radius(context, 12)),
+                  borderRadius: .circular(Responsive.tileRadius(context)),
                 ),
                 child: Icon(
                   Icons.lock_reset_rounded,
                   color: constants.neonBlue,
-                  size: Responsive.icon(context, 22, min: 18, max: 26),
+                  size: Responsive.iconLg(context),
                 ),
               ),
               SizedBox(width: Responsive.spacing(context, 14)),
@@ -460,10 +460,10 @@ class _ChangePasswordCard extends StatelessWidget {
                   ],
                 ),
               ),
-              SizedBox(width: Responsive.spacing(context, 8)),
+              SizedBox(width: Responsive.gapSm(context)),
               Icon(
                 Icons.arrow_forward_ios_rounded,
-                size: Responsive.icon(context, 16, min: 14, max: 18),
+                size: Responsive.trailingIcon(context),
                 color: constants.neonBlue,
               ),
             ],

@@ -39,7 +39,7 @@ class OfferCard extends StatelessWidget {
           );
         },
         child: Padding(
-          padding: .all(Responsive.spacing(context, 12)),
+          padding: Responsive.cardPadding(context),
           child: Row(
             children: [
               ClipRRect(

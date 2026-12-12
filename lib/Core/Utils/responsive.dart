@@ -10,6 +10,11 @@ abstract final class Responsive {
   static const double compactBreakpoint = 360.0;
   static const double expandedBreakpoint = 600.0;
 
+  // --- Max-Width Presets for ResponsiveConstrainedBody ---
+  static const double compactMaxWidth = 520.0;
+  static const double contentMaxWidth = 680.0;
+  static const double wideMaxWidth = 760.0;
+
   static Size sizeOf(BuildContext context) => MediaQuery.sizeOf(context);
 
   static bool isCompactWidth(double width) => width < compactBreakpoint;
@@ -104,6 +109,54 @@ abstract final class Responsive {
       vertical: vertical == 0 ? 0 : h(context, vertical),
     );
   }
+
+  // --- Semantic Paddings (optional overrides only for exceptions) ---
+  static EdgeInsets cardPadding(BuildContext context, {double? all}) =>
+      EdgeInsets.all(spacing(context, all ?? 12));
+
+  static EdgeInsets listTilePadding(
+    BuildContext context, {
+    double? vertical,
+    double? horizontal,
+  }) => EdgeInsets.symmetric(
+    vertical: vertical != null
+        ? w(context, vertical)
+        : w(context, 6, min: 4, max: 10),
+    horizontal: horizontal != null
+        ? w(context, horizontal)
+        : w(context, 12, min: 10, max: 16),
+  );
+
+  static EdgeInsets iconBoxPadding(BuildContext context, {double? all}) =>
+      EdgeInsets.all(
+        all != null ? w(context, all) : w(context, 11, min: 8, max: 14),
+      );
+
+  static EdgeInsets pagePadding(BuildContext context, {double vertical = 0}) =>
+      screenPadding(context, vertical: vertical);
+
+  // --- Semantic Gaps / Spacings ---
+  static double gapXs(BuildContext context) => spacing(context, 4);
+  static double gapSm(BuildContext context) => spacing(context, 8);
+  static double gapMd(BuildContext context) => spacing(context, 12);
+  static double gapLg(BuildContext context) => spacing(context, 16);
+  static double sectionGap(BuildContext context) => spacing(context, 24);
+  static double pageBottomGap(BuildContext context) => spacing(context, 32);
+  static double vGap(BuildContext context, {double base = 16}) =>
+      h(context, base, min: base * 0.75, max: base * 1.25);
+
+  // --- Semantic Border Radii ---
+  static double smRadius(BuildContext context) => radius(context, 8);
+  static double tileRadius(BuildContext context) => radius(context, 12);
+  static double cardRadius(BuildContext context) => radius(context, 16);
+
+  // --- Semantic Icon & Common Container Sizes ---
+  static double iconSm(BuildContext context) => icon(context, 16);
+  static double iconMd(BuildContext context) => icon(context, 20);
+  static double iconLg(BuildContext context) => icon(context, 22);
+  static double trailingIcon(BuildContext context) => icon(context, 16);
+  static double iconBoxSize(BuildContext context, {double size = 38}) =>
+      w(context, size, min: size * 0.84, max: size * 1.16);
 }
 
 class ResponsiveConstrainedBody extends StatelessWidget {

@@ -26,7 +26,7 @@ class QrCodeWidget extends StatelessWidget {
       padding: .all(pad),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: .circular(Responsive.radius(context, 16)),
+        borderRadius: .circular(Responsive.cardRadius(context)),
       ),
       child: QrImageView(
         data: data,
@@ -48,7 +48,7 @@ class QrCodeWidget extends StatelessWidget {
         errorStateBuilder: (context, error) {
           return Column(
             mainAxisAlignment: .center,
-            spacing: Responsive.spacing(context, 12),
+            spacing: Responsive.gapMd(context),
             children: [
               Icon(
                 Icons.error_outline_rounded,

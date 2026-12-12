@@ -20,14 +20,11 @@ class SettingOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = Responsive.radius(context, 12);
+    final radius = Responsive.tileRadius(context);
     return ListTile(
       onTap: onTap,
       tileColor: AppTheme().fillColor(context),
-      contentPadding: .symmetric(
-        vertical: Responsive.w(context, 6, min: 4, max: 10),
-        horizontal: Responsive.w(context, 12, min: 10, max: 16),
-      ),
+      contentPadding: Responsive.listTilePadding(context),
       shape: RoundedRectangleBorder(
         borderRadius: .circular(radius),
         side: BorderSide(
@@ -36,7 +33,7 @@ class SettingOptionTile extends StatelessWidget {
         ),
       ),
       leading: Container(
-        padding: .all(Responsive.w(context, 11, min: 8, max: 14)),
+        padding: Responsive.iconBoxPadding(context),
         decoration: BoxDecoration(
           color: AppConstants().neonBlue.withValues(alpha: 0.15),
           borderRadius: .circular(radius),
@@ -44,7 +41,7 @@ class SettingOptionTile extends StatelessWidget {
         child: Icon(
           icon,
           color: AppConstants().neonBlue,
-          size: Responsive.icon(context, 22, min: 18, max: 26),
+          size: Responsive.iconLg(context),
         ),
       ),
       title: Text(
@@ -60,7 +57,7 @@ class SettingOptionTile extends StatelessWidget {
       trailing: Icon(
         Icons.arrow_forward_ios,
         color: AppConstants().neonBlue,
-        size: Responsive.icon(context, 18, min: 15, max: 22),
+        size: Responsive.trailingIcon(context),
       ),
     );
   }

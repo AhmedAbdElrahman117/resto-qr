@@ -66,7 +66,7 @@ class PhoneTextField extends StatelessWidget {
   }
 
   PickerDialogStyle dialogDecoration(BuildContext context) {
-    final pad = Responsive.spacing(context, 16);
+    final pad = Responsive.gapLg(context);
     return PickerDialogStyle(
       padding: .all(pad),
       searchFieldPadding: .only(
@@ -84,7 +84,7 @@ class PhoneTextField extends StatelessWidget {
 
   InputDecoration fieldDecoration(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final radius = Responsive.radius(context, 8);
+    final radius = Responsive.smRadius(context);
     final hintStyle = AppText().regular14(
       context,
       AppTheme().secondaryText(context),
@@ -103,7 +103,7 @@ class PhoneTextField extends StatelessWidget {
         borderRadius: .circular(radius),
       ),
       labelText: l10n.phoneNumber,
-      prefixIcon: Icon(Icons.phone, size: Responsive.icon(context, 20)),
+      prefixIcon: Icon(Icons.phone, size: Responsive.iconMd(context)),
       prefixIconColor: const Color(0xFF64748B),
       hintText: l10n.enterYourPhoneNumber,
       hintStyle: hintStyle,
@@ -113,7 +113,7 @@ class PhoneTextField extends StatelessWidget {
 
   InputDecoration searchCountryDecoration(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final radius = Responsive.radius(context, 8);
+    final radius = Responsive.smRadius(context);
     final hintStyle = AppText().regular14(
       context,
       AppTheme().secondaryText(context),
@@ -132,7 +132,7 @@ class PhoneTextField extends StatelessWidget {
         borderRadius: .circular(radius),
       ),
       labelText: l10n.searchCountry,
-      prefixIcon: Icon(Icons.search, size: Responsive.icon(context, 20)),
+      prefixIcon: Icon(Icons.search, size: Responsive.iconMd(context)),
       prefixIconColor: const Color(0xFF64748B),
       hintText: l10n.enterCountryNameOrCode,
       hintStyle: hintStyle,

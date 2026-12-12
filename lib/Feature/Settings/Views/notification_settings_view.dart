@@ -28,7 +28,7 @@ class NotificationSettingsView extends StatelessWidget {
               snap: true,
             ),
 
-            SliverSizedBox(height: Responsive.spacing(context, 16)),
+            SliverSizedBox(height: Responsive.gapLg(context)),
 
             SliverPadding(
               padding: .symmetric(horizontal: hPad),
@@ -116,7 +116,7 @@ class NotificationSettingsView extends StatelessWidget {
                   ),
                 ),
 
-                SliverSizedBox(height: Responsive.spacing(context, 32)),
+                SliverSizedBox(height: Responsive.pageBottomGap(context)),
               ],
             ),
           ),

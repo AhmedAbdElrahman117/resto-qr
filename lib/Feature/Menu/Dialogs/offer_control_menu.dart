@@ -133,10 +133,7 @@ class OfferControlMenu extends StatelessWidget {
     bool isLoading = false,
   }) {
     return ListTile(
-      contentPadding: .symmetric(
-        vertical: Responsive.w(context, 6, min: 4, max: 10),
-        horizontal: Responsive.w(context, 12, min: 10, max: 16),
-      ),
+      contentPadding: Responsive.listTilePadding(context),
       leading: isLoading
           ? SizedBox(
               width: 24,

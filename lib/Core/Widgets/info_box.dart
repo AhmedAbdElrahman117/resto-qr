@@ -13,12 +13,9 @@ class InfoBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       tileColor: AppTheme().fillColor(context),
-      contentPadding: .symmetric(
-        vertical: Responsive.w(context, 6, min: 4, max: 10),
-        horizontal: Responsive.w(context, 12, min: 10, max: 16),
-      ),
+      contentPadding: Responsive.listTilePadding(context),
       shape: RoundedRectangleBorder(
-        borderRadius: .circular(Responsive.radius(context, 12)),
+        borderRadius: .circular(Responsive.tileRadius(context)),
         side: BorderSide(
           color: AppTheme().borderColor(context),
           width: 2,
@@ -26,7 +23,7 @@ class InfoBox extends StatelessWidget {
       ),
       leading: Icon(
         Icons.info_outline_rounded,
-        size: Responsive.icon(context, 22, min: 18, max: 26),
+        size: Responsive.iconLg(context),
         color: AppConstants().neonBlue,
       ),
       title: Text(

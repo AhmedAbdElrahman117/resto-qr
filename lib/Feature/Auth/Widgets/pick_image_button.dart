@@ -171,7 +171,7 @@ class _PickImageButtonState extends State<PickImageButton> {
 
   Widget _buildMainContainer(FormFieldState<List<XFile>> field) {
     final vPad = Responsive.h(context, 30, min: 20, max: 40);
-    final hPad = Responsive.spacing(context, 16);
+    final hPad = Responsive.gapLg(context);
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
       width: double.infinity,
@@ -315,7 +315,7 @@ class _PickImageButtonState extends State<PickImageButton> {
       clipBehavior: Clip.none,
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(Responsive.radius(context, 12)),
+          borderRadius: BorderRadius.circular(Responsive.tileRadius(context)),
           child: UniversalImage(
             source: images.first.path,
             height: previewSize,

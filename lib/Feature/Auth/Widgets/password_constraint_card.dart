@@ -54,11 +54,11 @@ class PasswordConstraintCard extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: _bgColor(c),
-        borderRadius: BorderRadius.circular(Responsive.radius(context, 12)),
+        borderRadius: BorderRadius.circular(Responsive.tileRadius(context)),
         border: Border.all(color: _borderColor(c, context)),
       ),
       child: Row(
-        spacing: Responsive.spacing(context, 12),
+        spacing: Responsive.gapMd(context),
         children: [
           // ── icon ────────────────────────────────────────────────────────────
           AnimatedSwitcher(
@@ -71,7 +71,7 @@ class PasswordConstraintCard extends StatelessWidget {
               _icon,
               key: ValueKey(constraint),
               color: _iconColor(c),
-              size: Responsive.icon(context, 20),
+              size: Responsive.iconMd(context),
             ),
           ),
 

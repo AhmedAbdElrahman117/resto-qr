@@ -31,7 +31,7 @@ class OtpTimer extends StatelessWidget {
             size: Responsive.icon(context, 18),
             color: AppTheme().iconColor(context),
           ),
-          SizedBox(width: Responsive.spacing(context, 8)),
+          SizedBox(width: Responsive.gapSm(context)),
           Flexible(
             child: ValueListenableBuilder<int>(
               valueListenable: seconds,

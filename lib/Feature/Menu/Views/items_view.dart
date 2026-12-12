@@ -30,7 +30,7 @@ class ItemsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final hPad = Responsive.horizontalPaddingOf(context);
     return BlocListener<ItemCubit, ItemStates>(
       listener: _listener,
       child: Scaffold(
@@ -46,7 +46,7 @@ class ItemsView extends StatelessWidget {
               ),
 
               SliverSizedBox(
-                height: Responsive.h(context, 16, min: 12, max: 20),
+                height: Responsive.vGap(context),
               ),
 
               SliverPadding(

@@ -136,7 +136,7 @@ class _AddBannerDialogState extends State<AddBannerDialog> {
           }
         },
         child: CustomDialog(
-          padding: .all(Responsive.spacing(context, 12)),
+          padding: Responsive.cardPadding(context),
           child: Form(
             key: _formKey,
             child: SingleChildScrollView(
@@ -163,7 +163,7 @@ class _AddBannerDialogState extends State<AddBannerDialog> {
                       ),
                     ],
                   ),
-                  SizedBox(height: Responsive.spacing(context, 16)),
+                  SizedBox(height: Responsive.gapLg(context)),
 
                   PickImageButton(
                     title: l10n.uploadBannerImage,

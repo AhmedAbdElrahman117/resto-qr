@@ -57,10 +57,7 @@ class _CardRadiusPreviewState extends State<CardRadiusPreview> {
         maxWidth: 680,
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: .symmetric(
-            vertical: Responsive.spacing(context, 24),
-            horizontal: Responsive.horizontalPaddingOf(context),
-          ),
+          padding: Responsive.pagePadding(context, vertical: 24),
           child: Column(
             crossAxisAlignment: .start,
             children: [
@@ -73,10 +70,10 @@ class _CardRadiusPreviewState extends State<CardRadiusPreview> {
                 style: AppText().caption(context),
               ),
 
-              SizedBox(height: Responsive.spacing(context, 12)),
+              SizedBox(height: Responsive.gapMd(context)),
 
               CustomContainer(
-                padding: .all(Responsive.spacing(context, 12)),
+                padding: Responsive.cardPadding(context),
                 width: .infinity,
                 height: Responsive.w(context, 190, min: 150, max: 230),
               child: ListenableBuilder(
@@ -148,7 +145,7 @@ class _CardRadiusPreviewState extends State<CardRadiusPreview> {
               ),
             ),
 
-              SizedBox(height: Responsive.spacing(context, 32)),
+              SizedBox(height: Responsive.pageBottomGap(context)),
             ],
           ),
         ),

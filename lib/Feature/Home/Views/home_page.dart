@@ -37,7 +37,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final hPad = Responsive.horizontalPaddingOf(context);
     final sectionGap = Responsive.h(context, 28, min: 20, max: 34);
     final bannersHeight = Responsive.w(context, 156, min: 132, max: 184);
 

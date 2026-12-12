@@ -24,7 +24,7 @@ class MyMenuPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final hPad = Responsive.horizontalPaddingOf(context);
     return Scaffold(
       body: BlocListener<CategoryCubit, CategoryState>(
         listener: _listener,
@@ -40,7 +40,7 @@ class MyMenuPage extends StatelessWidget {
               ),
 
               SliverSizedBox(
-                height: Responsive.h(context, 16, min: 12, max: 20),
+                height: Responsive.vGap(context),
               ),
 
               SliverPadding(

@@ -35,7 +35,7 @@ class HomeAppBar extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(width: Responsive.spacing(context, 12)),
+        SizedBox(width: Responsive.gapMd(context)),
         LogoBox(
           radius: 50,
           showShadow: false,

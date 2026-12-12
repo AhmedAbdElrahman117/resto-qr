@@ -46,10 +46,7 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
         maxWidth: 680,
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: .symmetric(
-            vertical: Responsive.spacing(context, 24),
-            horizontal: Responsive.horizontalPaddingOf(context),
-          ),
+          padding: Responsive.pagePadding(context, vertical: 24),
           child: Column(
             crossAxisAlignment: .start,
             children: [
@@ -62,7 +59,7 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
                 style: AppText().caption(context),
               ),
 
-              SizedBox(height: Responsive.spacing(context, 12)),
+              SizedBox(height: Responsive.gapMd(context)),
 
               ValueListenableBuilder(
                 valueListenable: _currentColor,
@@ -100,7 +97,7 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
                 style: AppText().caption(context),
               ),
 
-              SizedBox(height: Responsive.spacing(context, 12)),
+              SizedBox(height: Responsive.gapMd(context)),
 
               ColorPaletteWidget(primaryColor: _currentColor),
             ],
@@ -113,7 +110,7 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
   CustomContainer previewBox(Color color, BuildContext context) {
     return CustomContainer(
       color: color,
-      padding: .all(Responsive.spacing(context, 12)),
+      padding: Responsive.cardPadding(context),
       width: .infinity,
       child: Skeletonizer(
         enabled: true,

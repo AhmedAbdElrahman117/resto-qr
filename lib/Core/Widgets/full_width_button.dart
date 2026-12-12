@@ -31,9 +31,9 @@ class FullWidthButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.sizeOf(context).width;
     final buttonWidth = (screenWidth * 0.84).clamp(220.0, 440.0);
-    final buttonHeight = Responsive.w(context, 54, min: 46, max: 58);
-    final iconSize = Responsive.icon(context, 22);
-    final resolvedRadius = borderRadius ?? Responsive.radius(context, 12);
+    final buttonHeight = Responsive.buttonHeight(context, base: 54);
+    final iconSize = Responsive.iconLg(context);
+    final resolvedRadius = borderRadius ?? Responsive.tileRadius(context);
 
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: buttonWidth),
@@ -48,7 +48,7 @@ class FullWidthButton extends StatelessWidget {
               side: border ?? BorderSide.none,
             ),
             backgroundColor: backgroundColor ?? AppConstants().neonBlue,
-            padding: .symmetric(horizontal: Responsive.spacing(context, 16)),
+            padding: .symmetric(horizontal: Responsive.gapLg(context)),
           ),
           icon: icon != null
               ? Icon(

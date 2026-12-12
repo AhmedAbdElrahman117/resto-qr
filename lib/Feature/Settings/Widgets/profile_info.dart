@@ -16,12 +16,9 @@ class ProfileInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     final avatarRadius = Responsive.w(context, 28, min: 22, max: 34);
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 12)),
+      padding: Responsive.cardPadding(context),
       child: ListTile(
-        contentPadding: .symmetric(
-          vertical: Responsive.w(context, 6, min: 4, max: 10),
-          horizontal: Responsive.w(context, 12, min: 10, max: 16),
-        ),
+        contentPadding: Responsive.listTilePadding(context),
         leading: CircleAvatar(
           backgroundImage: info.restaurantLogoURL != null
               ? CachedNetworkImageProvider(

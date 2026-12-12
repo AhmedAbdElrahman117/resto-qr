@@ -21,14 +21,11 @@ class AppCrashView extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: ResponsiveConstrainedBody(
-          maxWidth: 520,
+          maxWidth: Responsive.compactMaxWidth,
           child: Center(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding: .symmetric(
-                horizontal: Responsive.horizontalPaddingOf(context),
-                vertical: Responsive.spacing(context, 24),
-              ),
+              padding: Responsive.pagePadding(context, vertical: 24),
               child: Column(
                 mainAxisAlignment: .center,
                 children: [
@@ -40,7 +37,7 @@ class AppCrashView extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(height: Responsive.spacing(context, 32)),
+                  SizedBox(height: Responsive.pageBottomGap(context)),
 
                   Text(
                     l10n?.appCrashTitle ?? 'We\'re sorry, something went wrong',
@@ -48,7 +45,7 @@ class AppCrashView extends StatelessWidget {
                     style: AppText().bold24(context),
                   ),
 
-                  SizedBox(height: Responsive.spacing(context, 16)),
+                  SizedBox(height: Responsive.gapLg(context)),
 
                   Text(
                     l10n?.appCrashDescription ??
@@ -57,7 +54,7 @@ class AppCrashView extends StatelessWidget {
                     style: AppText().regular18(context),
                   ),
 
-                  SizedBox(height: Responsive.spacing(context, 32)),
+                  SizedBox(height: Responsive.pageBottomGap(context)),
 
                   ElevatedButton(
                     onPressed: () {

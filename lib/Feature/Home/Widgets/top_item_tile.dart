@@ -70,8 +70,8 @@ class TopItemTile extends StatelessWidget {
     final thumbSize = Responsive.w(context, 54, min: 44, max: 64);
 
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 12)),
-      borderRadius: Responsive.radius(context, 16),
+      padding: Responsive.cardPadding(context),
+      borderRadius: Responsive.cardRadius(context),
       child: Row(
         children: [
           Stack(
@@ -79,7 +79,7 @@ class TopItemTile extends StatelessWidget {
             children: [
               Skeleton.leaf(
                 child: ClipRRect(
-                  borderRadius: .circular(Responsive.radius(context, 12)),
+                  borderRadius: .circular(Responsive.tileRadius(context)),
                   child: Container(
                     width: thumbSize,
                     height: thumbSize,

@@ -52,7 +52,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                     maxWidth: 520,
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
-                      padding: Responsive.screenPadding(context, vertical: 20),
+                      padding: Responsive.pagePadding(context, vertical: 20),
                       child: Column(
                         mainAxisSize: .min,
                         children: [
@@ -62,7 +62,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                             textAlign: .center,
                           ),
                           SizedBox(
-                            height: Responsive.h(context, 12, min: 8, max: 16),
+                            height: Responsive.vGap(context, base: 12),
                           ),
                           Text(
                             l10n.forgotPasswordDescription,

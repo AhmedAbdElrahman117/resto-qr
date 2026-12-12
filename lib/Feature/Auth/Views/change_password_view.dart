@@ -85,7 +85,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                 maxWidth: 520,
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  padding: Responsive.screenPadding(context, vertical: 20),
+                  padding: Responsive.pagePadding(context, vertical: 20),
                   child: Column(
                     mainAxisSize: .min,
                     children: [
@@ -95,7 +95,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                         textAlign: .center,
                       ),
                       SizedBox(
-                        height: Responsive.h(context, 12, min: 8, max: 16),
+                        height: Responsive.vGap(context, base: 12),
                       ),
                       Text(
                         l10n.changePasswordDescription,
@@ -196,7 +196,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
       width: double.infinity,
       child: Column(
         crossAxisAlignment: .start,
-        spacing: Responsive.spacing(context, 12),
+        spacing: Responsive.gapMd(context),
         children: constraintController.constraints!
             .map(
               (e) => ValueListenableBuilder(

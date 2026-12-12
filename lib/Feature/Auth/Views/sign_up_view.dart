@@ -116,7 +116,7 @@ class _SignUpViewState extends State<SignUpView> {
 
   Widget _stepIndicator(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final hPad = Responsive.horizontalPaddingOf(context);
     return ValueListenableBuilder<int>(
       valueListenable: currentPage,
       builder: (_, page, _) {
@@ -133,7 +133,7 @@ class _SignUpViewState extends State<SignUpView> {
               ),
               Expanded(
                 child: Padding(
-                  padding: .symmetric(horizontal: Responsive.spacing(context, 8)),
+                  padding: .symmetric(horizontal: Responsive.gapSm(context)),
                   child: Divider(
                     color: page >= 1
                         ? AppConstants().neonBlue

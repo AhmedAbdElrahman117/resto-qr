@@ -26,7 +26,7 @@ class ColorPaletteWidget extends StatelessWidget {
         horizontal: Responsive.w(context, 12, min: 8, max: 16),
         vertical: Responsive.w(context, 16, min: 12, max: 20),
       ),
-      borderRadius: Responsive.radius(context, 16),
+      borderRadius: Responsive.cardRadius(context),
       child: ValueListenableBuilder<Color>(
         valueListenable: primaryColor,
         builder: (context, selectedColor, _) {
@@ -39,8 +39,8 @@ class ColorPaletteWidget extends StatelessWidget {
             width: swatchSize,
             height: swatchSize,
             borderRadius: Responsive.radius(context, 10),
-            spacing: Responsive.spacing(context, 8),
-            runSpacing: Responsive.spacing(context, 8),
+            spacing: Responsive.gapSm(context),
+            runSpacing: Responsive.gapSm(context),
             wheelDiameter: wheelSize,
             wheelWidth: Responsive.w(context, 18, min: 14, max: 22),
             wheelHasBorder: true,

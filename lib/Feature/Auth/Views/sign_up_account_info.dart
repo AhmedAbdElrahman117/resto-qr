@@ -21,8 +21,8 @@ class SignUpAccountInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
-    final fieldGap = Responsive.h(context, 12, min: 10, max: 16);
+    final hPad = Responsive.horizontalPaddingOf(context);
+    final fieldGap = Responsive.vGap(context, base: 12);
     accountInfoHelper.constraintController.applyLocalizedTitles(context);
     return Form(
       key: accountInfoHelper.accountInfo,
@@ -78,7 +78,7 @@ class SignUpAccountInfo extends StatelessWidget {
               passwordController: accountInfoHelper.passwordController,
               focusNode: accountInfoHelper.confirmPasswordFocus,
             ),
-            SizedBox(height: Responsive.h(context, 16, min: 12, max: 20)),
+            SizedBox(height: Responsive.vGap(context)),
             passwordConstraints(context),
           ],
         ),
@@ -109,7 +109,7 @@ class SignUpAccountInfo extends StatelessWidget {
       width: double.infinity,
       child: Column(
         crossAxisAlignment: .start,
-        spacing: Responsive.spacing(context, 12),
+        spacing: Responsive.gapMd(context),
         children: accountInfoHelper.constraintController.constraints!
             .map(
               (e) => ValueListenableBuilder(

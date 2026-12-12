@@ -33,12 +33,11 @@ class CompletedBannerCard extends StatelessWidget {
     final expiresAt = banner.expiresAt;
 
     final previewHeight = Responsive.w(context, 170, min: 140, max: 210);
-    final cardPad = Responsive.spacing(context, 12);
 
     return Container(
       decoration: BoxDecoration(
         color: theme.fillColor(context),
-        borderRadius: .circular(Responsive.radius(context, 16)),
+        borderRadius: .circular(Responsive.cardRadius(context)),
         border: .all(
           color: theme.borderColor(context),
           width: 1.5,
@@ -141,7 +140,7 @@ class CompletedBannerCard extends StatelessWidget {
 
           // Metadata + Republish / Delete Bar
           Padding(
-            padding: .all(cardPad),
+            padding: Responsive.cardPadding(context),
             child: Column(
               crossAxisAlignment: .start,
               children: [

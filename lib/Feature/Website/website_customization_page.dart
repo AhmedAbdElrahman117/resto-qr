@@ -98,7 +98,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
                 snap: true,
               ),
 
-              SliverSizedBox(height: Responsive.spacing(context, 16)),
+              SliverSizedBox(height: Responsive.gapLg(context)),
 
               SliverPadding(
                 padding: .symmetric(horizontal: hPad),
@@ -107,7 +107,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
                     SliverToBoxAdapter(
                       child: Row(
                         crossAxisAlignment: .center,
-                        spacing: Responsive.spacing(context, 8),
+                        spacing: Responsive.gapSm(context),
                         children: [
                           Expanded(
                             child: Text(
@@ -174,7 +174,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
                   SliverToBoxAdapter(
                     child: Row(
                       crossAxisAlignment: .center,
-                      spacing: Responsive.spacing(context, 8),
+                      spacing: Responsive.gapSm(context),
                       children: [
                         Expanded(
                           child: Text(
@@ -250,7 +250,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
                 },
               ),
             ),
-            SliverSizedBox(height: Responsive.spacing(context, 32)),
+            SliverSizedBox(height: Responsive.pageBottomGap(context)),
           ],
         ),
         ),

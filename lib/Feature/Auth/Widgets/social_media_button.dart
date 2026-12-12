@@ -34,10 +34,10 @@ class SocialMediaButton extends StatelessWidget {
         backgroundColor: AppTheme().fillColor(context),
         padding: .symmetric(
           horizontal: Responsive.spacing(context, 22),
-          vertical: Responsive.spacing(context, 12),
+          vertical: Responsive.gapMd(context),
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: .circular(Responsive.radius(context, 8)),
+          borderRadius: .circular(Responsive.smRadius(context)),
           side: BorderSide(color: AppTheme().borderColor(context)),
         ),
       ),

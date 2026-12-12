@@ -48,7 +48,7 @@ class _AddCategoryViewState extends State<AddCategoryView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
+    final hPad = Responsive.horizontalPaddingOf(context);
     return BlocListener<CategoryCubit, CategoryState>(
       listener: (context, state) {
         if (state is CategoryAdded || state is CategoryUpdated) {
@@ -73,7 +73,7 @@ class _AddCategoryViewState extends State<AddCategoryView> {
                 ),
 
                 SliverSizedBox(
-                  height: Responsive.h(context, 16, min: 12, max: 20),
+                  height: Responsive.vGap(context),
                 ),
 
                 SliverPadding(

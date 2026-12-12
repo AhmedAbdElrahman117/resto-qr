@@ -40,8 +40,8 @@ class ReviewCard extends StatelessWidget {
     final phoneText = review.userPhone?.trim() ?? '';
 
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 12)),
-      borderRadius: Responsive.radius(context, 16),
+      padding: Responsive.cardPadding(context),
+      borderRadius: Responsive.cardRadius(context),
       child: Column(
         crossAxisAlignment: .start,
         mainAxisSize: .min,
@@ -56,7 +56,7 @@ class ReviewCard extends StatelessWidget {
                   style: AppText().semiBold14(context, avatarFg),
                 ),
               ),
-              SizedBox(width: Responsive.spacing(context, 12)),
+              SizedBox(width: Responsive.gapMd(context)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: .start,
@@ -83,7 +83,7 @@ class ReviewCard extends StatelessWidget {
               const SizedBox(width: 8),
               RatingStarsRow(
                 rating: review.rating.toDouble(),
-                size: Responsive.icon(context, 16, min: 13, max: 19),
+                size: Responsive.iconSm(context),
               ),
             ],
           ),

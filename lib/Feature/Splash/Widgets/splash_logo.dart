@@ -18,7 +18,7 @@ class SplashLogo extends StatelessWidget {
     final resolvedLogoSize =
         logoSize ?? Responsive.w(context, 53, min: 44, max: 66);
     final resolvedPadding = Responsive.w(context, 18, min: 14, max: 22);
-    final cornerRadius = Responsive.radius(context, 12);
+    final cornerRadius = Responsive.tileRadius(context);
     final shadowBlur = Responsive.w(context, 14, min: 10, max: 18);
     final shadowSpread = Responsive.w(context, 6, min: 4, max: 8);
 

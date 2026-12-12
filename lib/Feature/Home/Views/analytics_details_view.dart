@@ -204,7 +204,7 @@ class _PeriodSelectorBar extends StatelessWidget {
             ),
             itemCount: items.length,
             separatorBuilder: (_, _) => SizedBox(
-              width: Responsive.spacing(context, 8),
+              width: Responsive.gapSm(context),
             ),
             itemBuilder: (context, index) {
               final (period, label, icon) = items[index];
@@ -543,7 +543,7 @@ class _AnalyticsBody extends StatelessWidget {
             const SizedBox(height: 14),
 
             CustomContainer(
-              padding: .all(Responsive.spacing(context, 12)),
+              padding: Responsive.cardPadding(context),
               borderRadius: 16,
               child: Column(
                 spacing: 14,
@@ -673,7 +673,7 @@ class _DetailMetricCard extends StatelessWidget {
     final growth = data.growth;
 
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 12)),
+      padding: Responsive.cardPadding(context),
       borderRadius: 16,
       child: Column(
         crossAxisAlignment: .start,
@@ -682,8 +682,8 @@ class _DetailMetricCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: Responsive.w(context, 36, min: 30, max: 42),
-                height: Responsive.w(context, 36, min: 30, max: 42),
+                width: Responsive.iconBoxSize(context, size: 36),
+                height: Responsive.iconBoxSize(context, size: 36),
                 decoration: BoxDecoration(
                   color: data.color.withValues(alpha: isDark ? 0.18 : 0.12),
                   borderRadius: .circular(Responsive.radius(context, 10)),
@@ -778,12 +778,12 @@ class _EventBreakdownRow extends StatelessWidget {
               height: Responsive.w(context, 30, min: 26, max: 34),
               decoration: BoxDecoration(
                 color: data.color.withValues(alpha: isDark ? 0.18 : 0.12),
-                borderRadius: .circular(Responsive.radius(context, 8)),
+                borderRadius: .circular(Responsive.smRadius(context)),
               ),
               child: Icon(
                 data.icon,
                 color: data.color,
-                size: Responsive.icon(context, 16),
+                size: Responsive.iconSm(context),
               ),
             ),
             const SizedBox(width: 10),
@@ -844,7 +844,7 @@ class _CatalogStatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = AppTheme().isDark(context);
     return CustomContainer(
-      padding: .all(Responsive.spacing(context, 12)),
+      padding: Responsive.cardPadding(context),
       borderRadius: 16,
       child: Column(
         crossAxisAlignment: .start,

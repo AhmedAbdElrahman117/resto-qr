@@ -44,10 +44,7 @@ class _PrimaryColorPreviewState extends State<PrimaryColorPreview> {
         maxWidth: 680,
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          padding: .symmetric(
-            vertical: Responsive.spacing(context, 24),
-            horizontal: Responsive.horizontalPaddingOf(context),
-          ),
+          padding: Responsive.pagePadding(context, vertical: 24),
           child: Column(
             crossAxisAlignment: .start,
             children: [
@@ -60,20 +57,20 @@ class _PrimaryColorPreviewState extends State<PrimaryColorPreview> {
                 style: AppText().caption(context),
               ),
 
-              SizedBox(height: Responsive.spacing(context, 12)),
+              SizedBox(height: Responsive.gapMd(context)),
 
               CustomContainer(
-                padding: .all(Responsive.spacing(context, 12)),
+                padding: Responsive.cardPadding(context),
                 child: ValueListenableBuilder(
                   valueListenable: _primaryColor,
                   builder: (context, color, _) {
                     return Row(
-                      spacing: Responsive.spacing(context, 8),
+                      spacing: Responsive.gapSm(context),
                       children: [
                         Expanded(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
-                            spacing: Responsive.spacing(context, 8),
+                            spacing: Responsive.gapSm(context),
                             children: [
                               Icon(
                                 Icons.sell_rounded,
@@ -103,7 +100,7 @@ class _PrimaryColorPreviewState extends State<PrimaryColorPreview> {
                         Expanded(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
-                            spacing: Responsive.spacing(context, 8),
+                            spacing: Responsive.gapSm(context),
                             children: [
                               previewButton(color, context),
                               Text(
@@ -131,7 +128,7 @@ class _PrimaryColorPreviewState extends State<PrimaryColorPreview> {
                 style: AppText().caption(context),
               ),
 
-              SizedBox(height: Responsive.spacing(context, 12)),
+              SizedBox(height: Responsive.gapMd(context)),
 
               ColorPaletteWidget(primaryColor: _primaryColor),
             ],

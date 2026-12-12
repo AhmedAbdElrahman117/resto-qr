@@ -243,10 +243,7 @@ class OfferItem extends StatelessWidget {
       builder: (context, value, child) {
         return CheckboxListTile(
           value: value.any((element) => element.id == item.id),
-          contentPadding: .symmetric(
-            vertical: Responsive.w(context, 6, min: 4, max: 10),
-            horizontal: Responsive.w(context, 12, min: 10, max: 16),
-          ),
+          contentPadding: Responsive.listTilePadding(context),
           title: Text(
             item.name,
             style: AppText().regular16(context),

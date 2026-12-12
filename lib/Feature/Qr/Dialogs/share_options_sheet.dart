@@ -23,7 +23,7 @@ class ShareOptionsSheet extends StatelessWidget {
           horizontal: Responsive.horizontalPaddingOf(context),
         ),
         child: Column(
-          spacing: Responsive.spacing(context, 4),
+          spacing: Responsive.gapXs(context),
           mainAxisSize: .min,
           children: [
             optionTile(
@@ -40,7 +40,7 @@ class ShareOptionsSheet extends StatelessWidget {
               onTap: onShareImage,
             ),
 
-            SizedBox(height: Responsive.spacing(context, 24)),
+            SizedBox(height: Responsive.sectionGap(context)),
           ],
         ),
       ),
@@ -54,18 +54,15 @@ class ShareOptionsSheet extends StatelessWidget {
     VoidCallback? onTap,
   }) {
     return ListTile(
-      contentPadding: .symmetric(
-        vertical: Responsive.w(context, 6, min: 4, max: 10),
-        horizontal: Responsive.w(context, 12, min: 10, max: 16),
-      ),
-      leading: Icon(icon, size: Responsive.icon(context, 22, min: 18, max: 26)),
+      contentPadding: Responsive.listTilePadding(context),
+      leading: Icon(icon, size: Responsive.iconLg(context)),
       title: Text(title),
       trailing: Icon(
         Icons.arrow_forward_ios_rounded,
-        size: Responsive.icon(context, 16, min: 14, max: 18),
+        size: Responsive.trailingIcon(context),
       ),
       shape: RoundedRectangleBorder(
-        borderRadius: .circular(Responsive.radius(context, 12)),
+        borderRadius: .circular(Responsive.tileRadius(context)),
       ),
       onTap: onTap,
     );

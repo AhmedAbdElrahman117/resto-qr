@@ -24,8 +24,8 @@ class SignUpBusinessInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    final hPad = Responsive.horizontalPadding(MediaQuery.sizeOf(context).width);
-    final fieldGap = Responsive.h(context, 16, min: 12, max: 20);
+    final hPad = Responsive.horizontalPaddingOf(context);
+    final fieldGap = Responsive.vGap(context);
     return Form(
       key: businessInfoHelper.businessInfo,
       child: SingleChildScrollView(
@@ -230,7 +230,7 @@ class _BusinessHoursSection extends StatelessWidget {
               crossAxisAlignment: .start,
               children: [
                 Expanded(child: openPicker),
-                SizedBox(width: Responsive.spacing(context, 12)),
+                SizedBox(width: Responsive.gapMd(context)),
                 Expanded(child: closePicker),
               ],
             );
@@ -298,15 +298,12 @@ class _TimePickerField extends StatelessWidget {
               children: [
                 InkWell(
                   onTap: () => _pickTime(context, field),
-                  borderRadius: .circular(Responsive.radius(context, 8)),
+                  borderRadius: .circular(Responsive.smRadius(context)),
                   child: Container(
-                    padding: .symmetric(
-                      horizontal: Responsive.spacing(context, 12),
-                      vertical: Responsive.spacing(context, 12),
-                    ),
+                    padding: Responsive.cardPadding(context),
                     decoration: BoxDecoration(
                       color: theme.fillColor(context),
-                      borderRadius: .circular(Responsive.radius(context, 8)),
+                      borderRadius: .circular(Responsive.smRadius(context)),
                       border: .all(
                         color: hasError
                             ? constants.errorRed
@@ -319,7 +316,7 @@ class _TimePickerField extends StatelessWidget {
                       children: [
                         Icon(
                           icon,
-                          size: Responsive.icon(context, 20),
+                          size: Responsive.iconMd(context),
                           color: isSelected
                               ? constants.neonBlue
                               : theme.iconColor(context),

@@ -41,7 +41,7 @@ class SuccessView extends StatelessWidget {
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: constraints.maxHeight),
               child: ResponsiveConstrainedBody(
-                maxWidth: 520,
+                maxWidth: Responsive.compactMaxWidth,
                 padding: .symmetric(horizontal: hPad, vertical: 20),
                 child: Column(
                   mainAxisAlignment: .center,

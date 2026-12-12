@@ -280,12 +280,11 @@ class _QrShowcaseCard extends StatelessWidget {
     final constants = AppConstants();
     final isDark = theme.isDark(context);
 
-    final cardPad = Responsive.spacing(context, 12);
-    final headerIconBox = Responsive.w(context, 38, min: 32, max: 44);
+    final headerIconBox = Responsive.iconBoxSize(context);
     final qrFramePad = Responsive.w(context, 14, min: 10, max: 18);
 
     return CustomContainer(
-      padding: .all(cardPad),
+      padding: Responsive.cardPadding(context),
       borderRadius: Responsive.radius(context, 20),
       child: Column(
         children: [
@@ -303,10 +302,10 @@ class _QrShowcaseCard extends StatelessWidget {
                 child: Icon(
                   Icons.qr_code_2_rounded,
                   color: constants.neonBlue,
-                  size: Responsive.icon(context, 22, min: 18, max: 26),
+                  size: Responsive.iconLg(context),
                 ),
               ),
-              SizedBox(width: Responsive.spacing(context, 12)),
+              SizedBox(width: Responsive.gapMd(context)),
               Expanded(
                 child: Text(
                   restaurantName.isNotEmpty ? restaurantName : l10n.myMenu,
@@ -315,7 +314,7 @@ class _QrShowcaseCard extends StatelessWidget {
                   style: AppText().bold18(context),
                 ),
               ),
-              SizedBox(width: Responsive.spacing(context, 8)),
+              SizedBox(width: Responsive.gapSm(context)),
               Container(
                 padding: .symmetric(
                   horizontal: Responsive.w(context, 10, min: 8, max: 12),
@@ -522,7 +521,7 @@ class _QuickActionTile extends StatelessWidget {
     final constants = AppConstants();
     final isDark = theme.isDark(context);
 
-    final iconBox = Responsive.w(context, 40, min: 34, max: 46);
+    final iconBox = Responsive.iconBoxSize(context, size: 40);
     final tileRadius = Responsive.radius(context, 14);
 
     return Opacity(
@@ -546,7 +545,7 @@ class _QuickActionTile extends StatelessWidget {
             ),
             child: Column(
               mainAxisSize: .min,
-              spacing: Responsive.spacing(context, 8),
+              spacing: Responsive.gapSm(context),
               children: [
                 Container(
                   width: iconBox,
@@ -555,11 +554,11 @@ class _QuickActionTile extends StatelessWidget {
                     color: constants.neonBlue.withValues(
                       alpha: isDark ? 0.18 : 0.12,
                     ),
-                    borderRadius: .circular(Responsive.radius(context, 12)),
+                    borderRadius: .circular(Responsive.tileRadius(context)),
                   ),
                   child: Icon(
                     icon,
-                    size: Responsive.icon(context, 20, min: 17, max: 23),
+                    size: Responsive.iconMd(context),
                     color: constants.neonBlue,
                   ),
                 ),

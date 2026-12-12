@@ -170,14 +170,14 @@ class BannerManagementPage extends StatelessWidget {
       child: ListView.separated(
         padding: .fromLTRB(
           hPad,
-          Responsive.spacing(context, 16),
+          Responsive.gapLg(context),
           hPad,
           Responsive.spacing(context, 84),
         ),
         physics: const BouncingScrollPhysics(),
         itemCount: banners.length,
         separatorBuilder: (context, index) =>
-            SizedBox(height: Responsive.spacing(context, 16)),
+            SizedBox(height: Responsive.gapLg(context)),
         itemBuilder: (context, index) {
           if (isActive) {
             return BannerListCard(banner: banners[index]);

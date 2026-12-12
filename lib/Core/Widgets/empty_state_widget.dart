@@ -20,9 +20,7 @@ class EmptyStateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final imageSize = Responsive.w(context, 150, min: 110, max: 190);
     return Padding(
-      padding: .symmetric(
-        horizontal: Responsive.horizontalPaddingOf(context),
-      ),
+      padding: Responsive.pagePadding(context),
       child: Column(
         mainAxisAlignment: .center,
         mainAxisSize: .min,
@@ -33,7 +31,7 @@ class EmptyStateWidget extends StatelessWidget {
             width: imageSize,
           ),
 
-          SizedBox(height: Responsive.spacing(context, 24)),
+          SizedBox(height: Responsive.sectionGap(context)),
 
           Text(
             title,

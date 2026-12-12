@@ -33,7 +33,7 @@ class ProfilePage extends StatelessWidget {
               snap: true,
             ),
 
-            SliverSizedBox(height: Responsive.spacing(context, 16)),
+            SliverSizedBox(height: Responsive.gapLg(context)),
 
             SliverPadding(
               padding: .symmetric(horizontal: hPad),
@@ -68,7 +68,7 @@ class ProfilePage extends StatelessWidget {
                     ),
                   ),
 
-                  SliverSizedBox(height: Responsive.spacing(context, 16)),
+                  SliverSizedBox(height: Responsive.gapLg(context)),
 
                   const AccountSettingOptions(),
 
@@ -80,7 +80,7 @@ class ProfilePage extends StatelessWidget {
 
                   const SliverToBoxAdapter(child: VersionNumber()),
 
-                  SliverSizedBox(height: Responsive.spacing(context, 32)),
+                  SliverSizedBox(height: Responsive.pageBottomGap(context)),
                 ],
               ),
             ),
