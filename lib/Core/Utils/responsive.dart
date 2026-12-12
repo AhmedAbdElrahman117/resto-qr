@@ -4,6 +4,9 @@ abstract final class Responsive {
   static const double baseWidth = 375.0;
   static const double baseHeight = 812.0;
 
+  /// Global multiplier applied to all responsive widget sizes (10% smaller).
+  static const double sizeFactor = 0.9;
+
   static const double compactBreakpoint = 360.0;
   static const double expandedBreakpoint = 600.0;
 
@@ -44,8 +47,12 @@ abstract final class Responsive {
     double? min,
     double? max,
   }) {
-    final scaled = size * widthScale(context);
-    return scaled.clamp(min ?? size * 0.82, max ?? size * 1.25);
+    final effectiveSize = size * sizeFactor;
+    final scaled = effectiveSize * widthScale(context);
+    return scaled.clamp(
+      (min ?? size * 0.82) * sizeFactor,
+      (max ?? size * 1.25) * sizeFactor,
+    );
   }
 
   static double h(
@@ -54,8 +61,12 @@ abstract final class Responsive {
     double? min,
     double? max,
   }) {
-    final scaled = size * heightScale(context);
-    return scaled.clamp(min ?? size * 0.74, max ?? size * 1.18);
+    final effectiveSize = size * sizeFactor;
+    final scaled = effectiveSize * heightScale(context);
+    return scaled.clamp(
+      (min ?? size * 0.74) * sizeFactor,
+      (max ?? size * 1.18) * sizeFactor,
+    );
   }
 
   static double icon(
