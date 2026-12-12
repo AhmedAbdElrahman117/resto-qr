@@ -101,11 +101,13 @@ class ResponsiveConstrainedBody extends StatelessWidget {
     required this.child,
     this.maxWidth = 600,
     this.padding,
+    this.center = true,
   });
 
   final Widget child;
   final double maxWidth;
   final EdgeInsetsGeometry? padding;
+  final bool center;
 
   @override
   Widget build(BuildContext context) {
@@ -118,6 +120,6 @@ class ResponsiveConstrainedBody extends StatelessWidget {
       content = Padding(padding: padding!, child: content);
     }
 
-    return Center(child: content);
+    return center ? Center(child: content) : content;
   }
 }

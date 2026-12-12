@@ -15,35 +15,33 @@ class ShareOptionsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
-    return SafeArea(
-      top: false,
-      child: ResponsiveConstrainedBody(
-        maxWidth: 560,
-        child: Padding(
-          padding: .symmetric(
-            horizontal: Responsive.horizontalPaddingOf(context),
-          ),
-          child: Column(
-            spacing: Responsive.spacing(context, 4),
-            mainAxisSize: .min,
-            children: [
-              optionTile(
-                context: context,
-                title: l10n.shareUrl,
-                icon: Icons.link_rounded,
-                onTap: onShareURL,
-              ),
+    return ResponsiveConstrainedBody(
+      maxWidth: 560,
+      center: false,
+      child: Padding(
+        padding: .symmetric(
+          horizontal: Responsive.horizontalPaddingOf(context),
+        ),
+        child: Column(
+          spacing: Responsive.spacing(context, 4),
+          mainAxisSize: .min,
+          children: [
+            optionTile(
+              context: context,
+              title: l10n.shareUrl,
+              icon: Icons.link_rounded,
+              onTap: onShareURL,
+            ),
 
-              optionTile(
-                context: context,
-                title: l10n.shareQrCodeImage,
-                icon: Icons.image,
-                onTap: onShareImage,
-              ),
+            optionTile(
+              context: context,
+              title: l10n.shareQrCodeImage,
+              icon: Icons.image,
+              onTap: onShareImage,
+            ),
 
-              SizedBox(height: Responsive.spacing(context, 24)),
-            ],
-          ),
+            SizedBox(height: Responsive.spacing(context, 24)),
+          ],
         ),
       ),
     );
