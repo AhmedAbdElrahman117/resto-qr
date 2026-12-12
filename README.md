@@ -12,11 +12,13 @@
 [![Drift SQLite](https://img.shields.io/badge/Drift-2.36%20SQLite%20Cache-4C5FD5?logo=sqlite&logoColor=white)](https://drift.simonbinder.eu)
 [![BLoC](https://img.shields.io/badge/State-BLoC%20%2F%20Hydrated%20Cubit-00A8E8)](https://bloclibrary.dev)
 [![Languages](https://img.shields.io/badge/i18n-7%20Languages%20%2B%20RTL-F59E0B)](#-localization--7-languages)
+[![Responsive](https://img.shields.io/badge/Layout-All%20Mobile%20%26%20Tablet%20Sizes-8B5CF6)](#-responsive-design-system)
 [![Themes](https://img.shields.io/badge/Theme-Light%20%26%20Dark%20Mode-111827)](#-screenshots-light--dark-mode)
 
 <p align="center">
   <a href="#-screenshots-light--dark-mode">Screenshots</a> •
   <a href="#-features-overview">Features</a> •
+  <a href="#-responsive-design-system">Responsive UI</a> •
   <a href="#-smart-drift-caching-architecture">Drift Cache</a> •
   <a href="#-supabase-backend--security">Backend & Security</a> •
   <a href="#-project-architecture">Architecture</a> •
@@ -68,6 +70,42 @@ Every screen adapts seamlessly to **Light Mode**, **Dark Mode**, **Mobile & Tabl
 | **📱 QR Code Studio** | Dynamic QR generation for the restaurant's live menu URL with one-tap **Save to Gallery** (`gal`), **Open in Browser** (`url_launcher`), **Share** (`share_plus`), **Copy URL**, and **Print / PDF** (`printing` + `pdf`). |
 | **🔐 Auth, Business Hours & Security** | Two-step sign-up with **Mapbox** location picker and **12-hour Open/Close time pickers** (`p_opens_at`, `p_closes_at`), strict password rules (uppercase, lowercase, number, special character, minimum length), OTP verification (`pinput`) for registration, forgot password, and **in-app Change Password** from Profile Settings. |
 | **🧭 Persistent 5-Tab Navigation** | Clean bottom navigation via `persistent_bottom_nav_bar` across **Home**, **My Menu**, **QR Code** (center action), **Website**, and **Profile** — plus app version update dialogs, maintenance mode, and Sentry crash recovery. |
+| **📐 Adaptive & Responsive UI** | Built-in `Responsive` design system (`lib/Core/Utils/responsive.dart`) scaling widgets proportionally across **compact phones** (`< 360dp`), **standard phones** (`360–599dp`), **tablets/foldables** (`>= 600dp`), and **short/landscape** viewports (`< 620dp` height) with semantic spacing, padding, icon, and radius defaults. |
+
+---
+
+## 📐 Responsive Design System
+
+Every screen and widget scales smoothly from compact 320dp phones up to tablets and landscape viewports through a single source of truth in [`lib/Core/Utils/responsive.dart`](lib/Core/Utils/responsive.dart):
+
+- **Proportional Scaling with Safe Clamps**: Scales from a `375×812` reference baseline with a global `sizeFactor = 0.9` multiplier and clamped min/max bounds so elements stay balanced on tiny screens without blowing up on tablets.
+- **Semantic Defaults First**: Standard UI dimensions (card paddings, `ListTile` paddings, icon badges, gaps, border radii, icon sizes) use zero-parameter semantic helpers — keeping explicit numeric overrides strictly for exceptional/custom widgets (e.g., QR code size, banner preview heights, hero illustrations, OTP boxes, thumbnails).
+- **Centered Max-Width Layouts**: `ResponsiveConstrainedBody` caps content width on tablets and large screens using named presets (`compactMaxWidth: 520`, `contentMaxWidth: 680`, `wideMaxWidth: 760`).
+- **Overflow-Safe Adaptive Patterns**: Short/landscape layouts switch cleanly (e.g., `OnboardingPage` horizontal `Row`, stacked `_BusinessHoursSection` below `310dp`, `Wrap` date chips on `OfferCard`, scrollable `QrCodePage` & `AppCrashView`, and ellipsis-safe headers for long localized strings).
+
+<details>
+<summary><b>🧩 Inspect Responsive Breakpoints & Semantic Token API</b></summary>
+
+<br />
+
+### Breakpoints & Horizontal Margins
+| Viewport Class | Width / Height | Horizontal Padding |
+| :--- | :---: | :---: |
+| **Compact Phone** | `< 360dp` | `12dp` |
+| **Standard / Large Phone** | `360dp – 599dp` | `16dp` |
+| **Tablet / Foldable** | `>= 600dp` | `24dp` |
+| **Short / Landscape** | Height `< 620dp` | Adaptive compact layout & scroll fallback |
+
+### Semantic Helpers (`Responsive`)
+| Category | Helpers | Notes |
+| :--- | :--- | :--- |
+| **Paddings** | `cardPadding`, `listTilePadding`, `iconBoxPadding`, `pagePadding` | Hardcoded defaults with optional overrides for exceptions |
+| **Gaps / Spacings** | `gapXs` (4), `gapSm` (8), `gapMd` (12), `gapLg` (16), `sectionGap` (24), `pageBottomGap` (32), `vGap` | Width- & height-aware rhythm |
+| **Border Radii** | `smRadius` (8), `tileRadius` (12), `cardRadius` (16) | Consistent corner curvature |
+| **Icons & Controls** | `iconSm` (16), `iconMd` (20), `iconLg` (22), `trailingIcon` (16), `iconBoxSize` (38), `buttonHeight` | Scales proportionally with `sizeFactor` |
+| **Custom Primitives** | `w`, `h`, `icon`, `radius`, `spacing` | Reserved for exceptional/custom widget dimensions |
+
+</details>
 
 ---
 
@@ -182,7 +220,7 @@ lib/
 │   ├── Dialogs/                             # GeneralDialog, DialogCancelButton
 │   ├── Models/                              # AppException, AppSettings, UserModel, NotificationSettings
 │   ├── Services/                            # SupabaseAuth, SupabaseDb, SupabaseRpc, SupabaseFunction, Storage, Image, Gallery, Print
-│   ├── Utils/                               # AppTheme, AppText, AppDialogs, Either, ImageCompress, Navigation, Toast, Assets
+│   ├── Utils/                               # Responsive, AppTheme, AppText, AppDialogs, Either, ImageCompress, Navigation, Toast, Assets
 │   ├── Views/                               # AppCrashView, MaintenanceView
 │   └── Widgets/                             # CustomDialog, CustomContainer, CustomSwitchTile, UniversalImage, EmptyStateWidget
 ├── Feature/
@@ -229,7 +267,7 @@ test/
 
 ## 🌍 Localization — 7 Languages
 
-All UI strings, validation messages, dialogs, and formatted numbers support instant in-app language switching without restart:
+All UI strings, repository/cubit error messages (`AppException`), validation messages, crash/maintenance views, dialogs, and formatted numbers support instant in-app language switching without restart:
 
 | Code | Language | Direction | ARB File |
 | :---: | :--- | :---: | :--- |
