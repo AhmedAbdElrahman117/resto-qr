@@ -1,6 +1,6 @@
 # dart run launcher_icons
 launcher_icons:
-  image_path: "play_store_512.png" # png or svg (SVG rasterization in beta, ensure you verify the output looks how you expect!)
+  image_path: "play_store_1024.png" # png or svg (SVG rasterization in beta, ensure you verify the output looks how you expect!)
 
   android:
     generate: true
