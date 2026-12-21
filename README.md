@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="play_store_512.png" alt="RestoQR Partner Logo" width="96" height="96" />
+<img src="play_store_1024.png" alt="RestoQR Partner Logo" width="96" height="96" />
 
 # RestoQR — Restaurant Partner App
 
