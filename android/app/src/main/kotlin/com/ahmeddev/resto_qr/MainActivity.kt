@@ -1,4 +1,4 @@
-package com.example.resto_qr
+package com.ahmeddev.resto_qr
 
 import io.flutter.embedding.android.FlutterActivity
 

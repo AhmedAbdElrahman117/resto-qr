@@ -25,8 +25,6 @@ void main() async {
 
   await initHydratedCubit();
 
-  CacheManager().bindAuthStateListener();
-
   await AppPermissions().requestLocationPermission();
 
   await Supabase.initialize(
@@ -35,8 +33,9 @@ void main() async {
     debug: kDebugMode,
   );
 
-
   await GalleryService().init();
+
+  CacheManager().bindAuthStateListener();
 
   ErrorWidget.builder = (FlutterErrorDetails details) {
     Sentry.captureException(
