@@ -25,6 +25,8 @@ void main() async {
 
   await initHydratedCubit();
 
+  CacheManager().bindAuthStateListener();
+
   await AppPermissions().requestLocationPermission();
 
   await Supabase.initialize(
@@ -33,7 +35,6 @@ void main() async {
     debug: kDebugMode,
   );
 
-  CacheManager().bindAuthStateListener();
 
   await GalleryService().init();
 
