@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:resto_qr/Core/Dialogs/general_dialog.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_model.dart';
+import 'package:resto_qr/Core/Entitlement/feature_gate.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_dialogs.dart';
@@ -57,29 +59,34 @@ class CategoryCard extends StatelessWidget {
             ),
             child: InkWell(
               borderRadius: .circular(12),
-              onTap: () => category.id != 'offers'
-                  ? Navigation().push(
-                      context,
-                      BlocProvider(
-                        create: (context) => ItemCubit(
-                          categoryID: category.id!,
-                          restaurantID: context
-                              .read<LoginCubit>()
-                              .state
-                              .user
-                              .restaurantID,
-                        ),
-                        child: ItemsView(categoryName: category.name),
+              onTap: () {
+                if (category.id != 'offers') {
+                  Navigation().push(
+                    context,
+                    BlocProvider(
+                      create: (context) => ItemCubit(
+                        categoryID: category.id!,
+                        restaurantID: context
+                            .read<LoginCubit>()
+                            .state
+                            .user
+                            .restaurantID,
                       ),
-                    )
-                  : Navigation().push(
-                      context,
-                      BlocProvider(
-                        create: (context) =>
-                            OfferCubit(menuID: category.menuID!),
-                        child: OffersView(),
-                      ),
+                      child: ItemsView(categoryName: category.name),
                     ),
+                  );
+                } else {
+                  if (!context.guardFeature(AppFeature.bundleOffers)) return;
+                  Navigation().push(
+                    context,
+                    BlocProvider(
+                      create: (context) =>
+                          OfferCubit(menuID: category.menuID!),
+                      child: OffersView(),
+                    ),
+                  );
+                }
+              },
               child: Padding(
                 padding: Responsive.cardPadding(context),
                 child: Column(
@@ -146,6 +153,14 @@ class CategoryCard extends StatelessWidget {
             ],
           ),
         ),
+
+        if (category.id == 'offers' &&
+            !context.watchCanUseFeature(AppFeature.bundleOffers))
+          Icon(
+            Icons.lock_rounded,
+            size: Responsive.iconMd(context),
+            color: AppConstants().neonBlue,
+          ),
 
         Visibility(
           visible: showStatus ?? true,

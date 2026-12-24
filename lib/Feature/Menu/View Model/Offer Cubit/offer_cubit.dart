@@ -17,6 +17,8 @@ class OfferCubit extends Cubit<OfferStates> with SafeCubit {
 
   final String menuID;
 
+  int currentCount = 0;
+
   StreamSubscription? _subscription;
 
   Future<void> getOffers({bool forceRefresh = false}) async {
@@ -26,6 +28,7 @@ class OfferCubit extends Cubit<OfferStates> with SafeCubit {
 
     _subscription = _offersRepo.offersStream.stream.listen(
       (items) {
+        currentCount = items.length;
         if (items.isEmpty) {
           safeEmit(OffersEmpty());
         } else {

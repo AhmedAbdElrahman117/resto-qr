@@ -18,6 +18,8 @@ class ItemCubit extends Cubit<ItemStates> with SafeCubit {
   final String categoryID;
   final String? restaurantID;
 
+  int currentCount = 0;
+
   StreamSubscription? _subscription;
 
   Future<void> getItems({bool forceRefresh = false}) async {
@@ -27,6 +29,7 @@ class ItemCubit extends Cubit<ItemStates> with SafeCubit {
 
     _subscription = _itemsRepo.itemsStream.stream.listen(
       (items) {
+        currentCount = items.length;
         if (items.isEmpty) {
           safeEmit(ItemsEmpty());
         } else {

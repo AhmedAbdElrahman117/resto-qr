@@ -4566,6 +4566,280 @@ class CachedCommentsCompanion extends UpdateCompanion<CachedCommentRow> {
   }
 }
 
+class $CachedEntitlementsTable extends CachedEntitlements
+    with TableInfo<$CachedEntitlementsTable, CachedEntitlementRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CachedEntitlementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entitlementJsonMeta = const VerificationMeta(
+    'entitlementJson',
+  );
+  @override
+  late final GeneratedColumn<String> entitlementJson = GeneratedColumn<String>(
+    'entitlement_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
+    'fetchedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fetchedAt = GeneratedColumn<DateTime>(
+    'fetched_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [userId, entitlementJson, fetchedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cached_entitlements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CachedEntitlementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('entitlement_json')) {
+      context.handle(
+        _entitlementJsonMeta,
+        entitlementJson.isAcceptableOrUnknown(
+          data['entitlement_json']!,
+          _entitlementJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_entitlementJsonMeta);
+    }
+    if (data.containsKey('fetched_at')) {
+      context.handle(
+        _fetchedAtMeta,
+        fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fetchedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId};
+  @override
+  CachedEntitlementRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CachedEntitlementRow(
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      entitlementJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entitlement_json'],
+      )!,
+      fetchedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fetched_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CachedEntitlementsTable createAlias(String alias) {
+    return $CachedEntitlementsTable(attachedDatabase, alias);
+  }
+}
+
+class CachedEntitlementRow extends DataClass
+    implements Insertable<CachedEntitlementRow> {
+  final String userId;
+  final String entitlementJson;
+  final DateTime fetchedAt;
+  const CachedEntitlementRow({
+    required this.userId,
+    required this.entitlementJson,
+    required this.fetchedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['user_id'] = Variable<String>(userId);
+    map['entitlement_json'] = Variable<String>(entitlementJson);
+    map['fetched_at'] = Variable<DateTime>(fetchedAt);
+    return map;
+  }
+
+  CachedEntitlementsCompanion toCompanion(bool nullToAbsent) {
+    return CachedEntitlementsCompanion(
+      userId: Value(userId),
+      entitlementJson: Value(entitlementJson),
+      fetchedAt: Value(fetchedAt),
+    );
+  }
+
+  factory CachedEntitlementRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CachedEntitlementRow(
+      userId: serializer.fromJson<String>(json['userId']),
+      entitlementJson: serializer.fromJson<String>(json['entitlementJson']),
+      fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'userId': serializer.toJson<String>(userId),
+      'entitlementJson': serializer.toJson<String>(entitlementJson),
+      'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
+    };
+  }
+
+  CachedEntitlementRow copyWith({
+    String? userId,
+    String? entitlementJson,
+    DateTime? fetchedAt,
+  }) => CachedEntitlementRow(
+    userId: userId ?? this.userId,
+    entitlementJson: entitlementJson ?? this.entitlementJson,
+    fetchedAt: fetchedAt ?? this.fetchedAt,
+  );
+  CachedEntitlementRow copyWithCompanion(CachedEntitlementsCompanion data) {
+    return CachedEntitlementRow(
+      userId: data.userId.present ? data.userId.value : this.userId,
+      entitlementJson: data.entitlementJson.present
+          ? data.entitlementJson.value
+          : this.entitlementJson,
+      fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedEntitlementRow(')
+          ..write('userId: $userId, ')
+          ..write('entitlementJson: $entitlementJson, ')
+          ..write('fetchedAt: $fetchedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(userId, entitlementJson, fetchedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CachedEntitlementRow &&
+          other.userId == this.userId &&
+          other.entitlementJson == this.entitlementJson &&
+          other.fetchedAt == this.fetchedAt);
+}
+
+class CachedEntitlementsCompanion
+    extends UpdateCompanion<CachedEntitlementRow> {
+  final Value<String> userId;
+  final Value<String> entitlementJson;
+  final Value<DateTime> fetchedAt;
+  final Value<int> rowid;
+  const CachedEntitlementsCompanion({
+    this.userId = const Value.absent(),
+    this.entitlementJson = const Value.absent(),
+    this.fetchedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CachedEntitlementsCompanion.insert({
+    required String userId,
+    required String entitlementJson,
+    required DateTime fetchedAt,
+    this.rowid = const Value.absent(),
+  }) : userId = Value(userId),
+       entitlementJson = Value(entitlementJson),
+       fetchedAt = Value(fetchedAt);
+  static Insertable<CachedEntitlementRow> custom({
+    Expression<String>? userId,
+    Expression<String>? entitlementJson,
+    Expression<DateTime>? fetchedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (userId != null) 'user_id': userId,
+      if (entitlementJson != null) 'entitlement_json': entitlementJson,
+      if (fetchedAt != null) 'fetched_at': fetchedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CachedEntitlementsCompanion copyWith({
+    Value<String>? userId,
+    Value<String>? entitlementJson,
+    Value<DateTime>? fetchedAt,
+    Value<int>? rowid,
+  }) {
+    return CachedEntitlementsCompanion(
+      userId: userId ?? this.userId,
+      entitlementJson: entitlementJson ?? this.entitlementJson,
+      fetchedAt: fetchedAt ?? this.fetchedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (entitlementJson.present) {
+      map['entitlement_json'] = Variable<String>(entitlementJson.value);
+    }
+    if (fetchedAt.present) {
+      map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedEntitlementsCompanion(')
+          ..write('userId: $userId, ')
+          ..write('entitlementJson: $entitlementJson, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4578,6 +4852,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CachedOffersTable cachedOffers = $CachedOffersTable(this);
   late final $CachedBannersTable cachedBanners = $CachedBannersTable(this);
   late final $CachedCommentsTable cachedComments = $CachedCommentsTable(this);
+  late final $CachedEntitlementsTable cachedEntitlements =
+      $CachedEntitlementsTable(this);
   late final Index idxCacheMetaEntity = Index(
     'idx_cache_meta_entity',
     'CREATE INDEX idx_cache_meta_entity ON cache_metadata (entity_type)',
@@ -4626,6 +4902,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     cachedOffers,
     cachedBanners,
     cachedComments,
+    cachedEntitlements,
     idxCacheMetaEntity,
     idxCacheMetaScope,
     idxCachedCategoriesMenu,
@@ -6925,6 +7202,194 @@ typedef $$CachedCommentsTableProcessedTableManager =
       CachedCommentRow,
       PrefetchHooks Function()
     >;
+typedef $$CachedEntitlementsTableCreateCompanionBuilder =
+    CachedEntitlementsCompanion Function({
+      required String userId,
+      required String entitlementJson,
+      required DateTime fetchedAt,
+      Value<int> rowid,
+    });
+typedef $$CachedEntitlementsTableUpdateCompanionBuilder =
+    CachedEntitlementsCompanion Function({
+      Value<String> userId,
+      Value<String> entitlementJson,
+      Value<DateTime> fetchedAt,
+      Value<int> rowid,
+    });
+
+class $$CachedEntitlementsTableFilterComposer
+    extends Composer<_$AppDatabase, $CachedEntitlementsTable> {
+  $$CachedEntitlementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entitlementJson => $composableBuilder(
+    column: $table.entitlementJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CachedEntitlementsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CachedEntitlementsTable> {
+  $$CachedEntitlementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entitlementJson => $composableBuilder(
+    column: $table.entitlementJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CachedEntitlementsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CachedEntitlementsTable> {
+  $$CachedEntitlementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get entitlementJson => $composableBuilder(
+    column: $table.entitlementJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
+}
+
+class $$CachedEntitlementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CachedEntitlementsTable,
+          CachedEntitlementRow,
+          $$CachedEntitlementsTableFilterComposer,
+          $$CachedEntitlementsTableOrderingComposer,
+          $$CachedEntitlementsTableAnnotationComposer,
+          $$CachedEntitlementsTableCreateCompanionBuilder,
+          $$CachedEntitlementsTableUpdateCompanionBuilder,
+          (
+            CachedEntitlementRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CachedEntitlementsTable,
+              CachedEntitlementRow
+            >,
+          ),
+          CachedEntitlementRow,
+          PrefetchHooks Function()
+        > {
+  $$CachedEntitlementsTableTableManager(
+    _$AppDatabase db,
+    $CachedEntitlementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CachedEntitlementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CachedEntitlementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CachedEntitlementsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> userId = const Value.absent(),
+                Value<String> entitlementJson = const Value.absent(),
+                Value<DateTime> fetchedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CachedEntitlementsCompanion(
+                userId: userId,
+                entitlementJson: entitlementJson,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String userId,
+                required String entitlementJson,
+                required DateTime fetchedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CachedEntitlementsCompanion.insert(
+                userId: userId,
+                entitlementJson: entitlementJson,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CachedEntitlementsTable, CachedEntitlementRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CachedEntitlementsTable,
+                    CachedEntitlementRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CachedEntitlementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CachedEntitlementsTable,
+      CachedEntitlementRow,
+      $$CachedEntitlementsTableFilterComposer,
+      $$CachedEntitlementsTableOrderingComposer,
+      $$CachedEntitlementsTableAnnotationComposer,
+      $$CachedEntitlementsTableCreateCompanionBuilder,
+      $$CachedEntitlementsTableUpdateCompanionBuilder,
+      (
+        CachedEntitlementRow,
+        BaseReferences<
+          _$AppDatabase,
+          $CachedEntitlementsTable,
+          CachedEntitlementRow
+        >,
+      ),
+      CachedEntitlementRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6943,4 +7408,6 @@ class $AppDatabaseManager {
       $$CachedBannersTableTableManager(_db, _db.cachedBanners);
   $$CachedCommentsTableTableManager get cachedComments =>
       $$CachedCommentsTableTableManager(_db, _db.cachedComments);
+  $$CachedEntitlementsTableTableManager get cachedEntitlements =>
+      $$CachedEntitlementsTableTableManager(_db, _db.cachedEntitlements);
 }

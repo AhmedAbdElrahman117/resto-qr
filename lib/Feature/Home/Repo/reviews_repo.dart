@@ -2,6 +2,7 @@ import 'package:resto_qr/Core/Database/cache_keys.dart';
 import 'package:resto_qr/Core/Database/cache_manager.dart';
 import 'package:resto_qr/Core/Models/app_exception.dart';
 import 'package:resto_qr/Core/Services/supabase_db.dart';
+import 'package:resto_qr/Core/Services/supabase_rpc.dart';
 import 'package:resto_qr/Core/Utils/either.dart';
 import 'package:resto_qr/Feature/Home/Models/review_model.dart';
 
@@ -15,6 +16,7 @@ class ReviewsRepo {
   static const int pageSize = 20;
 
   final _supabase = SupabaseDb();
+  final _rpc = SupabaseRpc();
   final _cache = CacheManager();
 
   /// Fetches rating summary and star distribution (5..1) for a restaurant.
@@ -104,21 +106,16 @@ class ReviewsRepo {
       pageKey,
       () async {
         try {
-          var query = _supabase
-              .get(
-                table: 'comments',
-                columns:
-                    'id, user_name, user_phone, rating, comment, created_at',
+          final response = await _rpc
+              .call(
+                function: 'get_restaurant_reviews',
+                params: {
+                  'p_restaurant_id': restaurantId,
+                  'p_limit': limit,
+                  'p_offset': offset,
+                  'p_star_filter': starFilter,
+                },
               )
-              .eq('restaurant_id', restaurantId);
-
-          if (starFilter != null) {
-            query = query.eq('rating', starFilter);
-          }
-
-          final response = await query
-              .order('created_at', ascending: false)
-              .range(offset, offset + limit - 1)
               .timeout(const .new(seconds: 15));
 
           final rows = response as List;

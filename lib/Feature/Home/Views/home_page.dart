@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_cubit.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_model.dart';
+import 'package:resto_qr/Core/Entitlement/feature_gate.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
@@ -24,15 +27,23 @@ import 'package:resto_qr/Feature/Home/Widgets/review_card.dart';
 import 'package:resto_qr/Feature/Home/Widgets/top_banners_card.dart';
 import 'package:resto_qr/Feature/Home/Widgets/top_item_tile.dart';
 import 'package:resto_qr/Feature/Menu/Models/item_model.dart';
+import 'package:resto_qr/Feature/Subscription/Widgets/billing_issue_banner.dart';
 import 'package:resto_qr/Feature/Website/Banners/Models/banner_model.dart';
 import 'package:resto_qr/Feature/Website/Banners/View%20Model/banner_cubit.dart';
 import 'package:resto_qr/Feature/Website/Banners/banner_management_page.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   static const double _maxContentWidth = 960;
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  bool _promoBannerDismissed = false;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +59,9 @@ class HomePage extends StatelessWidget {
         bottom: false,
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+            constraints: const BoxConstraints(
+              maxWidth: HomePage._maxContentWidth,
+            ),
             child: CustomScrollView(
               physics: const BouncingScrollPhysics(),
               slivers: [
@@ -61,6 +74,38 @@ class HomePage extends StatelessWidget {
                   ),
                   sliver: SliverToBoxAdapter(
                     child: HomeAppBar(),
+                  ),
+                ),
+
+                SliverPadding(
+                  padding: .symmetric(horizontal: hPad),
+                  sliver: SliverToBoxAdapter(
+                    child: BlocBuilder<EntitlementCubit, EntitlementState>(
+                      builder: (context, entState) {
+                        final ent = entState.entitlement;
+                        if (ent.hasPaymentIssue) {
+                          return Padding(
+                            padding: .only(top: Responsive.gapMd(context)),
+                            child: BillingIssueBanner(entitlement: ent),
+                          );
+                        }
+                        if (!_promoBannerDismissed &&
+                            ent.isFreePromo &&
+                            ent.showFreePromoBanner &&
+                            ent.freePromoEndsAt != null) {
+                          return Padding(
+                            padding: .only(top: Responsive.gapMd(context)),
+                            child: FreePromoLaunchBanner(
+                              entitlement: ent,
+                              onDismiss: () {
+                                setState(() => _promoBannerDismissed = true);
+                              },
+                            ),
+                          );
+                        }
+                        return const SizedBox.shrink();
+                      },
+                    ),
                   ),
                 ),
 
@@ -91,6 +136,7 @@ class HomePage extends StatelessWidget {
                               ),
                             );
                           },
+                          lockedFeature: AppFeature.analyticsDetails,
                         ),
                       ),
 
@@ -149,21 +195,25 @@ class HomePage extends StatelessWidget {
                             curr is TopItemsLoadedState ||
                             curr is TopItemsErrorState ||
                             curr is TopItemsEmptyState,
-                        emptyBuilder: (context, state) => SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Center(
-                            child: Text(
-                              l10n.noItemsFound,
-                              style: AppText().caption(context),
+                        emptyBuilder: (context, state) => SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const .symmetric(vertical: 24),
+                            child: Center(
+                              child: Text(
+                                l10n.noItemsFound,
+                                style: AppText().caption(context),
+                              ),
                             ),
                           ),
                         ),
-                        errorBuilder: (context, state) => SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Center(
-                            child: Text(
-                              l10n.errorLoadingTopItems,
-                              style: AppText().caption(context),
+                        errorBuilder: (context, state) => SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const .symmetric(vertical: 24),
+                            child: Center(
+                              child: Text(
+                                l10n.errorLoadingTopItems,
+                                style: AppText().caption(context),
+                              ),
                             ),
                           ),
                         ),
@@ -177,18 +227,22 @@ class HomePage extends StatelessWidget {
                           ),
                         ),
                         childBuilder: (context, state) {
-                          var data = state.data as List<ItemModel>;
+                          final data = state.data as List<ItemModel>;
 
-                          return SliverList.separated(
-                            itemCount: data.length,
-                            separatorBuilder: (_, _) =>
-                                const SizedBox(height: 12),
-                            itemBuilder: (context, index) => TopItemTile(
-                              rank: AppLocalization.formatNumber(
-                                index + 1,
-                                context: context,
-                              ),
-                              item: data[index],
+                          return SliverToBoxAdapter(
+                            child: Column(
+                              spacing: 12,
+                              children: [
+                                for (var index = 0; index < data.length; index++)
+                                  TopItemTile(
+                                    key: ValueKey(data[index].id ?? index),
+                                    rank: AppLocalization.formatNumber(
+                                      index + 1,
+                                      context: context,
+                                    ),
+                                    item: data[index],
+                                  ),
+                              ],
                             ),
                           );
                         },
@@ -213,6 +267,7 @@ class HomePage extends StatelessWidget {
                               child: BannerManagementPage(),
                             ),
                           ),
+                          lockedFeature: AppFeature.promotionalBanners,
                         ),
                       ),
 
@@ -234,21 +289,25 @@ class HomePage extends StatelessWidget {
                             curr is BannersLoadedState ||
                             curr is BannersErrorState ||
                             curr is BannersEmptyState,
-                        errorBuilder: (context, state) => SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Center(
-                            child: Text(
-                              l10n.failedToLoadBanners,
-                              style: AppText().caption(context),
+                        errorBuilder: (context, state) => SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const .symmetric(vertical: 24),
+                            child: Center(
+                              child: Text(
+                                l10n.failedToLoadBanners,
+                                style: AppText().caption(context),
+                              ),
                             ),
                           ),
                         ),
-                        emptyBuilder: (context, state) => SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Center(
-                            child: Text(
-                              l10n.noActiveBanners,
-                              style: AppText().caption(context),
+                        emptyBuilder: (context, state) => SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const .symmetric(vertical: 24),
+                            child: Center(
+                              child: Text(
+                                l10n.noActiveBanners,
+                                style: AppText().caption(context),
+                              ),
                             ),
                           ),
                         ),
@@ -319,6 +378,7 @@ class HomePage extends StatelessWidget {
                               ),
                             );
                           },
+                          lockedFeature: AppFeature.customerReviews,
                         ),
                       ),
 
@@ -340,68 +400,60 @@ class HomePage extends StatelessWidget {
                             curr is ReviewsLoadedState ||
                             curr is ReviewsErrorState ||
                             curr is ReviewsEmptyState,
-                        emptyBuilder: (context, state) => SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Center(
-                            child: Text(
-                              l10n.noReviewsYet,
-                              style: AppText().caption(context),
+                        emptyBuilder: (context, state) => SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const .symmetric(vertical: 24),
+                            child: Center(
+                              child: Text(
+                                l10n.noReviewsYet,
+                                style: AppText().caption(context),
+                              ),
                             ),
                           ),
                         ),
-                        errorBuilder: (context, state) => SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Center(
-                            child: Text(
-                              l10n.failedToLoadReviews,
-                              style: AppText().caption(context),
+                        errorBuilder: (context, state) => SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const .symmetric(vertical: 24),
+                            child: Center(
+                              child: Text(
+                                l10n.failedToLoadReviews,
+                                style: AppText().caption(context),
+                              ),
                             ),
                           ),
                         ),
-                        loadingBuilder: (context, state) => Skeletonizer.sliver(
-                          enabled: true,
-                          child: SliverMainAxisGroup(
-                            slivers: [
-                              const SliverToBoxAdapter(
-                                child: RatingSummaryCard(
+                        loadingBuilder: (context, state) => SliverToBoxAdapter(
+                          child: Skeletonizer(
+                            enabled: true,
+                            child: Column(
+                              spacing: 12,
+                              children: const [
+                                RatingSummaryCard(
                                   summary: RatingSummaryModel.empty(),
                                 ),
-                              ),
-                              const SliverSizedBox(height: 12),
-                              SliverList.separated(
-                                itemCount: 3,
-                                separatorBuilder: (_, _) =>
-                                    const SizedBox(height: 12),
-                                itemBuilder: (_, _) => const ReviewCard(
-                                  review: EmptyReviewModel(),
-                                ),
-                              ),
-                            ],
+                                ReviewCard(review: EmptyReviewModel()),
+                                ReviewCard(review: EmptyReviewModel()),
+                                ReviewCard(review: EmptyReviewModel()),
+                              ],
+                            ),
                           ),
                         ),
                         childBuilder: (context, state) {
                           final data = state.data as HomeReviewsData;
-                          return SliverMainAxisGroup(
-                            slivers: [
-                              SliverToBoxAdapter(
-                                child: RatingSummaryCard(
+                          return SliverToBoxAdapter(
+                            child: Column(
+                              spacing: 12,
+                              children: [
+                                RatingSummaryCard(
                                   summary: data.summary,
                                 ),
-                              ),
-                              const SliverSizedBox(height: 12),
-                              SliverList.separated(
-                                itemCount: data.reviews.length,
-                                separatorBuilder: (_, _) =>
-                                    const SizedBox(height: 12),
-                                itemBuilder: (context, index) {
-                                  final review = data.reviews[index];
-                                  return ReviewCard(
+                                for (final review in data.reviews)
+                                  ReviewCard(
                                     key: ValueKey(review.id),
                                     review: review,
-                                  );
-                                },
-                              ),
-                            ],
+                                  ),
+                              ],
+                            ),
                           );
                         },
                       ),
@@ -419,12 +471,13 @@ class HomePage extends StatelessWidget {
   }
 
   Widget loadingList({required Widget child}) {
-    return Skeletonizer.sliver(
-      enabled: true,
-      child: SliverList.separated(
-        itemCount: 5,
-        separatorBuilder: (_, _) => const SizedBox(height: 12),
-        itemBuilder: (context, index) => child,
+    return SliverToBoxAdapter(
+      child: Skeletonizer(
+        enabled: true,
+        child: Column(
+          spacing: 12,
+          children: List.generate(5, (_) => child),
+        ),
       ),
     );
   }
@@ -432,8 +485,11 @@ class HomePage extends StatelessWidget {
   Widget sectionHeader(
     BuildContext context,
     String title,
-    void Function() onPressed,
-  ) {
+    void Function() onPressed, {
+    AppFeature? lockedFeature,
+  }) {
+    final isLocked =
+        lockedFeature != null && !context.watchCanUseFeature(lockedFeature);
     return Row(
       children: [
         Expanded(
@@ -444,12 +500,25 @@ class HomePage extends StatelessWidget {
             style: AppText().semiBold18(context),
           ),
         ),
-        _buildShowAllButton(context, onPressed),
+        _buildShowAllButton(
+          context,
+          () {
+            if (lockedFeature != null && !context.guardFeature(lockedFeature)) {
+              return;
+            }
+            onPressed();
+          },
+          isLocked: isLocked,
+        ),
       ],
     );
   }
 
-  Widget _buildShowAllButton(BuildContext context, VoidCallback onPressed) {
+  Widget _buildShowAllButton(
+    BuildContext context,
+    VoidCallback onPressed, {
+    bool isLocked = false,
+  }) {
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
@@ -463,9 +532,21 @@ class HomePage extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
         ),
       ),
-      child: Text(
-        AppLocalization.of(context).showAll,
-        style: AppText().semiBold14(context, AppConstants().neonBlue),
+      child: Row(
+        mainAxisSize: .min,
+        spacing: 4,
+        children: [
+          if (isLocked)
+            Icon(
+              Icons.lock_rounded,
+              size: Responsive.icon(context, 14, min: 13, max: 16),
+              color: AppConstants().neonBlue,
+            ),
+          Text(
+            AppLocalization.of(context).showAll,
+            style: AppText().semiBold14(context, AppConstants().neonBlue),
+          ),
+        ],
       ),
     );
   }

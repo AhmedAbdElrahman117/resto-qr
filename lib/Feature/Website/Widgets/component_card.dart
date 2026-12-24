@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:resto_qr/Core/Entitlement/feature_gate.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
@@ -22,9 +23,15 @@ class ComponentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconBox = Responsive.w(context, 56, min: 44, max: 64);
     final radius = Responsive.tileRadius(context);
+    final requiredFeature = component.requiredFeature;
+    final isLocked =
+        requiredFeature != null && !context.watchCanUseFeature(requiredFeature);
 
     return ListTile(
       onTap: () {
+        if (requiredFeature != null && !context.guardFeature(requiredFeature)) {
+          return;
+        }
         var bloc = context.read<WebsiteCubit>();
         Navigation().push(
           context,
@@ -32,7 +39,11 @@ class ComponentCard extends StatelessWidget {
         );
       },
       tileColor: AppTheme().fillColor(context),
-      contentPadding: Responsive.listTilePadding(context),
+      contentPadding: Responsive.listTilePadding(
+        context,
+        horizontal: 12,
+        vertical: 0,
+      ),
       shape: RoundedRectangleBorder(
         borderRadius: .circular(radius),
         side: BorderSide(
@@ -64,9 +75,11 @@ class ComponentCard extends StatelessWidget {
         style: AppText().caption(context),
       ),
       trailing: Icon(
-        Icons.arrow_forward_ios_rounded,
+        isLocked ? Icons.lock_rounded : Icons.arrow_forward_ios_rounded,
         color: AppConstants().neonBlue,
-        size: Responsive.trailingIcon(context),
+        size: isLocked
+            ? Responsive.iconMd(context)
+            : Responsive.trailingIcon(context),
       ),
     );
   }

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Dialogs/general_dialog.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_model.dart';
+import 'package:resto_qr/Core/Entitlement/feature_gate.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_dialogs.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
@@ -98,6 +100,8 @@ class ItemControlMenu extends StatelessWidget {
               builder: (context, state) {
                 final isLoading =
                     state is ItemDiscountLoading && !state.isRemoving;
+                final isDiscountLocked =
+                    !context.watchCanUseFeature(AppFeature.itemDiscounts);
                 return optionTile(
                   context: context,
                   icon: Icons.discount,
@@ -105,7 +109,9 @@ class ItemControlMenu extends StatelessWidget {
                       ? l10n.applyDiscount
                       : l10n.updateDiscount,
                   isLoading: isLoading,
+                  isLocked: isDiscountLocked,
                   onTap: () async {
+                    if (!context.guardFeature(AppFeature.itemDiscounts)) return;
                     final res = await AppDialogs().showDialog(
                       context: context,
                       child: AddDiscountDialog(
@@ -234,6 +240,7 @@ class ItemControlMenu extends StatelessWidget {
     BorderRadiusGeometry? borderRadius,
     void Function()? onTap,
     bool isLoading = false,
+    bool isLocked = false,
   }) {
     return ListTile(
       contentPadding: Responsive.listTilePadding(context),
@@ -251,7 +258,13 @@ class ItemControlMenu extends StatelessWidget {
         title,
         style: AppText().bold16(context).copyWith(color: color),
       ),
-      trailing: const Icon(Icons.arrow_forward_ios_rounded),
+      trailing: isLocked
+          ? Icon(
+              Icons.lock_rounded,
+              color: AppConstants().neonBlue,
+              size: Responsive.iconMd(context),
+            )
+          : const Icon(Icons.arrow_forward_ios_rounded),
       shape: RoundedRectangleBorder(
         borderRadius: borderRadius ?? BorderRadius.zero,
       ),

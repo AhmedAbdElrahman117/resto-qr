@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_model.dart';
+import 'package:resto_qr/Core/Entitlement/feature_gate.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
@@ -199,13 +201,22 @@ class MyMenuPage extends StatelessWidget {
 
   Widget addCategoryButton(BuildContext context) {
     return FloatingActionButton(
-      onPressed: () => Navigation().push(
-        context,
-        BlocProvider.value(
-          value: context.read<CategoryCubit>(),
-          child: AddCategoryView(),
-        ),
-      ),
+      onPressed: () {
+        final cubit = context.read<CategoryCubit>();
+        if (!context.guardLimit(
+          PlanLimitKey.maxCategories,
+          currentCount: cubit.currentCount,
+        )) {
+          return;
+        }
+        Navigation().push(
+          context,
+          BlocProvider.value(
+            value: cubit,
+            child: AddCategoryView(),
+          ),
+        );
+      },
       backgroundColor: AppConstants().neonBlue,
       shape: const CircleBorder(),
       child: const Icon(Icons.add, color: Colors.white),

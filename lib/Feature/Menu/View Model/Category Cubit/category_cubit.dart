@@ -17,6 +17,8 @@ class CategoryCubit extends Cubit<CategoryState> with SafeCubit {
 
   final String menuID;
 
+  int currentCount = 0;
+
   StreamSubscription? _subscription;
 
   Future<void> getCategories({bool forceRefresh = false}) async {
@@ -28,6 +30,7 @@ class CategoryCubit extends Cubit<CategoryState> with SafeCubit {
 
     _subscription = _repo.categoriesStream.stream.listen(
       (categories) {
+        currentCount = categories.length;
         if (categories.isEmpty) {
           safeEmit(CategoryEmpty());
         } else {

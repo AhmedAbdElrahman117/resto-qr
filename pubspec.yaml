@@ -72,6 +72,8 @@ dependencies:
   flex_color_picker: ^4.0.0
   drift: ^2.36.0
   drift_flutter: ^0.3.1
+  in_app_purchase: ^3.3.2
+  in_app_purchase_android: ^0.5.5
 dev_dependencies:
   sentry_dart_plugin: ^3.8.0
   flutter_test:

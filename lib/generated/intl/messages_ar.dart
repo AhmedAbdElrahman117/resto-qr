@@ -44,31 +44,64 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m11(count) => "${count} مفضلة";
 
-  static String m12(count) => "منذ ${count} ساعة";
+  static String m12(feature) =>
+      "انتهى اشتراك برو الخاص بك. جدّد خطتك لفتح ${feature} مجددًا.";
 
-  static String m13(count) => "${count} عناصر";
+  static String m13(date, feature) =>
+      "انتهى اشتراك برو الخاص بك في ${date}. جدّد خطتك لفتح ${feature} مجددًا.";
 
-  static String m14(index) => "المكوّن ${index}";
+  static String m14(date, limit, feature) =>
+      "انتهى اشتراك برو في ${date} ويتجاوز مطعمك الحد المجاني (${limit}). جدّد لإضافة المزيد من ${feature}.";
 
-  static String m15(count) => "${count} مكونات";
+  static String m15(limit, feature) =>
+      "لقد وصلت إلى الحد الأقصى للخطة المجانية (${limit}) لـ ${feature}. قم بالترقية إلى برو لحدود أعلى.";
 
-  static String m16(count) => "${count} نقرة";
+  static String m16(feature) =>
+      "اشترك في RestoQR Pro لفتح ${feature} وتنمية مطعمك.";
 
-  static String m17(count) => "${count} مشاهدة";
+  static String m17(feature) =>
+      "اشتراكك معلّق بسبب فشل الدفع. حدّث وسيلة الدفع في Google Play أو جدّد لاستعادة ${feature}.";
 
-  static String m18(count) => "${count} أصناف";
+  static String m18(feature) => "${feature} ميزة لخطة برو";
 
-  static String m19(count) => "منذ ${count} دقيقة";
+  static String m19(date) =>
+      "جميع ميزات برو مجانية خلال فترة الإطلاق حتى ${date}!";
 
-  static String m20(max) => "من ${max}";
+  static String m20(count) => "منذ ${count} ساعة";
 
-  static String m21(count) => "${count} نقرة إجمالية";
+  static String m21(count) => "${count} عناصر";
 
-  static String m22(version) => "RestoQR ${version}";
+  static String m22(index) => "المكوّن ${index}";
 
-  static String m23(count) => "${count} مشاهدة";
+  static String m23(count) => "${count} مكونات";
 
-  static String m24(visible, total) => "${visible} مرئي من ${total}";
+  static String m24(count) => "${count} نقرة";
+
+  static String m25(count) => "${count} مشاهدة";
+
+  static String m26(count) => "${count} أصناف";
+
+  static String m27(count) => "منذ ${count} دقيقة";
+
+  static String m28(max) => "من ${max}";
+
+  static String m29(date) => "انتهى في ${date}";
+
+  static String m30(date) => "ينتهي في ${date}";
+
+  static String m31(date) => "ميزات برو مجانًا حتى ${date}";
+
+  static String m32(date) => "يتجدد في ${date}";
+
+  static String m33(date) => "تنتهي التجربة في ${date}";
+
+  static String m34(count) => "${count} نقرة إجمالية";
+
+  static String m35(version) => "RestoQR ${version}";
+
+  static String m36(count) => "${count} مشاهدة";
+
+  static String m37(visible, total) => "${visible} مرئي من ${total}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -170,6 +203,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "خطأ في المصادقة",
     ),
     "availability": MessageLookupByLibrary.simpleMessage("التوفر"),
+    "availablePlans": MessageLookupByLibrary.simpleMessage("الخطط المتاحة"),
     "backgroundColor": MessageLookupByLibrary.simpleMessage("لون الخلفية"),
     "backgroundColorPreview": MessageLookupByLibrary.simpleMessage(
       "معاينة لون الخلفية",
@@ -205,6 +239,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم تحديث لافتتك بنجاح.",
     ),
     "basedOnReviews": m2,
+    "bestValue": MessageLookupByLibrary.simpleMessage("أفضل قيمة"),
+    "billingError": MessageLookupByLibrary.simpleMessage("خطأ في الفوترة"),
+    "billingUnavailable": MessageLookupByLibrary.simpleMessage(
+      "خدمة الدفع عبر Google Play غير متاحة حاليًا على هذا الجهاز.",
+    ),
     "brandPrimaryColor": MessageLookupByLibrary.simpleMessage(
       "اللون الأساسي للعلامة التجارية",
     ),
@@ -296,6 +335,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseBackgroundColor": MessageLookupByLibrary.simpleMessage(
       "اختر لون خلفية صفحات موقعك",
     ),
+    "choosePlanDescription": MessageLookupByLibrary.simpleMessage(
+      "افتح جميع أدوات RestoQR Pro لمطعمك",
+    ),
     "choosePrimaryColor": MessageLookupByLibrary.simpleMessage(
       "اختر اللون الأساسي لعلامتك التجارية",
     ),
@@ -324,6 +366,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "أنشئ بيانات تسجيل الدخول لإدارة قائمة مطعمك.",
     ),
     "currentLocation": MessageLookupByLibrary.simpleMessage("الموقع الحالي"),
+    "currentPlan": MessageLookupByLibrary.simpleMessage("الخطة الحالية"),
+    "currentPlanBadge": MessageLookupByLibrary.simpleMessage("الحالية"),
     "currentPrice": m5,
     "currentSelection": MessageLookupByLibrary.simpleMessage("الاختيار الحالي"),
     "customPeriod": MessageLookupByLibrary.simpleMessage("فترة مخصصة"),
@@ -499,6 +543,39 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "favoritesCount": MessageLookupByLibrary.simpleMessage("المفضلة"),
     "favoritesShortLabel": m11,
+    "featureAnalyticsDetails": MessageLookupByLibrary.simpleMessage(
+      "التحليلات التفصيلية والفلاتر",
+    ),
+    "featureBundleOffers": MessageLookupByLibrary.simpleMessage("باقات العروض"),
+    "featureCustomerReviews": MessageLookupByLibrary.simpleMessage(
+      "تقييمات العملاء",
+    ),
+    "featureItemDiscounts": MessageLookupByLibrary.simpleMessage(
+      "خصومات الأصناف",
+    ),
+    "featureLockedError": MessageLookupByLibrary.simpleMessage(
+      "تتطلب هذه الميزة اشتراكًا نشطًا في RestoQR Pro.",
+    ),
+    "featureLockedExpired": m12,
+    "featureLockedExpiredWithDate": m13,
+    "featureLockedLimitExpired": m14,
+    "featureLockedLimitReached": m15,
+    "featureLockedNotSubscribed": m16,
+    "featureLockedOnHold": m17,
+    "featureLockedTitle": m18,
+    "featureMenuCategories": MessageLookupByLibrary.simpleMessage(
+      "أقسام القائمة",
+    ),
+    "featureMenuItems": MessageLookupByLibrary.simpleMessage("أصناف القائمة"),
+    "featurePromotionalBanners": MessageLookupByLibrary.simpleMessage(
+      "البانرات الترويجية",
+    ),
+    "featureQrPrintPdf": MessageLookupByLibrary.simpleMessage(
+      "طباعة وتصدير رمز QR",
+    ),
+    "featureWebsiteTheme": MessageLookupByLibrary.simpleMessage(
+      "تخصيص مظهر الموقع",
+    ),
     "fileNotFound": MessageLookupByLibrary.simpleMessage(
       "تعذر العثور على الملف المطلوب.",
     ),
@@ -528,6 +605,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "forgotPasswordTitle": MessageLookupByLibrary.simpleMessage(
       "نسيت كلمة المرور",
     ),
+    "freePromoBannerMessage": m19,
+    "freeTrialAvailable": MessageLookupByLibrary.simpleMessage(
+      "يشمل فترة تجريبية مجانية",
+    ),
     "generateQrCodes": MessageLookupByLibrary.simpleMessage("إنشاء رموز QR"),
     "generateQrCodesDescription": MessageLookupByLibrary.simpleMessage(
       "أنشئ رموز QR فريدة لقوائمك ليتمكن العملاء من مسحها والوصول إليها فورًا",
@@ -542,7 +623,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "hidden": MessageLookupByLibrary.simpleMessage("مخفي"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
-    "hoursAgo": m12,
+    "hoursAgo": m20,
     "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
       "فشل معالجة الصورة المحددة. يرجى تجربة صورة أخرى.",
     ),
@@ -553,15 +634,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "incorrectCredentials": MessageLookupByLibrary.simpleMessage(
       "البريد الإلكتروني أو كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.",
     ),
-    "ingredientCount": m13,
+    "ingredientCount": m21,
     "ingredientHint": MessageLookupByLibrary.simpleMessage(
       "مثال: دجاج، أرز، خضروات",
     ),
-    "ingredientLabel": m14,
+    "ingredientLabel": m22,
     "ingredientPerLine": MessageLookupByLibrary.simpleMessage(
       "مكوّن واحد في كل سطر لقوائم واضحة.",
     ),
-    "ingredientsCount": m15,
+    "ingredientsCount": m23,
     "ingredientsDescription": MessageLookupByLibrary.simpleMessage(
       "أدرج المكونات الرئيسية لمساعدة العملاء ذوي التفضيلات الغذائية أو الحساسية",
     ),
@@ -574,7 +655,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "insufficientFunds": MessageLookupByLibrary.simpleMessage(
       "لا تملك أموالًا كافية لإكمال هذا الإجراء.",
     ),
-    "interactionsLabel": m16,
+    "interactionsLabel": m24,
     "invalidEmail": MessageLookupByLibrary.simpleMessage(
       "البريد الإلكتروني غير صالح",
     ),
@@ -610,7 +691,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم تحديث الصنف في قائمتك بنجاح.",
     ),
     "itemViews": MessageLookupByLibrary.simpleMessage("مشاهدات الأصناف"),
-    "itemViewsCount": m17,
+    "itemViewsCount": m25,
     "itemVisibilityDescription": MessageLookupByLibrary.simpleMessage(
       "تحكم في ظهور هذا الصنف للعملاء",
     ),
@@ -618,7 +699,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الصنف مرئي للعملاء",
     ),
     "items": MessageLookupByLibrary.simpleMessage("الأصناف"),
-    "itemsCount": m18,
+    "itemsCount": m26,
     "justNow": MessageLookupByLibrary.simpleMessage("الآن"),
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "last30Days": MessageLookupByLibrary.simpleMessage("٣٠ يوماً"),
@@ -637,6 +718,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "logoRequired": MessageLookupByLibrary.simpleMessage("الشعار مطلوب"),
     "makeBannerLive": MessageLookupByLibrary.simpleMessage(
       "هل تريد تفعيل اللافتة الآن؟",
+    ),
+    "manageInGooglePlay": MessageLookupByLibrary.simpleMessage(
+      "الإدارة عبر Google Play",
     ),
     "manageItem": MessageLookupByLibrary.simpleMessage("إدارة الصنف"),
     "manageMultipleBranches": MessageLookupByLibrary.simpleMessage(
@@ -668,7 +752,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم نسخ رابط القائمة إلى الحافظة",
     ),
     "menuVisits": MessageLookupByLibrary.simpleMessage("زيارات القائمة"),
-    "minutesAgo": m19,
+    "minutesAgo": m27,
     "missingRelatedData": MessageLookupByLibrary.simpleMessage(
       "فشلت العملية لأنها تعتمد على بيانات مفقودة.",
     ),
@@ -728,6 +812,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا توجد أصناف لعرضها.",
     ),
     "noOffersYet": MessageLookupByLibrary.simpleMessage("لا توجد عروض بعد"),
+    "noPlansAvailable": MessageLookupByLibrary.simpleMessage(
+      "لا توجد خطط اشتراك متاحة حاليًا.",
+    ),
     "noRedirect": MessageLookupByLibrary.simpleMessage("لا توجد إعادة توجيه"),
     "noRedirectLink": MessageLookupByLibrary.simpleMessage(
       "لا يوجد رابط إعادة توجيه",
@@ -736,6 +823,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا توجد مراجعات بهذا التقييم بعد",
     ),
     "noReviewsYet": MessageLookupByLibrary.simpleMessage("لا توجد مراجعات بعد"),
+    "notNow": MessageLookupByLibrary.simpleMessage("ليس الآن"),
     "notificationSettings": MessageLookupByLibrary.simpleMessage(
       "إعدادات الإشعارات",
     ),
@@ -777,6 +865,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "offerViewsLabel": MessageLookupByLibrary.simpleMessage("مشاهدات العروض"),
     "offers": MessageLookupByLibrary.simpleMessage("العروض"),
+    "offlineProMutationBlocked": MessageLookupByLibrary.simpleMessage(
+      "يرجى إعادة الاتصال بالإنترنت للتحقق من اشتراك برو قبل إجراء هذا التعديل.",
+    ),
     "open": MessageLookupByLibrary.simpleMessage("فتح"),
     "openQrCodeInBrowserError": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ أثناء محاولة فتح رمز QR في المتصفح.",
@@ -802,7 +893,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
       "رمز التحقق غير صالح أو منتهي الصلاحية. يرجى المحاولة مرة أخرى.",
     ),
-    "outOfFive": m20,
+    "outOfFive": m28,
+    "ownedByOtherAccount": MessageLookupByLibrary.simpleMessage(
+      "اشتراك Google Play هذا مرتبط بالفعل بحساب RestoQR آخر.",
+    ),
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
       "تعذر تحديث كلمة المرور حاليًا. يرجى المحاولة مرة أخرى.",
@@ -828,6 +922,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordsNotIdentical": MessageLookupByLibrary.simpleMessage(
       "كلمتا المرور غير متطابقتين",
     ),
+    "paymentIssueBannerGrace": MessageLookupByLibrary.simpleMessage(
+      "تعذر تجديد اشتراكك. يرجى تحديث وسيلة الدفع في Google Play للاحتفاظ بميزات برو.",
+    ),
+    "paymentIssueBannerHold": MessageLookupByLibrary.simpleMessage(
+      "تم تعليق اشتراكك بسبب مشكلة في الدفع. يرجى تحديث وسيلة الدفع في Google Play لاستعادة الوصول.",
+    ),
+    "paymentIssueBannerTitle": MessageLookupByLibrary.simpleMessage(
+      "إجراء مطلوب: مشكلة في الدفع",
+    ),
+    "paymentPendingDescription": MessageLookupByLibrary.simpleMessage(
+      "يتم معالجة دفعتك عبر Google Play. سيتم فتح الميزات تلقائيًا فور التأكيد.",
+    ),
+    "paymentPendingTitle": MessageLookupByLibrary.simpleMessage(
+      "الدفع قيد المعالجة",
+    ),
     "permissionDenied": MessageLookupByLibrary.simpleMessage(
       "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
     ),
@@ -837,6 +946,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "phoneRequired": MessageLookupByLibrary.simpleMessage("رقم الهاتف مطلوب"),
     "pickAColor": MessageLookupByLibrary.simpleMessage("اختر لونًا"),
+    "planBadgeExpired": MessageLookupByLibrary.simpleMessage("منتهي الصلاحية"),
+    "planBadgeFree": MessageLookupByLibrary.simpleMessage("الخطة المجانية"),
+    "planBadgeFreeLaunch": MessageLookupByLibrary.simpleMessage("إطلاق مجاني"),
+    "planBadgePaymentIssue": MessageLookupByLibrary.simpleMessage("مشكلة دفع"),
+    "planBadgePro": MessageLookupByLibrary.simpleMessage("برو"),
+    "planBadgeProTrial": MessageLookupByLibrary.simpleMessage("تجربة برو"),
+    "planLimitReachedError": MessageLookupByLibrary.simpleMessage(
+      "لقد وصلت إلى الحد الأقصى لخطتك الحالية. قم بالترقية إلى برو لإضافة المزيد.",
+    ),
     "platformUpdatesDescription": MessageLookupByLibrary.simpleMessage(
       "تحديثات المنصة وتحسينات الأداء",
     ),
@@ -891,6 +1009,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "promotionalBanners": MessageLookupByLibrary.simpleMessage(
       "لافتات ترويجية",
     ),
+    "purchaseCanceled": MessageLookupByLibrary.simpleMessage(
+      "تم إلغاء عملية الشراء.",
+    ),
+    "purchaseVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذر التحقق من عملية الشراء حاليًا. يرجى المحاولة مرة أخرى بعد قليل.",
+    ),
     "qrCode": MessageLookupByLibrary.simpleMessage("رمز QR"),
     "qrCodeActionsDescription": MessageLookupByLibrary.simpleMessage(
       "شارك رمز QR الخاص بك أو احفظه للترويج لقائمتك",
@@ -937,6 +1061,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "هل أنت متأكد من رغبتك في إزالة الخصم من هذا الصنف؟",
     ),
     "removeDiscountTitle": MessageLookupByLibrary.simpleMessage("إزالة الخصم"),
+    "renewPlan": MessageLookupByLibrary.simpleMessage("تجديد الخطة"),
     "republishBanner": MessageLookupByLibrary.simpleMessage(
       "إعادة نشر اللافتة",
     ),
@@ -972,6 +1097,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "restaurantNameRequired": MessageLookupByLibrary.simpleMessage(
       "اسم المطعم مطلوب",
+    ),
+    "restorePurchases": MessageLookupByLibrary.simpleMessage(
+      "استعادة المشتريات",
+    ),
+    "restorePurchasesEmpty": MessageLookupByLibrary.simpleMessage(
+      "لم يتم العثور على اشتراكات نشطة في حساب Google Play هذا",
+    ),
+    "restorePurchasesSuccess": MessageLookupByLibrary.simpleMessage(
+      "تمت استعادة المشتريات",
     ),
     "salmonDescription": MessageLookupByLibrary.simpleMessage(
       "شرائح سلمون أطلسي طازجة مع صلصة زبدة الليمون.",
@@ -1058,16 +1192,42 @@ class MessageLookup extends MessageLookupByLibrary {
       "سيكون عليك تسجيل الدخول مرة أخرى للوصول إلى لوحة التحكم الخاصة بك.",
     ),
     "startDate": MessageLookupByLibrary.simpleMessage("تاريخ البدء"),
+    "subscribeNow": MessageLookupByLibrary.simpleMessage("اشترك الآن"),
+    "subscriptionActivatedDescription": MessageLookupByLibrary.simpleMessage(
+      "أصبحت ميزات RestoQR Pro متاحة الآن!",
+    ),
+    "subscriptionActivatedTitle": MessageLookupByLibrary.simpleMessage(
+      "تم تفعيل الاشتراك",
+    ),
+    "subscriptionExpiredOn": m29,
+    "subscriptionExpiresOn": m30,
+    "subscriptionFreePromoActive": MessageLookupByLibrary.simpleMessage(
+      "ميزات برو مفعّلة مجانًا",
+    ),
+    "subscriptionFreePromoUntil": m31,
+    "subscriptionPaymentOnHoldShort": MessageLookupByLibrary.simpleMessage(
+      "مشكلة في الدفع — يلزم التحديث",
+    ),
+    "subscriptionRenewsOn": m32,
+    "subscriptionTrialEndsOn": m33,
+    "subscriptionUpgradeToPro": MessageLookupByLibrary.simpleMessage(
+      "الترقية إلى برو",
+    ),
+    "subscriptions": MessageLookupByLibrary.simpleMessage("الاشتراكات"),
     "success": MessageLookupByLibrary.simpleMessage("نجاح"),
     "supportedImageFormats": MessageLookupByLibrary.simpleMessage(
       "الصيغ المدعومة: JPG، PNG، JPEG",
     ),
+    "switchPlan": MessageLookupByLibrary.simpleMessage("تغيير الخطة"),
     "systemAndGrowth": MessageLookupByLibrary.simpleMessage("النظام والنمو"),
     "systemError": MessageLookupByLibrary.simpleMessage("خطأ في النظام"),
     "systemUpdates": MessageLookupByLibrary.simpleMessage("تحديثات النظام"),
     "thisMonth": MessageLookupByLibrary.simpleMessage("هذا الشهر"),
     "thisWeek": MessageLookupByLibrary.simpleMessage("هذا الأسبوع"),
     "today": MessageLookupByLibrary.simpleMessage("اليوم"),
+    "tokenAccountMismatch": MessageLookupByLibrary.simpleMessage(
+      "هذا الاشتراك يخص حسابًا مختلفًا.",
+    ),
     "topCategories": MessageLookupByLibrary.simpleMessage(
       "الفئات الأكثر مشاهدة",
     ),
@@ -1084,7 +1244,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "topPerformingOffers": MessageLookupByLibrary.simpleMessage(
       "العروض الأعلى أداءً",
     ),
-    "totalClicks": m21,
+    "totalClicks": m34,
     "totalEvents": MessageLookupByLibrary.simpleMessage("إجمالي الأحداث"),
     "totalMenuViews": MessageLookupByLibrary.simpleMessage(
       "إجمالي مشاهدات القائمة",
@@ -1108,6 +1268,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "اضغط على رمز القلم لتحديث شعارك",
     ),
     "updateNow": MessageLookupByLibrary.simpleMessage("التحديث الآن"),
+    "updatePaymentMethod": MessageLookupByLibrary.simpleMessage(
+      "تحديث وسيلة الدفع",
+    ),
     "updating": MessageLookupByLibrary.simpleMessage("جارٍ التحديث..."),
     "uploadBannerImage": MessageLookupByLibrary.simpleMessage(
       "رفع صورة اللافتة",
@@ -1137,12 +1300,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "verifyEmail": MessageLookupByLibrary.simpleMessage(
       "تأكيد البريد الإلكتروني",
     ),
-    "version": m22,
+    "version": m35,
     "versionLoading": MessageLookupByLibrary.simpleMessage(
       "جارٍ تحميل RestoQR...",
     ),
-    "viewsShortLabel": m23,
-    "visibleOfTotal": m24,
+    "viewPlans": MessageLookupByLibrary.simpleMessage("عرض الخطط"),
+    "viewsShortLabel": m36,
+    "visibleOfTotal": m37,
     "visibleToCustomers": MessageLookupByLibrary.simpleMessage("مرئي للعملاء"),
     "visibleToCustomersDescription": MessageLookupByLibrary.simpleMessage(
       "انشر فورًا في قائمتك الرقمية",

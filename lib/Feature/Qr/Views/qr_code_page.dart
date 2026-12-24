@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_model.dart';
+import 'package:resto_qr/Core/Entitlement/feature_gate.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_dialogs.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
@@ -191,9 +193,17 @@ class _QrCodePageState extends State<QrCodePage> {
                                       label: l10n.print,
                                       icon: Icons.print_rounded,
                                       enabled: !isLoading,
+                                      locked: !context.watchCanUseFeature(
+                                        AppFeature.qrPrintPdf,
+                                      ),
                                       onTap: isLoading
                                           ? null
                                           : () {
+                                              if (!context.guardFeature(
+                                                AppFeature.qrPrintPdf,
+                                              )) {
+                                                return;
+                                              }
                                               context
                                                   .read<QrCodeCubit>()
                                                   .printQrCode(qrKey: _qrKey);
@@ -508,12 +518,14 @@ class _QuickActionTile extends StatelessWidget {
     required this.icon,
     required this.onTap,
     this.enabled = true,
+    this.locked = false,
   });
 
   final String label;
   final IconData icon;
   final VoidCallback? onTap;
   final bool enabled;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -556,10 +568,30 @@ class _QuickActionTile extends StatelessWidget {
                     ),
                     borderRadius: .circular(Responsive.tileRadius(context)),
                   ),
-                  child: Icon(
-                    icon,
-                    size: Responsive.iconMd(context),
-                    color: constants.neonBlue,
+                  child: Stack(
+                    alignment: .center,
+                    children: [
+                      Icon(
+                        icon,
+                        size: Responsive.iconMd(context),
+                        color: constants.neonBlue,
+                      ),
+                      if (locked)
+                        PositionedDirectional(
+                          top: 3,
+                          end: 3,
+                          child: Icon(
+                            Icons.lock_rounded,
+                            size: Responsive.icon(
+                              context,
+                              12,
+                              min: 10,
+                              max: 14,
+                            ),
+                            color: constants.neonBlue,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
                 Text(

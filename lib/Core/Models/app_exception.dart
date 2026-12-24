@@ -86,7 +86,11 @@ class SupabaseRPCException extends AppException {
   String get message {
     final errorString = originalError.toString().toLowerCase();
 
-    if (errorString.contains('insufficient_funds')) {
+    if (errorString.contains('feature_locked:')) {
+      return AppLocalization.current.featureLockedError;
+    } else if (errorString.contains('plan_limit_reached:')) {
+      return AppLocalization.current.planLimitReachedError;
+    } else if (errorString.contains('insufficient_funds')) {
       return AppLocalization.current.insufficientFunds;
     } else if (errorString.contains('invalid_state')) {
       return AppLocalization.current.invalidOperationState;

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:resto_qr/Core/Database/cache_manager.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_cubit.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
@@ -48,6 +49,7 @@ class _HomeViewState extends State<HomeView> {
         menuId: menuId,
       );
       loginCubit.syncProfileIfInvalidated();
+      context.read<EntitlementCubit>().loadForUser(loginState.id!);
     }
 
     super.initState();

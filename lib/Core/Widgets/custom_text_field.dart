@@ -47,6 +47,7 @@ class CustomTextField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       enabled: enabled,
+      cursorColor: AppConstants().neonBlue,
       keyboardType: keyboardType,
       inputFormatters:
           keyboardType == TextInputType.number ||

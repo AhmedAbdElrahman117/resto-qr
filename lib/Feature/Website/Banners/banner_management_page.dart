@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_model.dart';
+import 'package:resto_qr/Core/Entitlement/feature_gate.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_dialogs.dart';
@@ -98,10 +100,18 @@ class BannerManagementPage extends StatelessWidget {
         ),
         floatingActionButton: FloatingActionButton(
           onPressed: () {
+            if (!context.guardFeature(AppFeature.promotionalBanners)) return;
+            final bannerCubit = context.read<BannerCubit>();
+            if (!context.guardLimit(
+              PlanLimitKey.maxBanners,
+              currentCount: bannerCubit.activeCount,
+            )) {
+              return;
+            }
             AppDialogs().showDialog(
               context: context,
               child: AddBannerDialog(
-                cubit: context.read<BannerCubit>(),
+                cubit: bannerCubit,
                 menuId: context.read<LoginCubit>().state.user.menuId!,
                 restaurantId: context
                     .read<LoginCubit>()

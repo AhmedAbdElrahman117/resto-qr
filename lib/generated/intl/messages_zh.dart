@@ -44,31 +44,61 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m11(count) => "${count} 收藏";
 
-  static String m12(count) => "${count} 小时前";
+  static String m12(feature) => "您的专业版订阅已过期。续订方案即可重新解锁 ${feature}。";
 
-  static String m13(count) => "${count} 项";
+  static String m13(date, feature) =>
+      "您的专业版订阅已于 ${date} 过期。续订方案即可重新解锁 ${feature}。";
 
-  static String m14(index) => "食材 ${index}";
+  static String m14(date, limit, feature) =>
+      "您的专业版订阅已于 ${date} 过期，且当前数量已超过免费版上限（${limit}）。续订后即可继续添加 ${feature}。";
 
-  static String m15(count) => "${count} 种食材";
+  static String m15(limit, feature) =>
+      "您已达到免费版的 ${feature} 数量上限（${limit}）。升级专业版即可解锁更高额度。";
 
-  static String m16(count) => "${count} 次点击";
+  static String m16(feature) => "订阅 RestoQR Pro 即可解锁 ${feature}，助力餐厅增长。";
 
-  static String m17(count) => "${count} 次浏览";
+  static String m17(feature) =>
+      "由于扣款失败，您的订阅已暂停。请在 Google Play 中更新付款方式或续订以恢复 ${feature}。";
 
-  static String m18(count) => "${count} 件商品";
+  static String m18(feature) => "${feature} 为专业版功能";
 
-  static String m19(count) => "${count} 分钟前";
+  static String m19(date) => "上线优惠期间，所有专业版功能免费使用至 ${date}！";
 
-  static String m20(max) => "满分 ${max}";
+  static String m20(count) => "${count} 小时前";
 
-  static String m21(count) => "共 ${count} 次点击";
+  static String m21(count) => "${count} 项";
 
-  static String m22(version) => "RestoQR ${version}";
+  static String m22(index) => "食材 ${index}";
 
-  static String m23(count) => "${count} 浏览";
+  static String m23(count) => "${count} 种食材";
 
-  static String m24(visible, total) => "${visible} 个可见 / 共 ${total} 个";
+  static String m24(count) => "${count} 次点击";
+
+  static String m25(count) => "${count} 次浏览";
+
+  static String m26(count) => "${count} 件商品";
+
+  static String m27(count) => "${count} 分钟前";
+
+  static String m28(max) => "满分 ${max}";
+
+  static String m29(date) => "已于 ${date} 过期";
+
+  static String m30(date) => "将于 ${date} 到期";
+
+  static String m31(date) => "免费专业版权限至 ${date}";
+
+  static String m32(date) => "将于 ${date} 续订";
+
+  static String m33(date) => "试用期至 ${date}";
+
+  static String m34(count) => "共 ${count} 次点击";
+
+  static String m35(version) => "RestoQR ${version}";
+
+  static String m36(count) => "${count} 浏览";
+
+  static String m37(visible, total) => "${visible} 个可见 / 共 ${total} 个";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -148,6 +178,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "authenticationError": MessageLookupByLibrary.simpleMessage("身份验证错误"),
     "availability": MessageLookupByLibrary.simpleMessage("供应状态"),
+    "availablePlans": MessageLookupByLibrary.simpleMessage("可选方案"),
     "backgroundColor": MessageLookupByLibrary.simpleMessage("背景颜色"),
     "backgroundColorPreview": MessageLookupByLibrary.simpleMessage("背景颜色预览"),
     "backgroundColorPreviewDescription": MessageLookupByLibrary.simpleMessage(
@@ -179,6 +210,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "您的横幅已成功更新。",
     ),
     "basedOnReviews": m2,
+    "bestValue": MessageLookupByLibrary.simpleMessage("超值推荐"),
+    "billingError": MessageLookupByLibrary.simpleMessage("计费错误"),
+    "billingUnavailable": MessageLookupByLibrary.simpleMessage(
+      "此设备当前无法使用 Google Play 计费服务。",
+    ),
     "brandPrimaryColor": MessageLookupByLibrary.simpleMessage("品牌主色"),
     "buildYourMenu": MessageLookupByLibrary.simpleMessage("创建菜单"),
     "buildYourMenuDescription": MessageLookupByLibrary.simpleMessage(
@@ -256,6 +292,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseBackgroundColor": MessageLookupByLibrary.simpleMessage(
       "选择网站页面的背景颜色",
     ),
+    "choosePlanDescription": MessageLookupByLibrary.simpleMessage(
+      "为您的餐厅解锁全部 RestoQR Pro 专业工具",
+    ),
     "choosePrimaryColor": MessageLookupByLibrary.simpleMessage("选择品牌主色"),
     "chooseTypography": MessageLookupByLibrary.simpleMessage(
       "选择与您餐厅风格相匹配的字体排版",
@@ -276,6 +315,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "创建登录凭据，以管理您的餐厅菜单。",
     ),
     "currentLocation": MessageLookupByLibrary.simpleMessage("当前位置"),
+    "currentPlan": MessageLookupByLibrary.simpleMessage("当前方案"),
+    "currentPlanBadge": MessageLookupByLibrary.simpleMessage("当前"),
     "currentPrice": m5,
     "currentSelection": MessageLookupByLibrary.simpleMessage("当前选择"),
     "customPeriod": MessageLookupByLibrary.simpleMessage("自定义"),
@@ -395,6 +436,27 @@ class MessageLookup extends MessageLookupByLibrary {
     "failedToOpenInBrowser": MessageLookupByLibrary.simpleMessage("在浏览器中打开失败"),
     "favoritesCount": MessageLookupByLibrary.simpleMessage("收藏数"),
     "favoritesShortLabel": m11,
+    "featureAnalyticsDetails": MessageLookupByLibrary.simpleMessage(
+      "完整数据分析与筛选",
+    ),
+    "featureBundleOffers": MessageLookupByLibrary.simpleMessage("套餐优惠"),
+    "featureCustomerReviews": MessageLookupByLibrary.simpleMessage("顾客评价"),
+    "featureItemDiscounts": MessageLookupByLibrary.simpleMessage("菜品折扣"),
+    "featureLockedError": MessageLookupByLibrary.simpleMessage(
+      "此功能需要有效的 RestoQR Pro 订阅。",
+    ),
+    "featureLockedExpired": m12,
+    "featureLockedExpiredWithDate": m13,
+    "featureLockedLimitExpired": m14,
+    "featureLockedLimitReached": m15,
+    "featureLockedNotSubscribed": m16,
+    "featureLockedOnHold": m17,
+    "featureLockedTitle": m18,
+    "featureMenuCategories": MessageLookupByLibrary.simpleMessage("菜单分类"),
+    "featureMenuItems": MessageLookupByLibrary.simpleMessage("菜单菜品"),
+    "featurePromotionalBanners": MessageLookupByLibrary.simpleMessage("促销横幅"),
+    "featureQrPrintPdf": MessageLookupByLibrary.simpleMessage("二维码打印与 PDF 导出"),
+    "featureWebsiteTheme": MessageLookupByLibrary.simpleMessage("网站主题定制"),
     "fileNotFound": MessageLookupByLibrary.simpleMessage("找不到请求的文件。"),
     "fileTooLarge": MessageLookupByLibrary.simpleMessage("文件太大。请上传较小的文件。"),
     "fileUploadFailed": MessageLookupByLibrary.simpleMessage(
@@ -414,6 +476,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "输入您的电子邮箱，我们会向您发送用于重置密码的OTP验证码。",
     ),
     "forgotPasswordTitle": MessageLookupByLibrary.simpleMessage("忘记密码"),
+    "freePromoBannerMessage": m19,
+    "freeTrialAvailable": MessageLookupByLibrary.simpleMessage("包含免费试用"),
     "generateQrCodes": MessageLookupByLibrary.simpleMessage("生成二维码"),
     "generateQrCodesDescription": MessageLookupByLibrary.simpleMessage(
       "为您的菜单创建独特的二维码，让顾客扫描后即可立即访问",
@@ -424,7 +488,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "grilledSalmon": MessageLookupByLibrary.simpleMessage("烤三文鱼 — \$18.99"),
     "hidden": MessageLookupByLibrary.simpleMessage("已隐藏"),
     "home": MessageLookupByLibrary.simpleMessage("首页"),
-    "hoursAgo": m12,
+    "hoursAgo": m20,
     "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
       "处理所选图片失败，请尝试其他照片。",
     ),
@@ -435,20 +499,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "incorrectCredentials": MessageLookupByLibrary.simpleMessage(
       "电子邮箱或密码不正确。请重试。",
     ),
-    "ingredientCount": m13,
+    "ingredientCount": m21,
     "ingredientHint": MessageLookupByLibrary.simpleMessage("例如：鸡肉、米饭、蔬菜"),
-    "ingredientLabel": m14,
+    "ingredientLabel": m22,
     "ingredientPerLine": MessageLookupByLibrary.simpleMessage(
       "每行填写一种食材，让菜单更清晰。",
     ),
-    "ingredientsCount": m15,
+    "ingredientsCount": m23,
     "ingredientsDescription": MessageLookupByLibrary.simpleMessage(
       "列出主要食材，帮助有饮食偏好或过敏的顾客",
     ),
     "ingredientsOptional": MessageLookupByLibrary.simpleMessage("食材（可选）"),
     "ingredientsTip": MessageLookupByLibrary.simpleMessage("提示：不需要填写的项目可以留空。"),
     "insufficientFunds": MessageLookupByLibrary.simpleMessage("余额不足，无法完成此操作。"),
-    "interactionsLabel": m16,
+    "interactionsLabel": m24,
     "invalidEmail": MessageLookupByLibrary.simpleMessage("电子邮箱无效"),
     "invalidNumber": MessageLookupByLibrary.simpleMessage("号码无效"),
     "invalidOperationState": MessageLookupByLibrary.simpleMessage(
@@ -474,13 +538,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "商品已成功更新到您的菜单。",
     ),
     "itemViews": MessageLookupByLibrary.simpleMessage("商品浏览量"),
-    "itemViewsCount": m17,
+    "itemViewsCount": m25,
     "itemVisibilityDescription": MessageLookupByLibrary.simpleMessage(
       "控制顾客是否可以看到此商品",
     ),
     "itemVisibleToCustomers": MessageLookupByLibrary.simpleMessage("商品对顾客可见"),
     "items": MessageLookupByLibrary.simpleMessage("商品"),
-    "itemsCount": m18,
+    "itemsCount": m26,
     "justNow": MessageLookupByLibrary.simpleMessage("刚刚"),
     "language": MessageLookupByLibrary.simpleMessage("语言"),
     "last30Days": MessageLookupByLibrary.simpleMessage("近30天"),
@@ -496,6 +560,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginFailed": MessageLookupByLibrary.simpleMessage("登录失败"),
     "logoRequired": MessageLookupByLibrary.simpleMessage("需要标志"),
     "makeBannerLive": MessageLookupByLibrary.simpleMessage("立即发布横幅？"),
+    "manageInGooglePlay": MessageLookupByLibrary.simpleMessage(
+      "在 Google Play 中管理",
+    ),
     "manageItem": MessageLookupByLibrary.simpleMessage("管理商品"),
     "manageMultipleBranches": MessageLookupByLibrary.simpleMessage("管理多个分店"),
     "manageMultipleBranchesDescription": MessageLookupByLibrary.simpleMessage(
@@ -520,7 +587,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "menuUrlCopied": MessageLookupByLibrary.simpleMessage("菜单网址已复制到剪贴板"),
     "menuVisits": MessageLookupByLibrary.simpleMessage("菜单访问"),
-    "minutesAgo": m19,
+    "minutesAgo": m27,
     "missingRelatedData": MessageLookupByLibrary.simpleMessage(
       "由于缺少相关数据，操作失败。",
     ),
@@ -554,10 +621,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "noItemsInCategory": MessageLookupByLibrary.simpleMessage("此分类中未找到商品"),
     "noItemsToDisplay": MessageLookupByLibrary.simpleMessage("没有可显示的商品。"),
     "noOffersYet": MessageLookupByLibrary.simpleMessage("暂无优惠"),
+    "noPlansAvailable": MessageLookupByLibrary.simpleMessage("目前暂无可用的订阅方案。"),
     "noRedirect": MessageLookupByLibrary.simpleMessage("不跳转"),
     "noRedirectLink": MessageLookupByLibrary.simpleMessage("无跳转链接"),
     "noReviewsForFilter": MessageLookupByLibrary.simpleMessage("暂无此评分的评价"),
     "noReviewsYet": MessageLookupByLibrary.simpleMessage("暂无评价"),
+    "notNow": MessageLookupByLibrary.simpleMessage("暂不"),
     "notificationSettings": MessageLookupByLibrary.simpleMessage("通知设置"),
     "notificationSettingsDescription": MessageLookupByLibrary.simpleMessage(
       "此处的更改仅影响此设备上的通知。",
@@ -583,6 +652,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "offerUpdatedDescription": MessageLookupByLibrary.simpleMessage("优惠已成功更新"),
     "offerViewsLabel": MessageLookupByLibrary.simpleMessage("优惠浏览"),
     "offers": MessageLookupByLibrary.simpleMessage("优惠"),
+    "offlineProMutationBlocked": MessageLookupByLibrary.simpleMessage(
+      "请重新连接网络以验证您的专业版订阅后再进行此操作。",
+    ),
     "open": MessageLookupByLibrary.simpleMessage("打开"),
     "openQrCodeInBrowserError": MessageLookupByLibrary.simpleMessage(
       "尝试在浏览器中打开二维码时发生错误。",
@@ -602,7 +674,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
       "验证码无效或已过期，请重试。",
     ),
-    "outOfFive": m20,
+    "outOfFive": m28,
+    "ownedByOtherAccount": MessageLookupByLibrary.simpleMessage(
+      "此 Google Play 订阅已绑定到另一个 RestoQR 账号。",
+    ),
     "password": MessageLookupByLibrary.simpleMessage("密码"),
     "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
       "暂时无法更新您的密码，请重试。",
@@ -620,6 +695,19 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "passwordTooShort": MessageLookupByLibrary.simpleMessage("您的密码必须至少包含6个字符。"),
     "passwordsNotIdentical": MessageLookupByLibrary.simpleMessage("两次输入的密码不一致"),
+    "paymentIssueBannerGrace": MessageLookupByLibrary.simpleMessage(
+      "续订扣款失败，请在 Google Play 中更新付款方式以保留专业版功能。",
+    ),
+    "paymentIssueBannerHold": MessageLookupByLibrary.simpleMessage(
+      "由于付款异常，您的订阅已暂停。请在 Google Play 中更新付款方式以恢复专业版权限。",
+    ),
+    "paymentIssueBannerTitle": MessageLookupByLibrary.simpleMessage(
+      "需要处理：付款异常",
+    ),
+    "paymentPendingDescription": MessageLookupByLibrary.simpleMessage(
+      "Google Play 正在处理您的付款，确认后将自动解锁权限。",
+    ),
+    "paymentPendingTitle": MessageLookupByLibrary.simpleMessage("付款处理中"),
     "permissionDenied": MessageLookupByLibrary.simpleMessage("您没有执行此操作的权限。"),
     "personalizeMenuDescription": MessageLookupByLibrary.simpleMessage(
       "自定义顾客看到的数字菜单外观",
@@ -627,6 +715,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "phoneNumber": MessageLookupByLibrary.simpleMessage("电话号码"),
     "phoneRequired": MessageLookupByLibrary.simpleMessage("电话号码为必填项"),
     "pickAColor": MessageLookupByLibrary.simpleMessage("选择颜色"),
+    "planBadgeExpired": MessageLookupByLibrary.simpleMessage("已过期"),
+    "planBadgeFree": MessageLookupByLibrary.simpleMessage("免费版"),
+    "planBadgeFreeLaunch": MessageLookupByLibrary.simpleMessage("上线免费体验"),
+    "planBadgePaymentIssue": MessageLookupByLibrary.simpleMessage("付款异常"),
+    "planBadgePro": MessageLookupByLibrary.simpleMessage("专业版"),
+    "planBadgeProTrial": MessageLookupByLibrary.simpleMessage("专业版试用"),
+    "planLimitReachedError": MessageLookupByLibrary.simpleMessage(
+      "已达到当前方案的数量上限，请升级专业版以添加更多内容。",
+    ),
     "platformUpdatesDescription": MessageLookupByLibrary.simpleMessage(
       "平台更新与性能改进",
     ),
@@ -665,6 +762,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "promoClicks": MessageLookupByLibrary.simpleMessage("促销点击量"),
     "promotionalBanners": MessageLookupByLibrary.simpleMessage("促销横幅"),
+    "purchaseCanceled": MessageLookupByLibrary.simpleMessage("已取消购买。"),
+    "purchaseVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "暂时无法验证您的购买，请稍后重试。",
+    ),
     "qrCode": MessageLookupByLibrary.simpleMessage("二维码"),
     "qrCodeActionsDescription": MessageLookupByLibrary.simpleMessage(
       "分享或保存二维码来推广您的菜单",
@@ -703,6 +804,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "确定要移除此商品的折扣吗？",
     ),
     "removeDiscountTitle": MessageLookupByLibrary.simpleMessage("移除折扣"),
+    "renewPlan": MessageLookupByLibrary.simpleMessage("续订方案"),
     "republishBanner": MessageLookupByLibrary.simpleMessage("重新发布横幅"),
     "requestProcessingFailed": MessageLookupByLibrary.simpleMessage(
       "处理请求时发生错误。",
@@ -727,6 +829,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "restaurantName": MessageLookupByLibrary.simpleMessage("餐厅名称"),
     "restaurantNameHint": MessageLookupByLibrary.simpleMessage("请输入您的餐厅名称"),
     "restaurantNameRequired": MessageLookupByLibrary.simpleMessage("餐厅名称为必填项"),
+    "restorePurchases": MessageLookupByLibrary.simpleMessage("恢复购买"),
+    "restorePurchasesEmpty": MessageLookupByLibrary.simpleMessage(
+      "此 Google Play 账号下未找到有效订阅",
+    ),
+    "restorePurchasesSuccess": MessageLookupByLibrary.simpleMessage("已恢复购买记录"),
     "salmonDescription": MessageLookupByLibrary.simpleMessage(
       "新鲜的大西洋三文鱼排，配柠檬黄油酱。",
     ),
@@ -784,16 +891,36 @@ class MessageLookup extends MessageLookupByLibrary {
       "您需要重新登录才能访问您的控制面板。",
     ),
     "startDate": MessageLookupByLibrary.simpleMessage("开始日期"),
+    "subscribeNow": MessageLookupByLibrary.simpleMessage("立即订阅"),
+    "subscriptionActivatedDescription": MessageLookupByLibrary.simpleMessage(
+      "您的 RestoQR Pro 专业功能已全部解锁！",
+    ),
+    "subscriptionActivatedTitle": MessageLookupByLibrary.simpleMessage("订阅已激活"),
+    "subscriptionExpiredOn": m29,
+    "subscriptionExpiresOn": m30,
+    "subscriptionFreePromoActive": MessageLookupByLibrary.simpleMessage(
+      "免费专业版权限已开启",
+    ),
+    "subscriptionFreePromoUntil": m31,
+    "subscriptionPaymentOnHoldShort": MessageLookupByLibrary.simpleMessage(
+      "付款异常 — 需要更新",
+    ),
+    "subscriptionRenewsOn": m32,
+    "subscriptionTrialEndsOn": m33,
+    "subscriptionUpgradeToPro": MessageLookupByLibrary.simpleMessage("升级至专业版"),
+    "subscriptions": MessageLookupByLibrary.simpleMessage("订阅管理"),
     "success": MessageLookupByLibrary.simpleMessage("成功"),
     "supportedImageFormats": MessageLookupByLibrary.simpleMessage(
       "支持的格式：JPG、PNG、JPEG",
     ),
+    "switchPlan": MessageLookupByLibrary.simpleMessage("切换方案"),
     "systemAndGrowth": MessageLookupByLibrary.simpleMessage("系统与增长"),
     "systemError": MessageLookupByLibrary.simpleMessage("系统错误"),
     "systemUpdates": MessageLookupByLibrary.simpleMessage("系统更新"),
     "thisMonth": MessageLookupByLibrary.simpleMessage("本月"),
     "thisWeek": MessageLookupByLibrary.simpleMessage("本周"),
     "today": MessageLookupByLibrary.simpleMessage("今天"),
+    "tokenAccountMismatch": MessageLookupByLibrary.simpleMessage("此订阅属于其他账号。"),
     "topCategories": MessageLookupByLibrary.simpleMessage("热门分类"),
     "topCategoriesDescription": MessageLookupByLibrary.simpleMessage("菜单分类概览"),
     "topItems": MessageLookupByLibrary.simpleMessage("热门商品"),
@@ -802,7 +929,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "topPerformingItems": MessageLookupByLibrary.simpleMessage("热门菜品表现"),
     "topPerformingOffers": MessageLookupByLibrary.simpleMessage("热门优惠表现"),
-    "totalClicks": m21,
+    "totalClicks": m34,
     "totalEvents": MessageLookupByLibrary.simpleMessage("总事件数"),
     "totalMenuViews": MessageLookupByLibrary.simpleMessage("菜单总浏览量"),
     "totalMenuVisits": MessageLookupByLibrary.simpleMessage("菜单总访问量"),
@@ -820,6 +947,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "点击铅笔图标更新您的标志",
     ),
     "updateNow": MessageLookupByLibrary.simpleMessage("立即更新"),
+    "updatePaymentMethod": MessageLookupByLibrary.simpleMessage("更新付款方式"),
     "updating": MessageLookupByLibrary.simpleMessage("更新中..."),
     "uploadBannerImage": MessageLookupByLibrary.simpleMessage("上传横幅图片"),
     "uploadCategoryImage": MessageLookupByLibrary.simpleMessage("上传分类图片"),
@@ -839,10 +967,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "verify": MessageLookupByLibrary.simpleMessage("验证"),
     "verifyEmail": MessageLookupByLibrary.simpleMessage("验证电子邮箱"),
-    "version": m22,
+    "version": m35,
     "versionLoading": MessageLookupByLibrary.simpleMessage("RestoQR加载中..."),
-    "viewsShortLabel": m23,
-    "visibleOfTotal": m24,
+    "viewPlans": MessageLookupByLibrary.simpleMessage("查看方案"),
+    "viewsShortLabel": m36,
+    "visibleOfTotal": m37,
     "visibleToCustomers": MessageLookupByLibrary.simpleMessage("对顾客可见"),
     "visibleToCustomersDescription": MessageLookupByLibrary.simpleMessage(
       "立即发布到您的数字菜单",

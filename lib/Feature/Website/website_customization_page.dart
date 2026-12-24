@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_model.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_theme.dart';
@@ -41,6 +42,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
         name: l10n.promotionalBanners,
         description: l10n.managePromotionalBanners,
         image: Assets.imagesPromotionSpeaker,
+        requiredFeature: AppFeature.promotionalBanners,
         preview: BlocProvider(
           create: (context) => BannerCubit(
             menuID: context.read<LoginCubit>().state.user.menuId!,
@@ -54,6 +56,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
         name: l10n.brandPrimaryColor,
         description: l10n.customizeBrandPrimaryColor,
         image: Assets.imagesPrimaryColor,
+        requiredFeature: AppFeature.websiteTheme,
         preview: PrimaryColorPreview(),
       ),
 
@@ -61,6 +64,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
         name: l10n.backgroundColor,
         description: l10n.customizeWebsiteBackground,
         image: Assets.imagesColorPalette,
+        requiredFeature: AppFeature.websiteTheme,
         preview: BackgroundColorPreview(),
       ),
 
@@ -69,6 +73,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
         description: l10n.customizeWebsiteFont,
         image: Assets.imagesFontSize,
         color: AppTheme().primaryText(context),
+        requiredFeature: AppFeature.websiteTheme,
         preview: FontStylePreview(),
       ),
 
@@ -77,6 +82,7 @@ class _WebsiteCustomizationPageState extends State<WebsiteCustomizationPage> {
         description: l10n.customizeCardRadius,
         image: Assets.imagesBorderRadius,
         color: AppTheme().primaryText(context),
+        requiredFeature: AppFeature.websiteTheme,
         preview: CardRadiusPreview(),
       ),
     ];

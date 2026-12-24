@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:resto_qr/Core/Cubit/app_cubit.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_cubit.dart';
 import 'package:resto_qr/Core/Models/app_settings.dart';
 import 'package:resto_qr/Core/Utils/navigation.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
@@ -11,6 +12,7 @@ import 'package:resto_qr/Feature/Settings/Views/notification_settings_view.dart'
 import 'package:resto_qr/Feature/Settings/Widgets/dark_mode_toggle.dart';
 import 'package:resto_qr/Feature/Settings/Widgets/profile_settings.dart';
 import 'package:resto_qr/Feature/Settings/Widgets/setting_option_tile.dart';
+import 'package:resto_qr/Feature/Subscription/Views/subscriptions_view.dart';
 
 class AccountSettingOptions extends StatelessWidget {
   const AccountSettingOptions({super.key});
@@ -32,6 +34,23 @@ class AccountSettingOptions extends StatelessWidget {
                   create: (context) => ProfileCubit(),
                   child: ProfileSettings(),
                 ),
+              );
+            },
+          ),
+        ),
+
+        const SliverSizedBox(height: 16),
+
+        SliverToBoxAdapter(
+          child: BlocBuilder<EntitlementCubit, EntitlementState>(
+            builder: (context, entState) {
+              return SettingOptionTile(
+                title: l10n.subscriptions,
+                icon: Icons.workspace_premium_rounded,
+                subtitle: entState.entitlement.statusSubtitle(context),
+                onTap: () {
+                  Navigation().push(context, const SubscriptionsView());
+                },
               );
             },
           ),

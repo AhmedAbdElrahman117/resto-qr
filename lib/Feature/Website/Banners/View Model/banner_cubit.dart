@@ -11,6 +11,8 @@ class BannerCubit extends Cubit<BannerState> with SafeCubit {
 
   final BannerRepo _repo = BannerRepo();
 
+  int activeCount = 0;
+
   StreamSubscription? _bannersSubscription;
 
   BannerCubit({required this.menuID}) : super(BannerInitialState()) {
@@ -23,9 +25,17 @@ class BannerCubit extends Cubit<BannerState> with SafeCubit {
     await _bannersSubscription?.cancel();
 
     _bannersSubscription = _repo.stream.listen(
-      (banners) => banners.isEmpty
-          ? safeEmit(BannerEmptyState())
-          : safeEmit(BannerLoadedState(banners: banners)),
+      (banners) {
+        final now = DateTime.now();
+        activeCount = banners
+            .where((b) => b.expiresAt == null || b.expiresAt!.isAfter(now))
+            .length;
+        if (banners.isEmpty) {
+          safeEmit(BannerEmptyState());
+        } else {
+          safeEmit(BannerLoadedState(banners: banners));
+        }
+      },
 
       onError: (error, stackTrace) => safeEmit(
         BannerErrorState(

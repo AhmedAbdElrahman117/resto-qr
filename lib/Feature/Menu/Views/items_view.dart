@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_model.dart';
+import 'package:resto_qr/Core/Entitlement/feature_gate.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
@@ -218,13 +220,22 @@ class ItemsView extends StatelessWidget {
 
   Widget addItemButton(BuildContext context) {
     return FloatingActionButton(
-      onPressed: () => Navigation().push(
-        context,
-        BlocProvider.value(
-          value: context.read<ItemCubit>(),
-          child: AddItemView(),
-        ),
-      ),
+      onPressed: () {
+        final cubit = context.read<ItemCubit>();
+        if (!context.guardLimit(
+          PlanLimitKey.maxItems,
+          currentCount: cubit.currentCount,
+        )) {
+          return;
+        }
+        Navigation().push(
+          context,
+          BlocProvider.value(
+            value: cubit,
+            child: AddItemView(),
+          ),
+        );
+      },
       backgroundColor: AppConstants().neonBlue,
       shape: const CircleBorder(),
       child: const Icon(Icons.add, color: Colors.white),

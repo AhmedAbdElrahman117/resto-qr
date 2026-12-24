@@ -13,7 +13,11 @@ class InfoBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       tileColor: AppTheme().fillColor(context),
-      contentPadding: Responsive.listTilePadding(context),
+      contentPadding: Responsive.listTilePadding(
+        context,
+        horizontal: 12,
+        vertical: 0,
+      ),
       shape: RoundedRectangleBorder(
         borderRadius: .circular(Responsive.tileRadius(context)),
         side: BorderSide(

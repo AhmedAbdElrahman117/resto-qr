@@ -22,6 +22,7 @@ part 'app_database.g.dart';
     CachedOffers,
     CachedBanners,
     CachedComments,
+    CachedEntitlements,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -41,7 +42,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -49,6 +50,9 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: (m, from, to) async {
       if (from < 2) {
         await m.createTable(cachedComments);
+      }
+      if (from < 3) {
+        await m.createTable(cachedEntitlements);
       }
     },
     beforeOpen: (details) async {
@@ -676,6 +680,46 @@ class AppDatabase extends _$AppDatabase {
   }
 
   // ---------------------------------------------------------------------------
+  // Entitlement Cache
+  // ---------------------------------------------------------------------------
+
+  Future<CachedEntitlementRow?> getCachedEntitlementRow(String userId) {
+    return (select(
+      cachedEntitlements,
+    )..where((t) => t.userId.equals(userId))).getSingleOrNull();
+  }
+
+  Future<void> upsertEntitlement({
+    required String userId,
+    required String entitlementJson,
+    required DateTime fetchedAt,
+  }) async {
+    await transaction(() async {
+      await into(cachedEntitlements).insertOnConflictUpdate(
+        CachedEntitlementsCompanion(
+          userId: Value(userId),
+          entitlementJson: Value(entitlementJson),
+          fetchedAt: Value(fetchedAt.toUtc()),
+        ),
+      );
+      await markCacheValid(
+        key: CacheKeys.entitlement(userId),
+        entityType: CacheEntity.entitlement,
+        scopeId: userId,
+      );
+    });
+  }
+
+  Future<void> clearEntitlement(String userId) async {
+    await transaction(() async {
+      await (delete(
+        cachedEntitlements,
+      )..where((t) => t.userId.equals(userId))).go();
+      await invalidateKey(CacheKeys.entitlement(userId));
+    });
+  }
+
+  // ---------------------------------------------------------------------------
   // Full Wipe (Logout / Account Switch)
   // ---------------------------------------------------------------------------
 
@@ -688,6 +732,7 @@ class AppDatabase extends _$AppDatabase {
       await delete(cachedOffers).go();
       await delete(cachedBanners).go();
       await delete(cachedComments).go();
+      await delete(cachedEntitlements).go();
     });
 
     // Physically purge deleted rows from the SQLite file on disk.

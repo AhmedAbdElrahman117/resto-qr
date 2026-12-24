@@ -18,30 +18,31 @@ class LanguageOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final flagSize = Responsive.w(context, 38, min: 30, max: 44);
+    final flagSize = Responsive.w(context, 32, min: 22, max: 36);
+    bool isSelect = isSelected();
+
     return RadioListTile(
       value: language.code,
-      contentPadding: Responsive.listTilePadding(context),
       title: Text(language.name, style: AppText().bold16(context)),
       subtitle: Text(
-        isSelected()
+        isSelect
             ? AppLocalization.of(context).currentSelection
             : AppLocalization.of(context).language,
         style: AppText()
             .caption(context)
             .copyWith(
-              color: isSelected() ? AppConstants().neonBlue : null,
+              color: isSelect ? AppConstants().neonBlue : null,
             ),
       ),
       secondary: Image.asset(language.flag, width: flagSize, height: flagSize),
       tileColor: AppTheme().fillColor(context),
-      selected: isSelected(),
+      selected: isSelect,
       selectedTileColor: AppConstants().neonBlue.withValues(alpha: 0.1),
       activeColor: AppConstants().neonBlue,
       shape: RoundedRectangleBorder(
         borderRadius: .circular(Responsive.tileRadius(context)),
         side: BorderSide(
-          color: isSelected()
+          color: isSelect
               ? AppConstants().neonBlue
               : AppTheme().borderColor(context),
           width: 2,

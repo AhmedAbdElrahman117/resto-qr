@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:material_ui/material_ui.dart';
 
 import 'intl/messages_all.dart';
 
@@ -4710,6 +4710,616 @@ class S {
     return Intl.message(
       'We are currently upgrading the app to bring you a faster and smoother experience. Thanks for your patience—we will be back up and running very soon!',
       name: 'appUnderMaintenanceDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pro`
+  String get planBadgePro {
+    return Intl.message('Pro', name: 'planBadgePro', desc: '', args: []);
+  }
+
+  /// `Pro Trial`
+  String get planBadgeProTrial {
+    return Intl.message(
+      'Pro Trial',
+      name: 'planBadgeProTrial',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free Launch Access`
+  String get planBadgeFreeLaunch {
+    return Intl.message(
+      'Free Launch Access',
+      name: 'planBadgeFreeLaunch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment Issue`
+  String get planBadgePaymentIssue {
+    return Intl.message(
+      'Payment Issue',
+      name: 'planBadgePaymentIssue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Expired`
+  String get planBadgeExpired {
+    return Intl.message(
+      'Expired',
+      name: 'planBadgeExpired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free Plan`
+  String get planBadgeFree {
+    return Intl.message('Free Plan', name: 'planBadgeFree', desc: '', args: []);
+  }
+
+  /// `Renews on {date}`
+  String subscriptionRenewsOn(Object date) {
+    return Intl.message(
+      'Renews on $date',
+      name: 'subscriptionRenewsOn',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Expires on {date}`
+  String subscriptionExpiresOn(Object date) {
+    return Intl.message(
+      'Expires on $date',
+      name: 'subscriptionExpiresOn',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Trial ends on {date}`
+  String subscriptionTrialEndsOn(Object date) {
+    return Intl.message(
+      'Trial ends on $date',
+      name: 'subscriptionTrialEndsOn',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Expired on {date}`
+  String subscriptionExpiredOn(Object date) {
+    return Intl.message(
+      'Expired on $date',
+      name: 'subscriptionExpiredOn',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Free Pro access until {date}`
+  String subscriptionFreePromoUntil(Object date) {
+    return Intl.message(
+      'Free Pro access until $date',
+      name: 'subscriptionFreePromoUntil',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Free Pro access active`
+  String get subscriptionFreePromoActive {
+    return Intl.message(
+      'Free Pro access active',
+      name: 'subscriptionFreePromoActive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upgrade to Pro`
+  String get subscriptionUpgradeToPro {
+    return Intl.message(
+      'Upgrade to Pro',
+      name: 'subscriptionUpgradeToPro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment issue — update required`
+  String get subscriptionPaymentOnHoldShort {
+    return Intl.message(
+      'Payment issue — update required',
+      name: 'subscriptionPaymentOnHoldShort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscriptions`
+  String get subscriptions {
+    return Intl.message(
+      'Subscriptions',
+      name: 'subscriptions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Current Plan`
+  String get currentPlan {
+    return Intl.message(
+      'Current Plan',
+      name: 'currentPlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Available Plans`
+  String get availablePlans {
+    return Intl.message(
+      'Available Plans',
+      name: 'availablePlans',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlock all RestoQR Pro tools for your restaurant`
+  String get choosePlanDescription {
+    return Intl.message(
+      'Unlock all RestoQR Pro tools for your restaurant',
+      name: 'choosePlanDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage in Google Play`
+  String get manageInGooglePlay {
+    return Intl.message(
+      'Manage in Google Play',
+      name: 'manageInGooglePlay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore Purchases`
+  String get restorePurchases {
+    return Intl.message(
+      'Restore Purchases',
+      name: 'restorePurchases',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Purchases restored`
+  String get restorePurchasesSuccess {
+    return Intl.message(
+      'Purchases restored',
+      name: 'restorePurchasesSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No active subscriptions found on this Google Play account`
+  String get restorePurchasesEmpty {
+    return Intl.message(
+      'No active subscriptions found on this Google Play account',
+      name: 'restorePurchasesEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscribe`
+  String get subscribeNow {
+    return Intl.message('Subscribe', name: 'subscribeNow', desc: '', args: []);
+  }
+
+  /// `Switch Plan`
+  String get switchPlan {
+    return Intl.message('Switch Plan', name: 'switchPlan', desc: '', args: []);
+  }
+
+  /// `Current`
+  String get currentPlanBadge {
+    return Intl.message(
+      'Current',
+      name: 'currentPlanBadge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Best Value`
+  String get bestValue {
+    return Intl.message('Best Value', name: 'bestValue', desc: '', args: []);
+  }
+
+  /// `Includes free trial`
+  String get freeTrialAvailable {
+    return Intl.message(
+      'Includes free trial',
+      name: 'freeTrialAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No subscription plans are currently available.`
+  String get noPlansAvailable {
+    return Intl.message(
+      'No subscription plans are currently available.',
+      name: 'noPlansAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscription Activated`
+  String get subscriptionActivatedTitle {
+    return Intl.message(
+      'Subscription Activated',
+      name: 'subscriptionActivatedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your RestoQR Pro features are now unlocked!`
+  String get subscriptionActivatedDescription {
+    return Intl.message(
+      'Your RestoQR Pro features are now unlocked!',
+      name: 'subscriptionActivatedDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment Pending`
+  String get paymentPendingTitle {
+    return Intl.message(
+      'Payment Pending',
+      name: 'paymentPendingTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your payment is being processed by Google Play. Access will unlock automatically once confirmed.`
+  String get paymentPendingDescription {
+    return Intl.message(
+      'Your payment is being processed by Google Play. Access will unlock automatically once confirmed.',
+      name: 'paymentPendingDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Action Needed: Payment Issue`
+  String get paymentIssueBannerTitle {
+    return Intl.message(
+      'Action Needed: Payment Issue',
+      name: 'paymentIssueBannerTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We couldn't process your renewal. Update your payment method in Google Play to keep your Pro features.`
+  String get paymentIssueBannerGrace {
+    return Intl.message(
+      'We couldn\'t process your renewal. Update your payment method in Google Play to keep your Pro features.',
+      name: 'paymentIssueBannerGrace',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your subscription is on hold due to a payment issue. Update your payment method in Google Play to restore Pro access.`
+  String get paymentIssueBannerHold {
+    return Intl.message(
+      'Your subscription is on hold due to a payment issue. Update your payment method in Google Play to restore Pro access.',
+      name: 'paymentIssueBannerHold',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All Pro features are free during our launch period until {date}!`
+  String freePromoBannerMessage(Object date) {
+    return Intl.message(
+      'All Pro features are free during our launch period until $date!',
+      name: 'freePromoBannerMessage',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `{feature} is a Pro Feature`
+  String featureLockedTitle(Object feature) {
+    return Intl.message(
+      '$feature is a Pro Feature',
+      name: 'featureLockedTitle',
+      desc: '',
+      args: [feature],
+    );
+  }
+
+  /// `Subscribe to RestoQR Pro to unlock {feature} and grow your restaurant.`
+  String featureLockedNotSubscribed(Object feature) {
+    return Intl.message(
+      'Subscribe to RestoQR Pro to unlock $feature and grow your restaurant.',
+      name: 'featureLockedNotSubscribed',
+      desc: '',
+      args: [feature],
+    );
+  }
+
+  /// `Your Pro subscription expired on {date}. Renew your plan to unlock {feature} again.`
+  String featureLockedExpiredWithDate(Object date, Object feature) {
+    return Intl.message(
+      'Your Pro subscription expired on $date. Renew your plan to unlock $feature again.',
+      name: 'featureLockedExpiredWithDate',
+      desc: '',
+      args: [date, feature],
+    );
+  }
+
+  /// `Your Pro subscription has expired. Renew your plan to unlock {feature} again.`
+  String featureLockedExpired(Object feature) {
+    return Intl.message(
+      'Your Pro subscription has expired. Renew your plan to unlock $feature again.',
+      name: 'featureLockedExpired',
+      desc: '',
+      args: [feature],
+    );
+  }
+
+  /// `Your subscription is on hold due to a failed payment. Update your payment method in Google Play or renew to restore {feature}.`
+  String featureLockedOnHold(Object feature) {
+    return Intl.message(
+      'Your subscription is on hold due to a failed payment. Update your payment method in Google Play or renew to restore $feature.',
+      name: 'featureLockedOnHold',
+      desc: '',
+      args: [feature],
+    );
+  }
+
+  /// `You have reached the Free plan limit ({limit}) for {feature}. Upgrade to Pro for higher limits.`
+  String featureLockedLimitReached(Object limit, Object feature) {
+    return Intl.message(
+      'You have reached the Free plan limit ($limit) for $feature. Upgrade to Pro for higher limits.',
+      name: 'featureLockedLimitReached',
+      desc: '',
+      args: [limit, feature],
+    );
+  }
+
+  /// `Your Pro subscription expired on {date} and your restaurant exceeds the Free limit ({limit}). Renew to add more {feature}.`
+  String featureLockedLimitExpired(Object date, Object limit, Object feature) {
+    return Intl.message(
+      'Your Pro subscription expired on $date and your restaurant exceeds the Free limit ($limit). Renew to add more $feature.',
+      name: 'featureLockedLimitExpired',
+      desc: '',
+      args: [date, limit, feature],
+    );
+  }
+
+  /// `Not Now`
+  String get notNow {
+    return Intl.message('Not Now', name: 'notNow', desc: '', args: []);
+  }
+
+  /// `View Plans`
+  String get viewPlans {
+    return Intl.message('View Plans', name: 'viewPlans', desc: '', args: []);
+  }
+
+  /// `Renew Plan`
+  String get renewPlan {
+    return Intl.message('Renew Plan', name: 'renewPlan', desc: '', args: []);
+  }
+
+  /// `Update Payment Method`
+  String get updatePaymentMethod {
+    return Intl.message(
+      'Update Payment Method',
+      name: 'updatePaymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Full Analytics & Filters`
+  String get featureAnalyticsDetails {
+    return Intl.message(
+      'Full Analytics & Filters',
+      name: 'featureAnalyticsDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Customer Reviews`
+  String get featureCustomerReviews {
+    return Intl.message(
+      'Customer Reviews',
+      name: 'featureCustomerReviews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Website Theme Customization`
+  String get featureWebsiteTheme {
+    return Intl.message(
+      'Website Theme Customization',
+      name: 'featureWebsiteTheme',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Promotional Banners`
+  String get featurePromotionalBanners {
+    return Intl.message(
+      'Promotional Banners',
+      name: 'featurePromotionalBanners',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bundle Offers`
+  String get featureBundleOffers {
+    return Intl.message(
+      'Bundle Offers',
+      name: 'featureBundleOffers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Item Discounts`
+  String get featureItemDiscounts {
+    return Intl.message(
+      'Item Discounts',
+      name: 'featureItemDiscounts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `QR Print & PDF Export`
+  String get featureQrPrintPdf {
+    return Intl.message(
+      'QR Print & PDF Export',
+      name: 'featureQrPrintPdf',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Menu Categories`
+  String get featureMenuCategories {
+    return Intl.message(
+      'Menu Categories',
+      name: 'featureMenuCategories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Menu Items`
+  String get featureMenuItems {
+    return Intl.message(
+      'Menu Items',
+      name: 'featureMenuItems',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Google Play Billing is unavailable on this device right now.`
+  String get billingUnavailable {
+    return Intl.message(
+      'Google Play Billing is unavailable on this device right now.',
+      name: 'billingUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Purchase was canceled.`
+  String get purchaseCanceled {
+    return Intl.message(
+      'Purchase was canceled.',
+      name: 'purchaseCanceled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We couldn't verify your purchase right now. Please try again in a moment.`
+  String get purchaseVerificationFailed {
+    return Intl.message(
+      'We couldn\'t verify your purchase right now. Please try again in a moment.',
+      name: 'purchaseVerificationFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This Google Play subscription is already linked to another RestoQR account.`
+  String get ownedByOtherAccount {
+    return Intl.message(
+      'This Google Play subscription is already linked to another RestoQR account.',
+      name: 'ownedByOtherAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This subscription belongs to a different account.`
+  String get tokenAccountMismatch {
+    return Intl.message(
+      'This subscription belongs to a different account.',
+      name: 'tokenAccountMismatch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have reached your current plan's limit. Upgrade to Pro to add more.`
+  String get planLimitReachedError {
+    return Intl.message(
+      'You have reached your current plan\'s limit. Upgrade to Pro to add more.',
+      name: 'planLimitReachedError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This feature requires an active RestoQR Pro subscription.`
+  String get featureLockedError {
+    return Intl.message(
+      'This feature requires an active RestoQR Pro subscription.',
+      name: 'featureLockedError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please reconnect to the internet to verify your Pro subscription before making this change.`
+  String get offlineProMutationBlocked {
+    return Intl.message(
+      'Please reconnect to the internet to verify your Pro subscription before making this change.',
+      name: 'offlineProMutationBlocked',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Billing Error`
+  String get billingError {
+    return Intl.message(
+      'Billing Error',
+      name: 'billingError',
       desc: '',
       args: [],
     );

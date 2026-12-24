@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:resto_qr/Core/Cubit/app_cubit.dart';
 import 'package:resto_qr/Core/Database/cache_manager.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_cubit.dart';
 import 'package:resto_qr/Core/Models/app_settings.dart';
 import 'package:resto_qr/Core/Services/gallery_service.dart';
 import 'package:resto_qr/Core/Utils/app_directory.dart';
@@ -16,6 +17,8 @@ import 'package:resto_qr/Core/Views/maintenance_view.dart';
 import 'package:resto_qr/Core/Widgets/bloc_widget.dart';
 import 'package:resto_qr/Feature/Auth/View%20Model/Login%20Cubit/login_cubit.dart';
 import 'package:resto_qr/Feature/Splash/splash_view.dart';
+import 'package:resto_qr/Feature/Subscription/Service/billing_service.dart';
+import 'package:resto_qr/Feature/Subscription/View%20Model/subscription_cubit.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:toastification/toastification.dart';
@@ -37,6 +40,8 @@ void main() async {
 
   CacheManager().bindAuthStateListener();
 
+  await BillingService().init();
+
   ErrorWidget.builder = (FlutterErrorDetails details) {
     Sentry.captureException(
       details.exception,
@@ -46,14 +51,19 @@ void main() async {
   };
 
   await SentryFlutter.init(
-    (options) {
-      options.dsn = 'https://b1984bd2e68483011d1f6c05af5e6a9f@o4511569129963520.ingest.de.sentry.io/4511569201659984';
-    },
+    (options) => options.dsn = 'https://b1984bd2e68483011d1f6c05af5e6a9f@o4511569129963520.ingest.de.sentry.io/4511569201659984',
     appRunner: () => runApp(
       MultiBlocProvider(
         providers: [
           BlocProvider(create: (context) => AppCubit(), lazy: false),
           BlocProvider(create: (context) => LoginCubit(), lazy: false),
+          BlocProvider(create: (context) => EntitlementCubit(), lazy: false),
+          BlocProvider(
+            create: (context) => SubscriptionCubit(
+              entitlementCubit: context.read<EntitlementCubit>(),
+            ),
+            lazy: false,
+          ),
         ],
         child: DefaultAssetBundle(
           bundle: SentryAssetBundle(),
@@ -72,8 +82,32 @@ Future<void> initHydratedCubit() async {
   );
 }
 
-class RestoQR extends StatelessWidget {
+class RestoQR extends StatefulWidget {
   const RestoQR({super.key});
+
+  @override
+  State<RestoQR> createState() => _RestoQRState();
+}
+
+class _RestoQRState extends State<RestoQR> {
+  late final AppLifecycleListener _lifecycleListener;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycleListener = AppLifecycleListener(
+      onResume: () {
+        if (!mounted) return;
+        context.read<EntitlementCubit>().refresh();
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycleListener.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

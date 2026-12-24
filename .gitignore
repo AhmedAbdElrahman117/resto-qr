@@ -13,6 +13,7 @@ sentry-wizard.exe
 .swiftpm/
 migrate_working_dir/
 .resto_qr_web/
+supabase/
 
 # IntelliJ related
 *.iml

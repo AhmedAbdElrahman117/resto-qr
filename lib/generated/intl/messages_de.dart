@@ -45,31 +45,64 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m11(count) => "${count} Fav.";
 
-  static String m12(count) => "Vor ${count} Std.";
+  static String m12(feature) =>
+      "Ihr Pro-Abonnement ist abgelaufen. Verlängern Sie Ihren Plan, um ${feature} wieder zu nutzen.";
 
-  static String m13(count) => "${count} Artikel";
+  static String m13(date, feature) =>
+      "Ihr Pro-Abonnement ist am ${date} abgelaufen. Verlängern Sie Ihren Plan, um ${feature} wieder zu nutzen.";
 
-  static String m14(index) => "Zutat ${index}";
+  static String m14(date, limit, feature) =>
+      "Ihr Pro-Abonnement ist am ${date} abgelaufen und Ihr Restaurant überschreitet das kostenlose Limit (${limit}). Verlängern Sie, um mehr ${feature} hinzuzufügen.";
 
-  static String m15(count) => "${count} Zutaten";
+  static String m15(limit, feature) =>
+      "Sie haben das kostenlose Limit (${limit}) für ${feature} erreicht. Upgraden Sie auf Pro für höhere Limits.";
 
-  static String m16(count) => "${count} Klicks";
+  static String m16(feature) =>
+      "Abonnieren Sie RestoQR Pro, um ${feature} freizuschalten und Ihr Restaurant auszubauen.";
 
-  static String m17(count) => "${count} Aufrufe";
+  static String m17(feature) =>
+      "Ihr Abonnement ist wegen einer fehlgeschlagenen Zahlung pausiert. Aktualisieren Sie Ihre Zahlungsmethode in Google Play oder verlängern Sie, um ${feature} wiederherzustellen.";
 
-  static String m18(count) => "${count} Artikel";
+  static String m18(feature) => "${feature} ist eine Pro-Funktion";
 
-  static String m19(count) => "Vor ${count} Min.";
+  static String m19(date) =>
+      "Alle Pro-Funktionen sind während unserer Startphase bis zum ${date} kostenlos!";
 
-  static String m20(max) => "von ${max}";
+  static String m20(count) => "Vor ${count} Std.";
 
-  static String m21(count) => "${count} Klicks insgesamt";
+  static String m21(count) => "${count} Artikel";
 
-  static String m22(version) => "RestoQR ${version}";
+  static String m22(index) => "Zutat ${index}";
 
-  static String m23(count) => "${count} Aufrufe";
+  static String m23(count) => "${count} Zutaten";
 
-  static String m24(visible, total) => "${visible} sichtbar von ${total}";
+  static String m24(count) => "${count} Klicks";
+
+  static String m25(count) => "${count} Aufrufe";
+
+  static String m26(count) => "${count} Artikel";
+
+  static String m27(count) => "Vor ${count} Min.";
+
+  static String m28(max) => "von ${max}";
+
+  static String m29(date) => "Abgelaufen am ${date}";
+
+  static String m30(date) => "Läuft ab am ${date}";
+
+  static String m31(date) => "Kostenloser Pro-Zugang bis ${date}";
+
+  static String m32(date) => "Verlängert sich am ${date}";
+
+  static String m33(date) => "Testphase endet am ${date}";
+
+  static String m34(count) => "${count} Klicks insgesamt";
+
+  static String m35(version) => "RestoQR ${version}";
+
+  static String m36(count) => "${count} Aufrufe";
+
+  static String m37(visible, total) => "${visible} sichtbar von ${total}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -181,6 +214,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Authentifizierungsfehler",
     ),
     "availability": MessageLookupByLibrary.simpleMessage("Verfügbarkeit"),
+    "availablePlans": MessageLookupByLibrary.simpleMessage("Verfügbare Pläne"),
     "backgroundColor": MessageLookupByLibrary.simpleMessage("Hintergrundfarbe"),
     "backgroundColorPreview": MessageLookupByLibrary.simpleMessage(
       "Vorschau der Hintergrundfarbe",
@@ -220,6 +254,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ihr Banner wurde erfolgreich aktualisiert.",
     ),
     "basedOnReviews": m2,
+    "bestValue": MessageLookupByLibrary.simpleMessage("Bester Wert"),
+    "billingError": MessageLookupByLibrary.simpleMessage("Abrechnungsfehler"),
+    "billingUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Google Play Billing ist auf diesem Gerät derzeit nicht verfügbar.",
+    ),
     "brandPrimaryColor": MessageLookupByLibrary.simpleMessage(
       "Primärfarbe der Marke",
     ),
@@ -321,6 +360,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseBackgroundColor": MessageLookupByLibrary.simpleMessage(
       "Wählen Sie die Hintergrundfarbe für Ihre Website-Seiten",
     ),
+    "choosePlanDescription": MessageLookupByLibrary.simpleMessage(
+      "Schalten Sie alle RestoQR Pro-Funktionen für Ihr Restaurant frei",
+    ),
     "choosePrimaryColor": MessageLookupByLibrary.simpleMessage(
       "Wählen Sie die Primärfarbe Ihrer Marke",
     ),
@@ -353,6 +395,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "currentLocation": MessageLookupByLibrary.simpleMessage(
       "Aktueller Standort",
     ),
+    "currentPlan": MessageLookupByLibrary.simpleMessage("Aktueller Plan"),
+    "currentPlanBadge": MessageLookupByLibrary.simpleMessage("Aktuell"),
     "currentPrice": m5,
     "currentSelection": MessageLookupByLibrary.simpleMessage(
       "Aktuelle Auswahl",
@@ -544,6 +588,41 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "favoritesCount": MessageLookupByLibrary.simpleMessage("Favoriten"),
     "favoritesShortLabel": m11,
+    "featureAnalyticsDetails": MessageLookupByLibrary.simpleMessage(
+      "Vollständige Analysen & Filter",
+    ),
+    "featureBundleOffers": MessageLookupByLibrary.simpleMessage(
+      "Paketangebote",
+    ),
+    "featureCustomerReviews": MessageLookupByLibrary.simpleMessage(
+      "Kundenbewertungen",
+    ),
+    "featureItemDiscounts": MessageLookupByLibrary.simpleMessage(
+      "Artikelrabatte",
+    ),
+    "featureLockedError": MessageLookupByLibrary.simpleMessage(
+      "Diese Funktion erfordert ein aktives RestoQR Pro-Abonnement.",
+    ),
+    "featureLockedExpired": m12,
+    "featureLockedExpiredWithDate": m13,
+    "featureLockedLimitExpired": m14,
+    "featureLockedLimitReached": m15,
+    "featureLockedNotSubscribed": m16,
+    "featureLockedOnHold": m17,
+    "featureLockedTitle": m18,
+    "featureMenuCategories": MessageLookupByLibrary.simpleMessage(
+      "Menükategorien",
+    ),
+    "featureMenuItems": MessageLookupByLibrary.simpleMessage("Menüartikel"),
+    "featurePromotionalBanners": MessageLookupByLibrary.simpleMessage(
+      "Werbebanner",
+    ),
+    "featureQrPrintPdf": MessageLookupByLibrary.simpleMessage(
+      "QR-Druck & PDF-Export",
+    ),
+    "featureWebsiteTheme": MessageLookupByLibrary.simpleMessage(
+      "Website-Design-Anpassung",
+    ),
     "fileNotFound": MessageLookupByLibrary.simpleMessage(
       "Die angeforderte Datei wurde nicht gefunden.",
     ),
@@ -575,6 +654,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "forgotPasswordTitle": MessageLookupByLibrary.simpleMessage(
       "Passwort vergessen",
     ),
+    "freePromoBannerMessage": m19,
+    "freeTrialAvailable": MessageLookupByLibrary.simpleMessage(
+      "Inklusive kostenloser Testphase",
+    ),
     "generateQrCodes": MessageLookupByLibrary.simpleMessage(
       "QR-Codes erstellen",
     ),
@@ -589,7 +672,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "hidden": MessageLookupByLibrary.simpleMessage("Ausgeblendet"),
     "home": MessageLookupByLibrary.simpleMessage("Startseite"),
-    "hoursAgo": m12,
+    "hoursAgo": m20,
     "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
       "Das ausgewählte Bild konnte nicht verarbeitet werden. Bitte versuchen Sie ein anderes Foto.",
     ),
@@ -602,15 +685,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "incorrectCredentials": MessageLookupByLibrary.simpleMessage(
       "Falsche E-Mail-Adresse oder falsches Passwort. Bitte versuchen Sie es erneut.",
     ),
-    "ingredientCount": m13,
+    "ingredientCount": m21,
     "ingredientHint": MessageLookupByLibrary.simpleMessage(
       "z. B. Hähnchen, Reis, Gemüse",
     ),
-    "ingredientLabel": m14,
+    "ingredientLabel": m22,
     "ingredientPerLine": MessageLookupByLibrary.simpleMessage(
       "Eine Zutat pro Zeile für übersichtliche Menüs.",
     ),
-    "ingredientsCount": m15,
+    "ingredientsCount": m23,
     "ingredientsDescription": MessageLookupByLibrary.simpleMessage(
       "Listen Sie die wichtigsten Zutaten auf, damit Kunden Ernährungswünsche oder Allergien berücksichtigen können",
     ),
@@ -623,7 +706,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "insufficientFunds": MessageLookupByLibrary.simpleMessage(
       "Ihr Guthaben reicht für diese Aktion nicht aus.",
     ),
-    "interactionsLabel": m16,
+    "interactionsLabel": m24,
     "invalidEmail": MessageLookupByLibrary.simpleMessage(
       "Ungültige E-Mail-Adresse",
     ),
@@ -659,7 +742,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Der Artikel wurde erfolgreich in Ihrem Menü aktualisiert.",
     ),
     "itemViews": MessageLookupByLibrary.simpleMessage("Artikelaufrufe"),
-    "itemViewsCount": m17,
+    "itemViewsCount": m25,
     "itemVisibilityDescription": MessageLookupByLibrary.simpleMessage(
       "Steuern Sie, ob dieser Artikel für Kunden sichtbar ist",
     ),
@@ -667,7 +750,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Artikel für Kunden sichtbar",
     ),
     "items": MessageLookupByLibrary.simpleMessage("Artikel"),
-    "itemsCount": m18,
+    "itemsCount": m26,
     "justNow": MessageLookupByLibrary.simpleMessage("Gerade eben"),
     "language": MessageLookupByLibrary.simpleMessage("Sprache"),
     "last30Days": MessageLookupByLibrary.simpleMessage("30 Tage"),
@@ -688,6 +771,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "logoRequired": MessageLookupByLibrary.simpleMessage("Logo erforderlich"),
     "makeBannerLive": MessageLookupByLibrary.simpleMessage(
       "Banner jetzt veröffentlichen?",
+    ),
+    "manageInGooglePlay": MessageLookupByLibrary.simpleMessage(
+      "In Google Play verwalten",
     ),
     "manageItem": MessageLookupByLibrary.simpleMessage("Artikel verwalten"),
     "manageMultipleBranches": MessageLookupByLibrary.simpleMessage(
@@ -719,7 +805,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Menü-URL in die Zwischenablage kopiert",
     ),
     "menuVisits": MessageLookupByLibrary.simpleMessage("Menübesuche"),
-    "minutesAgo": m19,
+    "minutesAgo": m27,
     "missingRelatedData": MessageLookupByLibrary.simpleMessage(
       "Der Vorgang ist fehlgeschlagen, weil erforderliche Daten fehlen.",
     ),
@@ -777,6 +863,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Keine Artikel zum Anzeigen vorhanden.",
     ),
     "noOffersYet": MessageLookupByLibrary.simpleMessage("Noch keine Angebote"),
+    "noPlansAvailable": MessageLookupByLibrary.simpleMessage(
+      "Derzeit sind keine Abonnementpläne verfügbar.",
+    ),
     "noRedirect": MessageLookupByLibrary.simpleMessage("Keine Weiterleitung"),
     "noRedirectLink": MessageLookupByLibrary.simpleMessage(
       "Kein Weiterleitungslink",
@@ -787,6 +876,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noReviewsYet": MessageLookupByLibrary.simpleMessage(
       "Noch keine Bewertungen",
     ),
+    "notNow": MessageLookupByLibrary.simpleMessage("Nicht jetzt"),
     "notificationSettings": MessageLookupByLibrary.simpleMessage(
       "Benachrichtigungseinstellungen",
     ),
@@ -828,6 +918,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "offerViewsLabel": MessageLookupByLibrary.simpleMessage("Angebotsaufrufe"),
     "offers": MessageLookupByLibrary.simpleMessage("Angebote"),
+    "offlineProMutationBlocked": MessageLookupByLibrary.simpleMessage(
+      "Bitte verbinden Sie sich wieder mit dem Internet, um Ihr Pro-Abonnement vor dieser Änderung zu bestätigen.",
+    ),
     "open": MessageLookupByLibrary.simpleMessage("Öffnen"),
     "openQrCodeInBrowserError": MessageLookupByLibrary.simpleMessage(
       "Beim Versuch, den QR-Code im Browser zu öffnen, ist ein Fehler aufgetreten.",
@@ -855,7 +948,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
       "Ungültiger oder abgelaufener Bestätigungscode. Bitte versuchen Sie es erneut.",
     ),
-    "outOfFive": m20,
+    "outOfFive": m28,
+    "ownedByOtherAccount": MessageLookupByLibrary.simpleMessage(
+      "Dieses Google Play-Abonnement ist bereits mit einem anderen RestoQR-Konto verknüpft.",
+    ),
     "password": MessageLookupByLibrary.simpleMessage("Passwort"),
     "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
       "Ihr Passwort konnte derzeit nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
@@ -881,6 +977,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordsNotIdentical": MessageLookupByLibrary.simpleMessage(
       "Die Passwörter stimmen nicht überein",
     ),
+    "paymentIssueBannerGrace": MessageLookupByLibrary.simpleMessage(
+      "Ihre Verlängerung konnte nicht verarbeitet werden. Aktualisieren Sie Ihre Zahlungsmethode in Google Play, um Pro zu behalten.",
+    ),
+    "paymentIssueBannerHold": MessageLookupByLibrary.simpleMessage(
+      "Ihr Abonnement ist wegen eines Zahlungsproblems pausiert. Aktualisieren Sie Ihre Zahlungsmethode in Google Play, um Pro wiederherzustellen.",
+    ),
+    "paymentIssueBannerTitle": MessageLookupByLibrary.simpleMessage(
+      "Aktion erforderlich: Zahlungsproblem",
+    ),
+    "paymentPendingDescription": MessageLookupByLibrary.simpleMessage(
+      "Ihre Zahlung wird von Google Play verarbeitet. Der Zugang wird nach Bestätigung automatisch freigeschaltet.",
+    ),
+    "paymentPendingTitle": MessageLookupByLibrary.simpleMessage(
+      "Zahlung ausstehend",
+    ),
     "permissionDenied": MessageLookupByLibrary.simpleMessage(
       "Sie haben keine Berechtigung, diese Aktion auszuführen.",
     ),
@@ -892,6 +1003,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Telefonnummer erforderlich",
     ),
     "pickAColor": MessageLookupByLibrary.simpleMessage("Farbe auswählen"),
+    "planBadgeExpired": MessageLookupByLibrary.simpleMessage("Abgelaufen"),
+    "planBadgeFree": MessageLookupByLibrary.simpleMessage("Kostenloser Plan"),
+    "planBadgeFreeLaunch": MessageLookupByLibrary.simpleMessage(
+      "Kostenloser Startzugang",
+    ),
+    "planBadgePaymentIssue": MessageLookupByLibrary.simpleMessage(
+      "Zahlungsproblem",
+    ),
+    "planBadgePro": MessageLookupByLibrary.simpleMessage("Pro"),
+    "planBadgeProTrial": MessageLookupByLibrary.simpleMessage("Pro-Testphase"),
+    "planLimitReachedError": MessageLookupByLibrary.simpleMessage(
+      "Sie haben das Limit Ihres aktuellen Plans erreicht. Upgraden Sie auf Pro, um mehr hinzuzufügen.",
+    ),
     "platformUpdatesDescription": MessageLookupByLibrary.simpleMessage(
       "Plattformupdates und Leistungsverbesserungen",
     ),
@@ -946,6 +1070,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Klicks auf Werbeaktionen",
     ),
     "promotionalBanners": MessageLookupByLibrary.simpleMessage("Werbebanner"),
+    "purchaseCanceled": MessageLookupByLibrary.simpleMessage(
+      "Der Kauf wurde abgebrochen.",
+    ),
+    "purchaseVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "Ihr Kauf konnte derzeit nicht bestätigt werden. Bitte versuchen Sie es gleich erneut.",
+    ),
     "qrCode": MessageLookupByLibrary.simpleMessage("QR-Code"),
     "qrCodeActionsDescription": MessageLookupByLibrary.simpleMessage(
       "Teilen oder speichern Sie Ihren QR-Code, um Ihr Menü zu bewerben",
@@ -996,6 +1126,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "removeDiscountTitle": MessageLookupByLibrary.simpleMessage(
       "Rabatt entfernen",
     ),
+    "renewPlan": MessageLookupByLibrary.simpleMessage("Plan verlängern"),
     "republishBanner": MessageLookupByLibrary.simpleMessage(
       "Banner erneut veröffentlichen",
     ),
@@ -1037,6 +1168,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "restaurantNameRequired": MessageLookupByLibrary.simpleMessage(
       "Restaurantname erforderlich",
+    ),
+    "restorePurchases": MessageLookupByLibrary.simpleMessage(
+      "Käufe wiederherstellen",
+    ),
+    "restorePurchasesEmpty": MessageLookupByLibrary.simpleMessage(
+      "Keine aktiven Abonnements für dieses Google Play-Konto gefunden",
+    ),
+    "restorePurchasesSuccess": MessageLookupByLibrary.simpleMessage(
+      "Käufe wiederhergestellt",
     ),
     "salmonDescription": MessageLookupByLibrary.simpleMessage(
       "Frisches Atlantiklachsfilet mit Zitronenbuttersauce.",
@@ -1135,10 +1275,33 @@ class MessageLookup extends MessageLookupByLibrary {
       "Sie müssen sich erneut anmelden, um auf Ihr Dashboard zuzugreifen.",
     ),
     "startDate": MessageLookupByLibrary.simpleMessage("Startdatum"),
+    "subscribeNow": MessageLookupByLibrary.simpleMessage("Abonnieren"),
+    "subscriptionActivatedDescription": MessageLookupByLibrary.simpleMessage(
+      "Ihre RestoQR Pro-Funktionen sind jetzt freigeschaltet!",
+    ),
+    "subscriptionActivatedTitle": MessageLookupByLibrary.simpleMessage(
+      "Abonnement aktiviert",
+    ),
+    "subscriptionExpiredOn": m29,
+    "subscriptionExpiresOn": m30,
+    "subscriptionFreePromoActive": MessageLookupByLibrary.simpleMessage(
+      "Kostenloser Pro-Zugang aktiv",
+    ),
+    "subscriptionFreePromoUntil": m31,
+    "subscriptionPaymentOnHoldShort": MessageLookupByLibrary.simpleMessage(
+      "Zahlungsproblem — Aktualisierung erforderlich",
+    ),
+    "subscriptionRenewsOn": m32,
+    "subscriptionTrialEndsOn": m33,
+    "subscriptionUpgradeToPro": MessageLookupByLibrary.simpleMessage(
+      "Auf Pro upgraden",
+    ),
+    "subscriptions": MessageLookupByLibrary.simpleMessage("Abonnements"),
     "success": MessageLookupByLibrary.simpleMessage("Erfolg"),
     "supportedImageFormats": MessageLookupByLibrary.simpleMessage(
       "Unterstützte Formate: JPG, PNG, JPEG",
     ),
+    "switchPlan": MessageLookupByLibrary.simpleMessage("Plan wechseln"),
     "systemAndGrowth": MessageLookupByLibrary.simpleMessage(
       "System & Wachstum",
     ),
@@ -1147,6 +1310,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "thisMonth": MessageLookupByLibrary.simpleMessage("Diesen Monat"),
     "thisWeek": MessageLookupByLibrary.simpleMessage("Diese Woche"),
     "today": MessageLookupByLibrary.simpleMessage("Heute"),
+    "tokenAccountMismatch": MessageLookupByLibrary.simpleMessage(
+      "Dieses Abonnement gehört zu einem anderen Konto.",
+    ),
     "topCategories": MessageLookupByLibrary.simpleMessage("Top-Kategorien"),
     "topCategoriesDescription": MessageLookupByLibrary.simpleMessage(
       "Übersicht Ihrer Menükategorien",
@@ -1157,7 +1323,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "topPerformingItems": MessageLookupByLibrary.simpleMessage("Top-Gerichte"),
     "topPerformingOffers": MessageLookupByLibrary.simpleMessage("Top-Angebote"),
-    "totalClicks": m21,
+    "totalClicks": m34,
     "totalEvents": MessageLookupByLibrary.simpleMessage("Ereignisse gesamt"),
     "totalMenuViews": MessageLookupByLibrary.simpleMessage(
       "Menüaufrufe insgesamt",
@@ -1187,6 +1353,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tippen Sie auf das Stiftsymbol, um Ihr Logo zu aktualisieren",
     ),
     "updateNow": MessageLookupByLibrary.simpleMessage("Jetzt aktualisieren"),
+    "updatePaymentMethod": MessageLookupByLibrary.simpleMessage(
+      "Zahlungsmethode aktualisieren",
+    ),
     "updating": MessageLookupByLibrary.simpleMessage("Wird aktualisiert..."),
     "uploadBannerImage": MessageLookupByLibrary.simpleMessage(
       "Bannerbild hochladen",
@@ -1220,12 +1389,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "verify": MessageLookupByLibrary.simpleMessage("Bestätigen"),
     "verifyEmail": MessageLookupByLibrary.simpleMessage("E-Mail bestätigen"),
-    "version": m22,
+    "version": m35,
     "versionLoading": MessageLookupByLibrary.simpleMessage(
       "RestoQR wird geladen...",
     ),
-    "viewsShortLabel": m23,
-    "visibleOfTotal": m24,
+    "viewPlans": MessageLookupByLibrary.simpleMessage("Pläne ansehen"),
+    "viewsShortLabel": m36,
+    "visibleOfTotal": m37,
     "visibleToCustomers": MessageLookupByLibrary.simpleMessage(
       "Für Kunden sichtbar",
     ),

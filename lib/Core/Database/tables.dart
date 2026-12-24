@@ -137,3 +137,13 @@ class CachedComments extends Table {
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
+
+@DataClassName('CachedEntitlementRow')
+class CachedEntitlements extends Table {
+  TextColumn get userId => text()();
+  TextColumn get entitlementJson => text()();
+  DateTimeColumn get fetchedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {userId};
+}

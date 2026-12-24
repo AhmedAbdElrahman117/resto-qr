@@ -14,6 +14,7 @@ class DarkModeToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
     return CustomSwitchTile(
+      initialValue: context.watch<AppCubit>().state.mode == ThemeMode.dark,
       title: l10n.darkMode,
       color: AppConstants().neonBlue,
       backgroundColor: AppTheme().fillColor(context),
@@ -34,7 +35,6 @@ class DarkModeToggle extends StatelessWidget {
         color: AppTheme().borderColor(context),
         width: 2,
       ),
-      initialValue: context.watch<AppCubit>().state.mode == ThemeMode.dark,
       onToggle: (value) {
         context.read<AppCubit>().toggleTheme();
       },

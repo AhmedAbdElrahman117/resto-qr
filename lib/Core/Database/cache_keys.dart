@@ -5,6 +5,7 @@ abstract final class CacheEntity {
   static const String offers = 'offers';
   static const String banners = 'banners';
   static const String comments = 'comments';
+  static const String entitlement = 'entitlement';
 }
 
 abstract final class CacheKeys {
@@ -33,4 +34,7 @@ abstract final class CacheKeys {
     int? starFilter,
   }) =>
       '${CacheEntity.comments}:page:$restaurantId:${starFilter ?? 'all'}:$offset:$limit';
+
+  static String entitlement(String userId) =>
+      '${CacheEntity.entitlement}:$userId';
 }

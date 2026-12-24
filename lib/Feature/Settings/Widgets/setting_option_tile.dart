@@ -24,7 +24,6 @@ class SettingOptionTile extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       tileColor: AppTheme().fillColor(context),
-      contentPadding: Responsive.listTilePadding(context),
       shape: RoundedRectangleBorder(
         borderRadius: .circular(radius),
         side: BorderSide(
@@ -32,6 +31,7 @@ class SettingOptionTile extends StatelessWidget {
           width: 2,
         ),
       ),
+
       leading: Container(
         padding: Responsive.iconBoxPadding(context),
         decoration: BoxDecoration(

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:resto_qr/Core/Entitlement/entitlement_model.dart';
+import 'package:resto_qr/Core/Entitlement/feature_gate.dart';
 import 'package:resto_qr/Core/Utils/app_constants.dart';
 import 'package:resto_qr/Core/Utils/app_localiztion.dart';
 import 'package:resto_qr/Core/Utils/app_text.dart';
@@ -203,10 +205,18 @@ class OffersView extends StatelessWidget {
   Widget addItemButton(BuildContext context) {
     return FloatingActionButton(
       onPressed: () {
+        if (!context.guardFeature(AppFeature.bundleOffers)) return;
+        final cubit = context.read<OfferCubit>();
+        if (!context.guardLimit(
+          PlanLimitKey.maxOffers,
+          currentCount: cubit.currentCount,
+        )) {
+          return;
+        }
         Navigation().push(
           context,
           BlocProvider.value(
-            value: context.read<OfferCubit>(),
+            value: cubit,
             child: const AddOfferView(),
           ),
         );

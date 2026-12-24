@@ -44,31 +44,62 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m11(count) => "${count} お気に入り";
 
-  static String m12(count) => "${count}時間前";
+  static String m12(feature) =>
+      "Pro サブスクリプションの期限が切れました。プランを更新して ${feature} を再度利用しましょう。";
 
-  static String m13(count) => "${count} 個";
+  static String m13(date, feature) =>
+      "Pro サブスクリプションは ${date} に期限切れになりました。プランを更新して ${feature} を再度利用しましょう。";
 
-  static String m14(index) => "材料 ${index}";
+  static String m14(date, limit, feature) =>
+      "Pro サブスクリプションは ${date} に期限切れとなり、無料プランの上限（${limit}）を超えています。更新してさらに ${feature} を追加してください。";
 
-  static String m15(count) => "${count} 個の材料";
+  static String m15(limit, feature) =>
+      "${feature} の無料プラン上限（${limit}）に達しました。Pro にアップグレードして上限を拡大してください。";
 
-  static String m16(count) => "${count} クリック";
+  static String m16(feature) => "RestoQR Pro に登録して ${feature} を解放しましょう。";
 
-  static String m17(count) => "${count} 回の閲覧";
+  static String m17(feature) =>
+      "決済失敗のためサブスクリプションが一時停止中です。Google Play で支払い方法を更新するか、再登録して ${feature} を復元してください。";
 
-  static String m18(count) => "${count} 個の商品";
+  static String m18(feature) => "${feature} は Pro 機能です";
 
-  static String m19(count) => "${count}分前";
+  static String m19(date) => "ローンチ期間中は ${date} まで Pro 機能をすべて無料でご利用いただけます！";
 
-  static String m20(max) => "${max}点満点";
+  static String m20(count) => "${count}時間前";
 
-  static String m21(count) => "合計 ${count} 回のクリック";
+  static String m21(count) => "${count} 個";
 
-  static String m22(version) => "RestoQR ${version}";
+  static String m22(index) => "材料 ${index}";
 
-  static String m23(count) => "${count} 閲覧";
+  static String m23(count) => "${count} 個の材料";
 
-  static String m24(visible, total) => "${total}件中 ${visible}件表示";
+  static String m24(count) => "${count} クリック";
+
+  static String m25(count) => "${count} 回の閲覧";
+
+  static String m26(count) => "${count} 個の商品";
+
+  static String m27(count) => "${count}分前";
+
+  static String m28(max) => "${max}点満点";
+
+  static String m29(date) => "${date} に期限切れ";
+
+  static String m30(date) => "${date} に終了";
+
+  static String m31(date) => "${date} まで Pro 機能が無料";
+
+  static String m32(date) => "${date} に自動更新";
+
+  static String m33(date) => "トライアルは ${date} まで";
+
+  static String m34(count) => "合計 ${count} 回のクリック";
+
+  static String m35(version) => "RestoQR ${version}";
+
+  static String m36(count) => "${count} 閲覧";
+
+  static String m37(visible, total) => "${total}件中 ${visible}件表示";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -152,6 +183,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "authenticationError": MessageLookupByLibrary.simpleMessage("認証エラー"),
     "availability": MessageLookupByLibrary.simpleMessage("提供状況"),
+    "availablePlans": MessageLookupByLibrary.simpleMessage("利用可能なプラン"),
     "backgroundColor": MessageLookupByLibrary.simpleMessage("背景色"),
     "backgroundColorPreview": MessageLookupByLibrary.simpleMessage("背景色のプレビュー"),
     "backgroundColorPreviewDescription": MessageLookupByLibrary.simpleMessage(
@@ -183,6 +215,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "バナーが正常に更新されました。",
     ),
     "basedOnReviews": m2,
+    "bestValue": MessageLookupByLibrary.simpleMessage("お得"),
+    "billingError": MessageLookupByLibrary.simpleMessage("課金エラー"),
+    "billingUnavailable": MessageLookupByLibrary.simpleMessage(
+      "現在この端末では Google Play の課金機能を利用できません。",
+    ),
     "brandPrimaryColor": MessageLookupByLibrary.simpleMessage("ブランドのメインカラー"),
     "buildYourMenu": MessageLookupByLibrary.simpleMessage("メニューを作成"),
     "buildYourMenuDescription": MessageLookupByLibrary.simpleMessage(
@@ -260,6 +297,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "chooseBackgroundColor": MessageLookupByLibrary.simpleMessage(
       "ウェブサイトのページ背景色を選択してください",
     ),
+    "choosePlanDescription": MessageLookupByLibrary.simpleMessage(
+      "レストラン向けのすべての RestoQR Pro 機能を解放しましょう",
+    ),
     "choosePrimaryColor": MessageLookupByLibrary.simpleMessage(
       "ブランドのメインカラーを選択してください",
     ),
@@ -282,6 +322,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "レストランのメニューを管理するためのログイン情報を作成してください。",
     ),
     "currentLocation": MessageLookupByLibrary.simpleMessage("現在地"),
+    "currentPlan": MessageLookupByLibrary.simpleMessage("現在のプラン"),
+    "currentPlanBadge": MessageLookupByLibrary.simpleMessage("利用中"),
     "currentPrice": m5,
     "currentSelection": MessageLookupByLibrary.simpleMessage("現在の選択"),
     "customPeriod": MessageLookupByLibrary.simpleMessage("期間指定"),
@@ -431,6 +473,31 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "favoritesCount": MessageLookupByLibrary.simpleMessage("お気に入り"),
     "favoritesShortLabel": m11,
+    "featureAnalyticsDetails": MessageLookupByLibrary.simpleMessage(
+      "詳細アナリティクスとフィルター",
+    ),
+    "featureBundleOffers": MessageLookupByLibrary.simpleMessage("セットオファー"),
+    "featureCustomerReviews": MessageLookupByLibrary.simpleMessage("カスタマーレビュー"),
+    "featureItemDiscounts": MessageLookupByLibrary.simpleMessage("メニュー割引"),
+    "featureLockedError": MessageLookupByLibrary.simpleMessage(
+      "この機能を利用するには有効な RestoQR Pro サブスクリプションが必要です。",
+    ),
+    "featureLockedExpired": m12,
+    "featureLockedExpiredWithDate": m13,
+    "featureLockedLimitExpired": m14,
+    "featureLockedLimitReached": m15,
+    "featureLockedNotSubscribed": m16,
+    "featureLockedOnHold": m17,
+    "featureLockedTitle": m18,
+    "featureMenuCategories": MessageLookupByLibrary.simpleMessage("メニューカテゴリ"),
+    "featureMenuItems": MessageLookupByLibrary.simpleMessage("メニュー項目"),
+    "featurePromotionalBanners": MessageLookupByLibrary.simpleMessage(
+      "プロモーションバナー",
+    ),
+    "featureQrPrintPdf": MessageLookupByLibrary.simpleMessage("QR印刷・PDF出力"),
+    "featureWebsiteTheme": MessageLookupByLibrary.simpleMessage(
+      "Webサイトテーマのカスタマイズ",
+    ),
     "fileNotFound": MessageLookupByLibrary.simpleMessage(
       "要求されたファイルが見つかりませんでした。",
     ),
@@ -456,6 +523,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "メールアドレスを入力すると、パスワードリセット用のOTPコードを送信します。",
     ),
     "forgotPasswordTitle": MessageLookupByLibrary.simpleMessage("パスワードをお忘れですか"),
+    "freePromoBannerMessage": m19,
+    "freeTrialAvailable": MessageLookupByLibrary.simpleMessage("無料トライアル付き"),
     "generateQrCodes": MessageLookupByLibrary.simpleMessage("QRコードを生成"),
     "generateQrCodesDescription": MessageLookupByLibrary.simpleMessage(
       "お客様がすぐにスキャンしてアクセスできる、メニュー専用のQRコードを作成します",
@@ -466,7 +535,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "grilledSalmon": MessageLookupByLibrary.simpleMessage("グリルサーモン — \$18.99"),
     "hidden": MessageLookupByLibrary.simpleMessage("非表示"),
     "home": MessageLookupByLibrary.simpleMessage("ホーム"),
-    "hoursAgo": m12,
+    "hoursAgo": m20,
     "imageCompressionFailed": MessageLookupByLibrary.simpleMessage(
       "選択した画像の処理に失敗しました。別の写真をお試しください。",
     ),
@@ -477,13 +546,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "incorrectCredentials": MessageLookupByLibrary.simpleMessage(
       "メールアドレスまたはパスワードが正しくありません。もう一度お試しください。",
     ),
-    "ingredientCount": m13,
+    "ingredientCount": m21,
     "ingredientHint": MessageLookupByLibrary.simpleMessage("例：鶏肉、米、野菜"),
-    "ingredientLabel": m14,
+    "ingredientLabel": m22,
     "ingredientPerLine": MessageLookupByLibrary.simpleMessage(
       "見やすいメニューにするため、材料は1行に1つ入力してください。",
     ),
-    "ingredientsCount": m15,
+    "ingredientsCount": m23,
     "ingredientsDescription": MessageLookupByLibrary.simpleMessage(
       "食事制限やアレルギーのあるお客様のために主な材料を記載してください",
     ),
@@ -494,7 +563,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "insufficientFunds": MessageLookupByLibrary.simpleMessage(
       "この操作を完了するための残高が不足しています。",
     ),
-    "interactionsLabel": m16,
+    "interactionsLabel": m24,
     "invalidEmail": MessageLookupByLibrary.simpleMessage("無効なメールアドレスです"),
     "invalidNumber": MessageLookupByLibrary.simpleMessage("無効な番号です"),
     "invalidOperationState": MessageLookupByLibrary.simpleMessage(
@@ -522,13 +591,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "商品がメニューで正常に更新されました。",
     ),
     "itemViews": MessageLookupByLibrary.simpleMessage("商品閲覧数"),
-    "itemViewsCount": m17,
+    "itemViewsCount": m25,
     "itemVisibilityDescription": MessageLookupByLibrary.simpleMessage(
       "この商品をお客様に表示するかどうかを設定します",
     ),
     "itemVisibleToCustomers": MessageLookupByLibrary.simpleMessage("商品をお客様に表示"),
     "items": MessageLookupByLibrary.simpleMessage("商品"),
-    "itemsCount": m18,
+    "itemsCount": m26,
     "justNow": MessageLookupByLibrary.simpleMessage("たった今"),
     "language": MessageLookupByLibrary.simpleMessage("言語"),
     "last30Days": MessageLookupByLibrary.simpleMessage("30日間"),
@@ -544,6 +613,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginFailed": MessageLookupByLibrary.simpleMessage("ログインに失敗しました"),
     "logoRequired": MessageLookupByLibrary.simpleMessage("ロゴが必要です"),
     "makeBannerLive": MessageLookupByLibrary.simpleMessage("今すぐバナーを公開しますか？"),
+    "manageInGooglePlay": MessageLookupByLibrary.simpleMessage(
+      "Google Play で管理",
+    ),
     "manageItem": MessageLookupByLibrary.simpleMessage("商品を管理"),
     "manageMultipleBranches": MessageLookupByLibrary.simpleMessage("複数店舗を管理"),
     "manageMultipleBranchesDescription": MessageLookupByLibrary.simpleMessage(
@@ -572,7 +644,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "メニューURLをクリップボードにコピーしました",
     ),
     "menuVisits": MessageLookupByLibrary.simpleMessage("メニュー閲覧"),
-    "minutesAgo": m19,
+    "minutesAgo": m27,
     "missingRelatedData": MessageLookupByLibrary.simpleMessage(
       "必要な関連データがないため、操作に失敗しました。",
     ),
@@ -616,12 +688,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "noItemsToDisplay": MessageLookupByLibrary.simpleMessage("表示する商品がありません。"),
     "noOffersYet": MessageLookupByLibrary.simpleMessage("オファーはまだありません"),
+    "noPlansAvailable": MessageLookupByLibrary.simpleMessage(
+      "現在利用可能なサブスクリプションプランはありません。",
+    ),
     "noRedirect": MessageLookupByLibrary.simpleMessage("リダイレクトなし"),
     "noRedirectLink": MessageLookupByLibrary.simpleMessage("リダイレクトリンクなし"),
     "noReviewsForFilter": MessageLookupByLibrary.simpleMessage(
       "この評価のレビューはまだありません",
     ),
     "noReviewsYet": MessageLookupByLibrary.simpleMessage("まだレビューがありません"),
+    "notNow": MessageLookupByLibrary.simpleMessage("今はしない"),
     "notificationSettings": MessageLookupByLibrary.simpleMessage("通知設定"),
     "notificationSettingsDescription": MessageLookupByLibrary.simpleMessage(
       "ここでの変更は、この端末の通知にのみ適用されます。",
@@ -657,6 +733,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "offerViewsLabel": MessageLookupByLibrary.simpleMessage("オファー閲覧"),
     "offers": MessageLookupByLibrary.simpleMessage("オファー"),
+    "offlineProMutationBlocked": MessageLookupByLibrary.simpleMessage(
+      "この変更を行う前にインターネットへ再接続して Pro サブスクリプションを確認してください。",
+    ),
     "open": MessageLookupByLibrary.simpleMessage("開く"),
     "openQrCodeInBrowserError": MessageLookupByLibrary.simpleMessage(
       "QRコードをブラウザで開こうとしてエラーが発生しました。",
@@ -682,7 +761,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpVerificationFailed": MessageLookupByLibrary.simpleMessage(
       "認証コードが無効または期限切れです。もう一度お試しください。",
     ),
-    "outOfFive": m20,
+    "outOfFive": m28,
+    "ownedByOtherAccount": MessageLookupByLibrary.simpleMessage(
+      "この Google Play サブスクリプションはすでに別の RestoQR アカウントに紐づけられています。",
+    ),
     "password": MessageLookupByLibrary.simpleMessage("パスワード"),
     "passwordChangeFailed": MessageLookupByLibrary.simpleMessage(
       "現在パスワードを更新できません。もう一度お試しください。",
@@ -704,6 +786,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordsNotIdentical": MessageLookupByLibrary.simpleMessage(
       "パスワードが一致しません",
     ),
+    "paymentIssueBannerGrace": MessageLookupByLibrary.simpleMessage(
+      "更新の決済を処理できませんでした。Pro 機能を維持するには Google Play で支払い方法を更新してください。",
+    ),
+    "paymentIssueBannerHold": MessageLookupByLibrary.simpleMessage(
+      "支払いエラーによりサブスクリプションが一時停止されています。Google Play で支払い方法を更新して復元してください。",
+    ),
+    "paymentIssueBannerTitle": MessageLookupByLibrary.simpleMessage(
+      "対応が必要：支払いエラー",
+    ),
+    "paymentPendingDescription": MessageLookupByLibrary.simpleMessage(
+      "Google Play でお支払いを処理しています。確認後、自動的にアクセスが解放されます。",
+    ),
+    "paymentPendingTitle": MessageLookupByLibrary.simpleMessage("支払い処理中"),
     "permissionDenied": MessageLookupByLibrary.simpleMessage(
       "この操作を実行する権限がありません。",
     ),
@@ -713,6 +808,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "phoneNumber": MessageLookupByLibrary.simpleMessage("電話番号"),
     "phoneRequired": MessageLookupByLibrary.simpleMessage("電話番号は必須です"),
     "pickAColor": MessageLookupByLibrary.simpleMessage("色を選択"),
+    "planBadgeExpired": MessageLookupByLibrary.simpleMessage("期限切れ"),
+    "planBadgeFree": MessageLookupByLibrary.simpleMessage("無料プラン"),
+    "planBadgeFreeLaunch": MessageLookupByLibrary.simpleMessage("ローンチ無料期間"),
+    "planBadgePaymentIssue": MessageLookupByLibrary.simpleMessage("支払いエラー"),
+    "planBadgePro": MessageLookupByLibrary.simpleMessage("Pro"),
+    "planBadgeProTrial": MessageLookupByLibrary.simpleMessage("Pro トライアル"),
+    "planLimitReachedError": MessageLookupByLibrary.simpleMessage(
+      "現在のプランの上限に達しました。さらに追加するには Pro にアップグレードしてください。",
+    ),
     "platformUpdatesDescription": MessageLookupByLibrary.simpleMessage(
       "プラットフォームのアップデートとパフォーマンス改善",
     ),
@@ -751,6 +855,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "promoClicks": MessageLookupByLibrary.simpleMessage("プロモーションのクリック数"),
     "promotionalBanners": MessageLookupByLibrary.simpleMessage("プロモーションバナー"),
+    "purchaseCanceled": MessageLookupByLibrary.simpleMessage("購入はキャンセルされました。"),
+    "purchaseVerificationFailed": MessageLookupByLibrary.simpleMessage(
+      "現在購入を確認できませんでした。しばらくしてからもう一度お試しください。",
+    ),
     "qrCode": MessageLookupByLibrary.simpleMessage("QRコード"),
     "qrCodeActionsDescription": MessageLookupByLibrary.simpleMessage(
       "QRコードを共有または保存してメニューを宣伝しましょう",
@@ -793,6 +901,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "この商品の割引を削除してもよろしいですか？",
     ),
     "removeDiscountTitle": MessageLookupByLibrary.simpleMessage("割引を削除"),
+    "renewPlan": MessageLookupByLibrary.simpleMessage("プランを更新"),
     "republishBanner": MessageLookupByLibrary.simpleMessage("バナーを再公開"),
     "requestProcessingFailed": MessageLookupByLibrary.simpleMessage(
       "リクエストの処理中に問題が発生しました。",
@@ -822,6 +931,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "restaurantNameRequired": MessageLookupByLibrary.simpleMessage(
       "レストラン名は必須です",
+    ),
+    "restorePurchases": MessageLookupByLibrary.simpleMessage("購入を復元"),
+    "restorePurchasesEmpty": MessageLookupByLibrary.simpleMessage(
+      "この Google Play アカウントに有効なサブスクリプションが見つかりませんでした",
+    ),
+    "restorePurchasesSuccess": MessageLookupByLibrary.simpleMessage(
+      "購入を復元しました",
     ),
     "salmonDescription": MessageLookupByLibrary.simpleMessage(
       "レモンバターソースを添えた新鮮なアトランティックサーモンの切り身。",
@@ -898,16 +1014,42 @@ class MessageLookup extends MessageLookupByLibrary {
       "ダッシュボードにアクセスするには、再度ログインする必要があります。",
     ),
     "startDate": MessageLookupByLibrary.simpleMessage("開始日"),
+    "subscribeNow": MessageLookupByLibrary.simpleMessage("登録する"),
+    "subscriptionActivatedDescription": MessageLookupByLibrary.simpleMessage(
+      "RestoQR Pro のすべての機能が利用可能になりました！",
+    ),
+    "subscriptionActivatedTitle": MessageLookupByLibrary.simpleMessage(
+      "サブスクリプションが有効になりました",
+    ),
+    "subscriptionExpiredOn": m29,
+    "subscriptionExpiresOn": m30,
+    "subscriptionFreePromoActive": MessageLookupByLibrary.simpleMessage(
+      "Pro 機能を無料で利用中",
+    ),
+    "subscriptionFreePromoUntil": m31,
+    "subscriptionPaymentOnHoldShort": MessageLookupByLibrary.simpleMessage(
+      "支払いエラー — 更新が必要です",
+    ),
+    "subscriptionRenewsOn": m32,
+    "subscriptionTrialEndsOn": m33,
+    "subscriptionUpgradeToPro": MessageLookupByLibrary.simpleMessage(
+      "Pro にアップグレード",
+    ),
+    "subscriptions": MessageLookupByLibrary.simpleMessage("サブスクリプション"),
     "success": MessageLookupByLibrary.simpleMessage("成功"),
     "supportedImageFormats": MessageLookupByLibrary.simpleMessage(
       "対応形式：JPG、PNG、JPEG",
     ),
+    "switchPlan": MessageLookupByLibrary.simpleMessage("プランを変更"),
     "systemAndGrowth": MessageLookupByLibrary.simpleMessage("システムと成長"),
     "systemError": MessageLookupByLibrary.simpleMessage("システムエラー"),
     "systemUpdates": MessageLookupByLibrary.simpleMessage("システムアップデート"),
     "thisMonth": MessageLookupByLibrary.simpleMessage("今月"),
     "thisWeek": MessageLookupByLibrary.simpleMessage("今週"),
     "today": MessageLookupByLibrary.simpleMessage("今日"),
+    "tokenAccountMismatch": MessageLookupByLibrary.simpleMessage(
+      "このサブスクリプションは別のアカウントに属しています。",
+    ),
     "topCategories": MessageLookupByLibrary.simpleMessage("人気カテゴリー"),
     "topCategoriesDescription": MessageLookupByLibrary.simpleMessage(
       "メニューカテゴリーの概要",
@@ -918,7 +1060,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "topPerformingItems": MessageLookupByLibrary.simpleMessage("人気メニュー"),
     "topPerformingOffers": MessageLookupByLibrary.simpleMessage("人気オファー"),
-    "totalClicks": m21,
+    "totalClicks": m34,
     "totalEvents": MessageLookupByLibrary.simpleMessage("総イベント数"),
     "totalMenuViews": MessageLookupByLibrary.simpleMessage("メニュー総閲覧数"),
     "totalMenuVisits": MessageLookupByLibrary.simpleMessage("メニュー総訪問数"),
@@ -938,6 +1080,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "鉛筆アイコンをタップしてロゴを更新してください",
     ),
     "updateNow": MessageLookupByLibrary.simpleMessage("今すぐアップデート"),
+    "updatePaymentMethod": MessageLookupByLibrary.simpleMessage("支払い方法を更新"),
     "updating": MessageLookupByLibrary.simpleMessage("更新中..."),
     "uploadBannerImage": MessageLookupByLibrary.simpleMessage("バナー画像をアップロード"),
     "uploadCategoryImage": MessageLookupByLibrary.simpleMessage(
@@ -961,10 +1104,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "verify": MessageLookupByLibrary.simpleMessage("確認"),
     "verifyEmail": MessageLookupByLibrary.simpleMessage("メールアドレスを確認"),
-    "version": m22,
+    "version": m35,
     "versionLoading": MessageLookupByLibrary.simpleMessage("RestoQRを読み込み中..."),
-    "viewsShortLabel": m23,
-    "visibleOfTotal": m24,
+    "viewPlans": MessageLookupByLibrary.simpleMessage("プランを見る"),
+    "viewsShortLabel": m36,
+    "visibleOfTotal": m37,
     "visibleToCustomers": MessageLookupByLibrary.simpleMessage("お客様に表示"),
     "visibleToCustomersDescription": MessageLookupByLibrary.simpleMessage(
       "デジタルメニューにすぐ公開",
