@@ -67,11 +67,16 @@ class MapCubit extends Cubit<MapState> with SafeCubit {
           },
         );
 
+        if (isClosed) return;
+
         startLocationStream(
           onDisableGPS: onDisableGPS,
           onDeny: onDeny,
           onPermanentlyDenied: onPermanentlyDenied,
         );
+
+        await _gpsStatusStream?.cancel();
+        if (isClosed) return;
 
         _gpsStatusStream = repo.locationService.location
             .getGPSStatusStream()
@@ -114,9 +119,13 @@ class MapCubit extends Cubit<MapState> with SafeCubit {
       onPermanentlyDenied: onPermanentlyDenied,
     );
 
+    if (isClosed) return;
+
     res.fold(
       (l) => safeEmit(MapLocationError(message: l.message)),
-      (stream) {
+      (stream) async {
+        await _locationStream?.cancel();
+        if (isClosed) return;
         _locationStream = stream?.listen(
           (position) {
             safeEmit(

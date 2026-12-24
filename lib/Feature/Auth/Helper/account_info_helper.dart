@@ -25,4 +25,18 @@ class AccountInfoHelper {
       accountInfo.currentState != null &&
       accountInfo.currentState!.validate() &&
       constraintController.allValid();
+
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    nameFocus.dispose();
+    emailFocus.dispose();
+    phoneFocus.dispose();
+    passwordFocus.dispose();
+    confirmPasswordFocus.dispose();
+    constraintController.dispose();
+  }
 }

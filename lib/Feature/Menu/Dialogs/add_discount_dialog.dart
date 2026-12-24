@@ -345,6 +345,7 @@ class _AddDiscountDialogState extends State<AddDiscountDialog> {
   void dispose() {
     _discountController.dispose();
     _selectedDateTime.dispose();
+    _discountPercentage.dispose();
     super.dispose();
   }
 }

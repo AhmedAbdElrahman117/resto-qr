@@ -63,6 +63,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
     passwordFocus.dispose();
     confirmPasswordFocus.dispose();
     isValid.dispose();
+    constraintController.dispose();
     if (_ownsCubit) {
       _cubit.close();
     }

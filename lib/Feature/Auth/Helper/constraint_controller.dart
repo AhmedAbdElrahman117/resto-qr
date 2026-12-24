@@ -45,11 +45,18 @@ class ConstraintController {
   }
 
   void setTitles(List<String> titles) {
-    for (var i = 0; i < titles.length && i < constraints!.length; i++) {
-      constraints![i] = ConstraintItem(
-        title: titles[i],
-        regExp: constraints![i].regExp,
-      )..value.value = constraints![i].value.value;
+    final list = constraints;
+    if (list == null) return;
+    for (var i = 0; i < titles.length && i < list.length; i++) {
+      list[i].title = titles[i];
+    }
+  }
+
+  void dispose() {
+    final list = constraints;
+    if (list == null) return;
+    for (final item in list) {
+      item.dispose();
     }
   }
 

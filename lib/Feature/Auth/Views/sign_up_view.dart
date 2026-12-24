@@ -41,6 +41,7 @@ class _SignUpViewState extends State<SignUpView> {
   void dispose() {
     pageController.dispose();
     currentPage.dispose();
+    infoHelper.dispose();
     businessHelper.dispose();
     super.dispose();
   }

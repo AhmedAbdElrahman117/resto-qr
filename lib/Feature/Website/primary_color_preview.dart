@@ -29,6 +29,12 @@ class _PrimaryColorPreviewState extends State<PrimaryColorPreview> {
   }
 
   @override
+  void dispose() {
+    _primaryColor.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
     return LoadingScaffold<WebsiteCubit, WebsiteState>(

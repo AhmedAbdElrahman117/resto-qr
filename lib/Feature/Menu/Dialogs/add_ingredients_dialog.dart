@@ -23,12 +23,18 @@ class _AddIngredientsDialogState extends State<AddIngredientsDialog> {
 
   late final List<String> ingredients;
 
+  late final List<TextEditingController> _controllers;
+  final List<TextEditingController> _removedControllers = [];
+
   late final ValueNotifier<int> ingredientLength;
 
   @override
   void initState() {
-    ingredients = widget.initialIngredients ?? [''];
-    ingredientLength = ValueNotifier(widget.initialIngredients?.length ?? 1);
+    ingredients = List<String>.from(widget.initialIngredients ?? ['']);
+    _controllers = ingredients
+        .map((text) => TextEditingController(text: text))
+        .toList();
+    ingredientLength = ValueNotifier(ingredients.length);
     super.initState();
   }
 
@@ -80,8 +86,15 @@ class _AddIngredientsDialogState extends State<AddIngredientsDialog> {
                         child: ingredientItem(
                           context: context,
                           index: index,
+                          controller: _controllers[index],
                           onPressed: () {
                             if (ingredientLength.value > 1) {
+                              final removedController = _controllers.removeAt(
+                                index,
+                              );
+                              _removedControllers.add(removedController);
+                              ingredients.removeAt(index);
+                              ingredientLength.value--;
                               _listKey.currentState?.removeItem(
                                 index,
                                 (context, animation) => SlideTransition(
@@ -94,13 +107,12 @@ class _AddIngredientsDialogState extends State<AddIngredientsDialog> {
                                     child: ingredientItem(
                                       context: context,
                                       index: index,
+                                      controller: removedController,
                                       onPressed: null,
                                     ),
                                   ),
                                 ),
                               );
-                              ingredientLength.value--;
-                              ingredients.removeAt(index);
                             }
                           },
                         ),
@@ -233,8 +245,9 @@ class _AddIngredientsDialogState extends State<AddIngredientsDialog> {
   ElevatedButton addItemButton(BuildContext context) {
     return ElevatedButton.icon(
       onPressed: () {
-        ingredientLength.value++;
         ingredients.add('');
+        _controllers.add(TextEditingController());
+        ingredientLength.value++;
         _listKey.currentState?.insertItem(ingredientLength.value - 1);
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent + 80,
@@ -289,6 +302,7 @@ class _AddIngredientsDialogState extends State<AddIngredientsDialog> {
   Widget ingredientItem({
     required BuildContext context,
     required int index,
+    required TextEditingController controller,
     void Function()? onPressed,
   }) {
     return Row(
@@ -296,12 +310,14 @@ class _AddIngredientsDialogState extends State<AddIngredientsDialog> {
       children: [
         Expanded(
           child: CustomTextField(
-            controller: widget.initialIngredients != null
-                ? .new(text: ingredients[index])
-                : null,
+            controller: controller,
             labelText: AppLocalization.of(context).ingredientLabel(index + 1),
             hintText: AppLocalization.of(context).ingredientHint,
-            onChanged: (value) => ingredients[index] = value,
+            onChanged: (value) {
+              if (index < ingredients.length) {
+                ingredients[index] = value;
+              }
+            },
           ),
         ),
 
@@ -318,6 +334,13 @@ class _AddIngredientsDialogState extends State<AddIngredientsDialog> {
 
   @override
   void dispose() {
+    for (final controller in _controllers) {
+      controller.dispose();
+    }
+    for (final controller in _removedControllers) {
+      controller.dispose();
+    }
+    _scrollController.dispose();
     ingredientLength.dispose();
     super.dispose();
   }

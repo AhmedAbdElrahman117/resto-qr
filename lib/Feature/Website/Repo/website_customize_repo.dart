@@ -20,7 +20,9 @@ class WebsiteCustomizeRepo {
 
   factory WebsiteCustomizeRepo() => _instance ??= WebsiteCustomizeRepo._();
 
-  final StreamWrapper<MenuThemeModel> _streamWrapper = StreamWrapper();
+  final StreamWrapper<MenuThemeModel> _streamWrapper = StreamWrapper(
+    broadcast: true,
+  );
 
   Stream<MenuThemeModel> get stream => _streamWrapper.stream;
 

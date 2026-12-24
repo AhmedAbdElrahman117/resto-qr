@@ -41,6 +41,14 @@ class _CardRadiusPreviewState extends State<CardRadiusPreview> {
   }
 
   @override
+  void dispose() {
+    _currentRadius.dispose();
+    _currentElevation.dispose();
+    _elevationEnabled.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
     return LoadingScaffold<WebsiteCubit, WebsiteState>(

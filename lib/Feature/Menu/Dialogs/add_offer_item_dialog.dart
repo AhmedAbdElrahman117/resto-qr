@@ -38,6 +38,12 @@ class _AddOfferItemDialogState extends State<AddOfferItemDialog> {
   }
 
   @override
+  void dispose() {
+    selectedItems.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
     return CustomDialog(

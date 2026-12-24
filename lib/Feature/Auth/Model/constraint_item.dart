@@ -1,12 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 class ConstraintItem {
-  final String title;
+  String title;
   final RegExp regExp;
-  ValueNotifier<bool?> value;
+  final ValueNotifier<bool?> value;
 
   ConstraintItem({
     required this.title,
     required this.regExp,
   }) : value = ValueNotifier(null);
+
+  void dispose() {
+    value.dispose();
+  }
 }

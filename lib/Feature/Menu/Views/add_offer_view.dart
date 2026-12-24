@@ -634,6 +634,9 @@ class _AddOfferViewState extends State<AddOfferView>
     nameController.dispose();
     priceController.dispose();
     descriptionController.dispose();
+    nameFocusNode.dispose();
+    priceFocusNode.dispose();
+    descriptionFocusNode.dispose();
     isVisible.dispose();
     offerItems.dispose();
     _animationController.dispose();

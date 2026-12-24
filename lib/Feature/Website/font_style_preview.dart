@@ -38,6 +38,12 @@ class _FontStylePreviewState extends State<FontStylePreview> {
   }
 
   @override
+  void dispose() {
+    _currentFont.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
     return LoadingScaffold<WebsiteCubit, WebsiteState>(

@@ -74,6 +74,9 @@ class AppCubit extends HydratedCubit<AppSettings> with SafeCubit {
       safeEmit(state.copyWith(lastUpdateCheck: lastUpdateCheck));
 
   Future<void> checkIsUnderMaintenance() async {
+    await _maintenanceSubscription?.cancel();
+    _maintenanceSubscription = null;
+
     final completer = Completer<void>();
 
     _maintenanceSubscription = SupabaseDb()

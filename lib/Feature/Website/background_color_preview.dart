@@ -31,6 +31,12 @@ class _BackgroundColorPreviewState extends State<BackgroundColorPreview> {
   }
 
   @override
+  void dispose() {
+    _currentColor.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalization.of(context);
     return LoadingScaffold<WebsiteCubit, WebsiteState>(

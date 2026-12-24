@@ -23,6 +23,9 @@ class WebsiteCubit extends Cubit<WebsiteState> with SafeCubit {
   void get() async {
     safeEmit(WebsiteLoadingState());
 
+    await _themeSubscription?.cancel();
+    if (isClosed) return;
+
     _themeSubscription = _repo.stream.listen(
       (theme) {
         currentTheme = theme;
