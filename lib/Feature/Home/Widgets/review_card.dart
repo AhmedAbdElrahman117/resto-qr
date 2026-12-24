@@ -9,10 +9,7 @@ import 'package:resto_qr/Feature/Home/Widgets/rating_stars_row.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ReviewCard extends StatelessWidget {
-  const ReviewCard({
-    super.key,
-    required this.review,
-  });
+  const new({super.key, required this.review});
 
   final ReviewModel review;
 
@@ -112,16 +109,13 @@ class ReviewCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Flexible(
-                        child: Directionality(
-                          textDirection: .ltr,
-                          child: Text(
-                            phoneText,
-                            maxLines: 1,
-                            overflow: .ellipsis,
-                            style: AppText()
-                                .regular12(context, neonBlue)
-                                .copyWith(fontWeight: FontWeight.w600),
-                          ),
+                        child: Text(
+                          phoneText,
+                          maxLines: 1,
+                          overflow: .ellipsis,
+                          style: AppText()
+                              .regular12(context, neonBlue)
+                              .copyWith(fontWeight: FontWeight.w600),
                         ),
                       ),
                     ],

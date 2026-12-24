@@ -42,7 +42,7 @@ dependencies:
   flutter_animate: ^4.5.2
   smooth_page_indicator: ^3.0.0
   flutter_svg: ^2.6.0
-  supabase_flutter: ^2.18.5
+  supabase_flutter: ^2.18.6
   pinput: ^7.0.0
   loading_animation_widget: ^1.3.0
   font_awesome_flutter: ^11.0.0
@@ -64,7 +64,7 @@ dependencies:
   fluttertoast: ^10.0.3
   permission_handler: ^13.1.1
   geolocator: ^14.2.0
-  sentry_flutter: ^10.9.0
+  sentry_flutter: ^10.10.0
   url_launcher: ^6.3.3
   mapbox_maps_flutter: ^3.37.1
   material_ui: ^1.14.0
