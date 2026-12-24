@@ -83,14 +83,14 @@ RestoQR implements a **zero-middleman, server-authoritative** subscription syste
 
 ```mermaid
 flowchart LR
-    App["Flutter App\n(EntitlementCubit & SubscriptionCubit)"] -->|1. Purchase / Restore| Play["Google Play Billing\n(in_app_purchase)"]
-    Play -->|2. Purchase Token| Verify["Edge Function:\nverify-subscription"]
-    PubSub["Google Cloud Pub/Sub\n(RTDN OIDC Push)"] -->|Renewal / Cancel / Hold / Refund| RTDN["Edge Function:\nplay-rtdn"]
-    Cron["Hourly pg_cron\nBackstop"] -->|Stale Tokens (Batches of 8)| Stale["Edge Function:\nsync-stale-subscriptions"]
-    Verify & RTDN & Stale -->|subscriptionsv2.get +\nServer Acknowledge| PlayAPI["Google Play\nDeveloper API"]
-    Verify & RTDN & Stale -->|apply_subscription_sync()| DB[("Supabase Postgres\nuser_subscriptions &\nsubscription_events")]
-    DB -->|0ms User Realtime +\n0-15s Jittered Config Realtime| App
-    App <-->|72h Offline TTL\nCachedEntitlements| Drift[("Drift SQLite")]
+    App["Flutter App\n(EntitlementCubit & SubscriptionCubit)"] -->|"1. Purchase / Restore"| Play["Google Play Billing\n(in_app_purchase)"]
+    Play -->|"2. Purchase Token"| Verify["Edge Function:\nverify-subscription"]
+    PubSub["Google Cloud Pub/Sub\n(RTDN OIDC Push)"] -->|"Renewal / Cancel / Hold / Refund"| RTDN["Edge Function:\nplay-rtdn"]
+    Cron["Hourly pg_cron\nBackstop"] -->|"Stale Tokens — Batches of 8"| Stale["Edge Function:\nsync-stale-subscriptions"]
+    Verify & RTDN & Stale -->|"subscriptionsv2.get +\nServer Acknowledge"| PlayAPI["Google Play\nDeveloper API"]
+    Verify & RTDN & Stale -->|"apply_subscription_sync"| DB[("Supabase Postgres\nuser_subscriptions &\nsubscription_events")]
+    DB -->|"0ms User Realtime +\n0-15s Jittered Config Realtime"| App
+    App <-->|"72h Offline TTL\nCachedEntitlements"| Drift[("Drift SQLite")]
 ```
 
 <details>
