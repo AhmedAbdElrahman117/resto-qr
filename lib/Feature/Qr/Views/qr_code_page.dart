@@ -22,6 +22,7 @@ import 'package:resto_qr/Feature/Qr/Dialogs/share_options_sheet.dart';
 import 'package:resto_qr/Feature/Qr/View%20Model/QR%20Code%20Cubit/qr_code_cubit.dart';
 import 'package:resto_qr/Feature/Qr/View%20Model/QR%20Code%20Cubit/qr_code_state.dart';
 import 'package:resto_qr/Feature/Qr/Widgets/qr_code_widget.dart';
+import 'package:resto_qr/generated/l10n.dart';
 
 class QrCodePage extends StatefulWidget {
   const QrCodePage({super.key});
@@ -298,167 +299,191 @@ class _QrShowcaseCard extends StatelessWidget {
       borderRadius: Responsive.radius(context, 20),
       child: Column(
         children: [
-          Row(
-            children: [
-              Container(
-                width: headerIconBox,
-                height: headerIconBox,
-                decoration: BoxDecoration(
-                  color: constants.neonBlue.withValues(
-                    alpha: isDark ? 0.18 : 0.12,
-                  ),
-                  borderRadius: .circular(Responsive.radius(context, 10)),
-                ),
-                child: Icon(
-                  Icons.qr_code_2_rounded,
-                  color: constants.neonBlue,
-                  size: Responsive.iconLg(context),
-                ),
-              ),
-              SizedBox(width: Responsive.gapMd(context)),
-              Expanded(
-                child: Text(
-                  restaurantName.isNotEmpty ? restaurantName : l10n.myMenu,
-                  maxLines: 1,
-                  overflow: .ellipsis,
-                  style: AppText().bold18(context),
-                ),
-              ),
-              SizedBox(width: Responsive.gapSm(context)),
-              Container(
-                padding: .symmetric(
-                  horizontal: Responsive.w(context, 10, min: 8, max: 12),
-                  vertical: Responsive.w(context, 5, min: 4, max: 6),
-                ),
-                decoration: BoxDecoration(
-                  color: constants.successColor.withValues(
-                    alpha: isDark ? 0.18 : 0.12,
-                  ),
-                  borderRadius: .circular(20),
-                ),
-                child: Row(
-                  mainAxisSize: .min,
-                  spacing: 5,
-                  children: [
-                    Container(
-                      width: 7,
-                      height: 7,
-                      decoration: BoxDecoration(
-                        color: constants.successColor,
-                        shape: .circle,
-                      ),
-                    ),
-                    Text(
-                      l10n.live,
-                      style: AppText()
-                          .semiBold14(
-                            context,
-                            constants.successColor,
-                          )
-                          .copyWith(fontSize: 12),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          qrHeader(headerIconBox, constants, isDark, context, l10n),
 
           SizedBox(height: Responsive.spacing(context, 22)),
 
-          Container(
-            padding: .all(qrFramePad),
-            decoration: BoxDecoration(
-              borderRadius: .circular(Responsive.radius(context, 22)),
-              gradient: LinearGradient(
-                begin: .topLeft,
-                end: .bottomRight,
-                colors: [
-                  constants.neonBlue.withValues(alpha: isDark ? 0.22 : 0.14),
-                  constants.neonBlue.withValues(alpha: isDark ? 0.06 : 0.04),
-                ],
-              ),
-              border: .all(
-                color: constants.neonBlue.withValues(alpha: 0.28),
-                width: 1.5,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: constants.neonBlue.withValues(
-                    alpha: isDark ? 0.14 : 0.1,
-                  ),
-                  blurRadius: 24,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: RepaintBoundary(
-              key: qrKey,
-              child: QrCodeWidget(data: menuUrl),
-            ),
-          ),
+          qrFrame(qrFramePad, context, constants, isDark),
 
           const SizedBox(height: 20),
 
-          Material(
-            color: theme.primaryBackground(context),
-            shape: RoundedRectangleBorder(
-              borderRadius: .circular(12),
-              side: BorderSide(
-                color: theme.borderColor(context),
-                width: 1.2,
+          linkBar(theme, context, constants),
+        ],
+      ),
+    );
+  }
+
+  Material linkBar(
+    AppTheme theme,
+    BuildContext context,
+    AppConstants constants,
+  ) {
+    return Material(
+      color: theme.primaryBackground(context),
+      shape: RoundedRectangleBorder(
+        borderRadius: .circular(12),
+        side: BorderSide(
+          color: theme.borderColor(context),
+          width: 1.2,
+        ),
+      ),
+      child: InkWell(
+        borderRadius: .circular(12),
+        onTap: onCopyUrl,
+        child: Padding(
+          padding: const .symmetric(horizontal: 12, vertical: 10),
+          child: Row(
+            spacing: 10,
+            children: [
+              Icon(
+                Icons.link_rounded,
+                size: 18,
+                color: constants.neonBlue,
               ),
-            ),
-            child: InkWell(
-              borderRadius: .circular(12),
-              onTap: onCopyUrl,
-              child: Padding(
-                padding: const .symmetric(horizontal: 12, vertical: 10),
-                child: Row(
-                  spacing: 10,
-                  children: [
-                    Icon(
-                      Icons.link_rounded,
-                      size: 18,
-                      color: constants.neonBlue,
-                    ),
-                    Expanded(
-                      child: Text(
-                        menuUrl,
-                        maxLines: 1,
-                        overflow: .ellipsis,
-                        style: AppText().semiBold14(
-                          context,
-                          theme.primaryText(context),
-                        ),
-                      ),
-                    ),
-                    ValueListenableBuilder<bool>(
-                      valueListenable: copied,
-                      builder: (context, isCopied, _) {
-                        final badgeColor = isCopied
-                            ? constants.successColor
-                            : constants.neonBlue;
-                        return AnimatedContainer(
-                          duration: const .new(milliseconds: 180),
-                          padding: const .all(6),
-                          decoration: BoxDecoration(
-                            color: badgeColor.withValues(alpha: 0.14),
-                            borderRadius: .circular(8),
-                          ),
-                          child: Icon(
-                            isCopied ? Icons.check_rounded : Icons.copy_rounded,
-                            size: 16,
-                            color: badgeColor,
-                          ),
-                        );
-                      },
-                    ),
-                  ],
+              Expanded(
+                child: Text(
+                  menuUrl,
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                  style: AppText().semiBold14(
+                    context,
+                    theme.primaryText(context),
+                  ),
                 ),
               ),
+              ValueListenableBuilder<bool>(
+                valueListenable: copied,
+                builder: (context, isCopied, _) {
+                  final badgeColor = isCopied
+                      ? constants.successColor
+                      : constants.neonBlue;
+                  return AnimatedContainer(
+                    duration: const .new(milliseconds: 250),
+                    padding: const .all(6),
+                    decoration: BoxDecoration(
+                      color: badgeColor.withValues(alpha: 0.14),
+                      borderRadius: .circular(8),
+                    ),
+                    child: Icon(
+                      isCopied ? Icons.check_rounded : Icons.copy_rounded,
+                      size: 16,
+                      color: badgeColor,
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Container qrFrame(
+    double qrFramePad,
+    BuildContext context,
+    AppConstants constants,
+    bool isDark,
+  ) {
+    return Container(
+      padding: .all(qrFramePad),
+      decoration: BoxDecoration(
+        borderRadius: .circular(Responsive.radius(context, 22)),
+        gradient: LinearGradient(
+          begin: .topLeft,
+          end: .bottomRight,
+          colors: [
+            constants.neonBlue.withValues(alpha: isDark ? 0.22 : 0.14),
+            constants.neonBlue.withValues(alpha: isDark ? 0.06 : 0.04),
+          ],
+        ),
+        border: .all(
+          color: constants.neonBlue.withValues(alpha: 0.28),
+          width: 1.5,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: constants.neonBlue.withValues(
+              alpha: isDark ? 0.14 : 0.1,
             ),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
           ),
         ],
+      ),
+      child: RepaintBoundary(
+        key: qrKey,
+        child: QrCodeWidget(data: menuUrl),
+      ),
+    );
+  }
+
+  Widget qrHeader(
+    double headerIconBox,
+    AppConstants constants,
+    bool isDark,
+    BuildContext context,
+    S l10n,
+  ) {
+    return ListTile(
+      contentPadding: .zero,
+      leading: Container(
+        width: headerIconBox,
+        height: headerIconBox,
+        decoration: BoxDecoration(
+          color: constants.neonBlue.withValues(
+            alpha: isDark ? 0.18 : 0.12,
+          ),
+          borderRadius: .circular(Responsive.radius(context, 10)),
+        ),
+        child: Icon(
+          Icons.qr_code_2_rounded,
+          color: constants.neonBlue,
+          size: Responsive.iconLg(context),
+        ),
+      ),
+
+      title: Text(
+        restaurantName.isNotEmpty ? restaurantName : l10n.myMenu,
+        maxLines: 1,
+        overflow: .ellipsis,
+        style: AppText().bold18(context),
+      ),
+
+      trailing: Container(
+        padding: .symmetric(
+          horizontal: Responsive.w(context, 10, min: 8, max: 12),
+          vertical: Responsive.w(context, 5, min: 4, max: 6),
+        ),
+        decoration: BoxDecoration(
+          color: constants.successColor.withValues(
+            alpha: isDark ? 0.18 : 0.12,
+          ),
+          borderRadius: .circular(20),
+        ),
+        child: Row(
+          mainAxisSize: .min,
+          spacing: 4,
+          children: [
+            Container(
+              width: 7,
+              height: 7,
+              decoration: BoxDecoration(
+                color: constants.successColor,
+                shape: .circle,
+              ),
+            ),
+            Text(
+              l10n.live,
+              style: AppText()
+                  .semiBold14(
+                    context,
+                    constants.successColor,
+                  )
+                  .copyWith(fontSize: 12),
+            ),
+          ],
+        ),
       ),
     );
   }
